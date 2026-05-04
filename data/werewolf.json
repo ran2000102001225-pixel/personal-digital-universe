@@ -1,0 +1,195 @@
+{
+    "rules": {
+        "basic": [
+            {
+                "id": 1,
+                "title": "游戏目标",
+                "content": "狼人阵营：在白天被投票出局前，杀死所有好人。\n好人阵营：在白天通过投票，放逐所有狼人。"
+            },
+            {
+                "id": 2,
+                "title": "角色介绍",
+                "content": "狼人：每晚可以杀死一名玩家。\n预言家：每晚可以查验一名玩家的身份。\n女巫：拥有一瓶解药和一瓶毒药，可以救人和毒人。\n猎人：被投票出局或被狼人杀死时，可以开枪带走一名玩家。\n平民：没有特殊技能，只能在白天投票。"
+            },
+            {
+                "id": 3,
+                "title": "游戏流程",
+                "content": "1. 夜晚阶段：狼人杀人、预言家查验、女巫用药\n2. 白天阶段：公布死讯、玩家发言、投票放逐\n3. 重复以上步骤，直到某一方获胜"
+            },
+            {
+                "id": 4,
+                "title": "发言技巧",
+                "content": "狼人需要伪装成好人发言，混淆视听。\n好人需要通过逻辑分析，找出狼人漏洞。\n预言家要清晰报出查验信息和验人逻辑。"
+            }
+        ],
+        "advanced": [
+            {
+                "id": 1,
+                "title": "位置学分析",
+                "content": "通过玩家位置判断狼人的分布规律，通常狼人会分散在不同位置。"
+            },
+            {
+                "id": 2,
+                "title": "表情观察",
+                "content": "注意观察玩家的微表情和肢体语言，紧张、犹豫可能是狼人的表现。"
+            },
+            {
+                "id": 3,
+                "title": "团队分析",
+                "content": "分析玩家之间的投票关系和发言互动，找出狼团队。"
+            },
+            {
+                "id": 4,
+                "title": "战术配合",
+                "content": "狼人需要制定战术，如对跳预言家、倒钩狼、冲锋狼等策略。"
+            }
+        ]
+    },
+    "online_games": [
+        {
+            "id": 1,
+            "name": "天天狼人杀",
+            "type": "狼人杀",
+            "description": "在线狼人杀游戏，支持多人实时对战",
+            "link": "https://www.ttlangrensha.com/",
+            "play_link": "https://www.ttlangrensha.com/play",
+            "image": "https://placehold.co/600x400/8B0000/FFFFFF?text=天天狼人杀",
+            "playable": true
+        },
+        {
+            "id": 2,
+            "name": "阿瓦隆",
+            "type": "策略推理",
+            "description": "亚瑟王传奇主题的身份推理游戏",
+            "link": "https://www.avalon-game.com/",
+            "play_link": "https://www.avalon-game.com/play",
+            "image": "https://placehold.co/600x400/4169E1/FFFFFF?text=阿瓦隆",
+            "playable": true
+        },
+        {
+            "id": 3,
+            "name": "谁是卧底",
+            "type": "语言推理",
+            "description": "简单有趣的语言游戏，找出卧底",
+            "link": "https://www.whoisspy.com/",
+            "play_link": "https://www.whoisspy.com/play",
+            "image": "https://placehold.co/600x400/32CD32/FFFFFF?text=谁是卧底",
+            "playable": true
+        },
+        {
+            "id": 4,
+            "name": "你画我猜",
+            "type": "休闲益智",
+            "description": "经典你画我猜游戏，考验画功和想象力",
+            "link": "https://www.picarto.tv/",
+            "play_link": "https://www.picarto.tv/play",
+            "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=你画我猜",
+            "playable": true
+        },
+        {
+            "id": 5,
+            "name": "UNO在线",
+            "type": "卡牌游戏",
+            "description": "经典UNO卡牌游戏，支持多人在线",
+            "link": "https://www.unoonline.io/",
+            "play_link": "https://www.unoonline.io/play",
+            "image": "https://placehold.co/600x400/E63946/FFFFFF?text=UNO",
+            "playable": true
+        },
+        {
+            "id": 6,
+            "name": "炸弹猫咪",
+            "type": "卡牌策略",
+            "description": "快节奏卡牌游戏，运气与策略并重",
+            "link": "https://www.explodingkittens.com/",
+            "play_link": "https://www.explodingkittens.com/play",
+            "image": "https://placehold.co/600x400/FF6347/FFFFFF?text=炸弹猫咪",
+            "playable": true
+        },
+        {
+            "id": 7,
+            "name": "大富翁",
+            "type": "策略经营",
+            "description": "经典大富翁游戏，买卖地产，成为首富",
+            "link": "https://www.monopoly.com/",
+            "play_link": "https://www.monopoly.com/play",
+            "image": "https://placehold.co/600x400/0066CC/FFFFFF?text=大富翁",
+            "playable": true
+        },
+        {
+            "id": 8,
+            "name": "斗地主",
+            "type": "卡牌游戏",
+            "description": "经典斗地主，三人对战，欢乐无限",
+            "link": "https://www.doudizhu.com/",
+            "play_link": "https://www.doudizhu.com/play",
+            "image": "https://placehold.co/600x400/FFD700/FFFFFF?text=斗地主",
+            "playable": true
+        },
+        {
+            "id": 9,
+            "name": "三国杀",
+            "type": "策略卡牌",
+            "description": "三国题材卡牌游戏，武将技能丰富",
+            "link": "https://www.sanguosha.com/",
+            "play_link": "https://www.sanguosha.com/play",
+            "image": "https://placehold.co/600x400/DC143C/FFFFFF?text=三国杀",
+            "playable": true
+        },
+        {
+            "id": 10,
+            "name": "德州扑克",
+            "type": "扑克游戏",
+            "description": "经典德州扑克，考验策略和运气",
+            "link": "https://www.pokerstars.com/",
+            "play_link": "https://www.pokerstars.com/play",
+            "image": "https://placehold.co/600x400/008000/FFFFFF?text=德州扑克",
+            "playable": true
+        }
+    ],
+    "online_platforms": [
+        {
+            "id": 1,
+            "name": "狼人杀官方",
+            "description": "官方正版狼人杀APP，支持多人在线游戏",
+            "link": "https://www.langrensha.net/",
+            "image": "https://placehold.co/600x400/8B0000/FFFFFF?text=狼人杀"
+        },
+        {
+            "id": 2,
+            "name": "网易狼人杀",
+            "description": "网易出品的狼人杀游戏，画面精美",
+            "link": "https://langrensha.163.com/",
+            "image": "https://placehold.co/600x400/1E90FF/FFFFFF?text=网易狼人杀"
+        },
+        {
+            "id": 3,
+            "name": "腾讯饭局狼人杀",
+            "description": "腾讯旗下狼人杀游戏，支持视频语音",
+            "link": "https://game.qq.com/detail/1105182480.html",
+            "image": "https://placehold.co/600x400/00BFFF/FFFFFF?text=饭局狼人杀"
+        }
+    ],
+    "tips": [
+        {
+            "id": 1,
+            "title": "新手入门技巧",
+            "content": "作为平民，先学会听发言找狼。作为狼人，保持心态平和，不要过早暴露。作为预言家，清晰报查验，不要犹豫。"
+        },
+        {
+            "id": 2,
+            "title": "如何判断预言家",
+            "content": "观察预言家的验人逻辑是否合理，发言状态是否自然，是否有狼团队支持。真预言家通常逻辑连贯，敢于给出明确结论。"
+        },
+        {
+            "id": 3,
+            "title": "女巫用药策略",
+            "content": "解药第一晚通常应该使用，救起可能被刀的好人。毒药要谨慎使用，最好有明确目标时再用。"
+        },
+        {
+            "id": 4,
+            "title": "猎人玩法要点",
+            "content": "隐藏身份，不要过早暴露。被投票出局时，仔细分析局势再开枪，避免带走好人。"
+        }
+    ]
+}

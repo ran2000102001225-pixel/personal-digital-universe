@@ -1,0 +1,189 @@
+{
+    "chinese_shows": [
+        {
+            "id": 1,
+            "title": "奔跑吧",
+            "type": "户外竞技",
+            "platform": "浙江卫视",
+            "link": "https://www.zjstv.com/",
+            "description": "大型户外竞技真人秀，明星嘉宾团队对抗",
+            "image": "https://placehold.co/600x400/00AEEF/FFFFFF?text=奔跑吧"
+        },
+        {
+            "id": 2,
+            "title": "极限挑战",
+            "type": "户外竞技",
+            "platform": "东方卫视",
+            "link": "https://www.dragontv.cn/",
+            "description": "男人帮挑战各种极限任务，充满笑点和温情",
+            "image": "https://placehold.co/600x400/E53935/FFFFFF?text=极限挑战"
+        },
+        {
+            "id": 3,
+            "title": "向往的生活",
+            "type": "慢综艺",
+            "platform": "湖南卫视",
+            "link": "https://www.mgtv.com/",
+            "description": "明星回归田园生活，体验农家日常",
+            "image": "https://placehold.co/600x400/2E7D32/FFFFFF?text=向往的生活"
+        },
+        {
+            "id": 4,
+            "title": "中国好声音",
+            "type": "音乐选秀",
+            "platform": "浙江卫视",
+            "link": "https://www.zjstv.com/",
+            "description": "专业音乐选秀节目，发掘华语乐坛新星",
+            "image": "https://placehold.co/600x400/1E88E5/FFFFFF?text=中国好声音"
+        },
+        {
+            "id": 5,
+            "title": "乘风破浪的姐姐",
+            "type": "女团竞演",
+            "platform": "芒果TV",
+            "link": "https://www.mgtv.com/",
+            "description": "30+姐姐们的女团养成记",
+            "image": "https://placehold.co/600x400/E91E63/FFFFFF?text=乘风破浪"
+        },
+        {
+            "id": 6,
+            "title": "密室大逃脱",
+            "type": "密室逃脱",
+            "platform": "芒果TV",
+            "link": "https://www.mgtv.com/",
+            "description": "明星挑战各种密室谜题",
+            "image": "https://placehold.co/600x400/9C27B0/FFFFFF?text=密室大逃脱"
+        }
+    ],
+    "korean_shows": [
+        {
+            "id": 1,
+            "title": "Running Man",
+            "type": "户外竞技",
+            "platform": "SBS",
+            "link": "https://www.sbs.co.kr/",
+            "description": "韩国国民级户外综艺，搞笑又热血",
+            "image": "https://placehold.co/600x400/C60C30/FFFFFF?text=Running+Man"
+        },
+        {
+            "id": 2,
+            "title": "无限挑战",
+            "type": "真人秀",
+            "platform": "MBC",
+            "link": "https://www.imbc.com/",
+            "description": "韩国综艺的标杆，开创多种综艺形式",
+            "image": "https://placehold.co/600x400/0066CC/FFFFFF?text=无限挑战"
+        },
+        {
+            "id": 3,
+            "title": "新西游记",
+            "type": "旅行综艺",
+            "platform": "tvN",
+            "link": "https://program.tving.com/tvn",
+            "description": "罗PD招牌综艺，成员们的搞笑旅行",
+            "image": "https://placehold.co/600x400/E74C3C/FFFFFF?text=新西游记"
+        },
+        {
+            "id": 4,
+            "title": "请回答1988",
+            "type": "真人秀",
+            "platform": "tvN",
+            "link": "https://program.tving.com/tvn",
+            "description": "温情回忆杀，重温80年代青春",
+            "image": "https://placehold.co/600x400/27AE60/FFFFFF?text=请回答1988"
+        },
+        {
+            "id": 5,
+            "title": "鱿鱼游戏",
+            "type": "竞技生存",
+            "platform": "Netflix",
+            "link": "https://www.netflix.com/",
+            "description": "现象级生存类综艺改编剧",
+            "image": "https://placehold.co/600x400/1A1A1A/FFFFFF?text=鱿鱼游戏"
+        },
+        {
+            "id": 6,
+            "title": "Heart Signal",
+            "type": "恋爱综艺",
+            "platform": "Channel A",
+            "description": "素人恋爱观察节目，甜蜜又揪心",
+            "image": "https://placehold.co/600x400/F39C12/FFFFFF?text=Heart+Signal"
+        }
+    ],
+    "variety_types": [
+        {
+            "id": 1,
+            "name": "户外竞技",
+            "description": "明星在户外进行各种体能和智力挑战",
+            "icon": "🏃"
+        },
+        {
+            "id": 2,
+            "name": "慢综艺",
+            "description": "节奏缓慢，注重生活体验和情感交流",
+            "icon": "🌿"
+        },
+        {
+            "id": 3,
+            "name": "音乐选秀",
+            "description": "发掘音乐人才，展示歌唱实力",
+            "icon": "🎤"
+        },
+        {
+            "id": 4,
+            "name": "恋爱综艺",
+            "description": "观察素人或明星的恋爱过程",
+            "icon": "💕"
+        },
+        {
+            "id": 5,
+            "name": "密室逃脱",
+            "description": "团队合作破解密室谜题",
+            "icon": "🔐"
+        },
+        {
+            "id": 6,
+            "name": "旅行综艺",
+            "description": "明星在旅行中体验不同文化",
+            "icon": "✈️"
+        }
+    ],
+    "platforms": [
+        {
+            "id": 1,
+            "name": "芒果TV",
+            "link": "https://www.mgtv.com/",
+            "description": "湖南卫视官方视频平台"
+        },
+        {
+            "id": 2,
+            "name": "爱奇艺",
+            "link": "https://www.iqiyi.com/",
+            "description": "综合视频平台，海量综艺资源"
+        },
+        {
+            "id": 3,
+            "name": "腾讯视频",
+            "link": "https://v.qq.com/",
+            "description": "腾讯旗下视频平台"
+        },
+        {
+            "id": 4,
+            "name": "优酷",
+            "link": "https://www.youku.com/",
+            "description": "阿里巴巴旗下视频平台"
+        },
+        {
+            "id": 5,
+            "name": "Netflix",
+            "link": "https://www.netflix.com/",
+            "description": "全球流媒体巨头"
+        },
+        {
+            "id": 6,
+            "name": "YouTube",
+            "link": "https://www.youtube.com/",
+            "description": "全球最大视频分享平台"
+        }
+    ]
+}

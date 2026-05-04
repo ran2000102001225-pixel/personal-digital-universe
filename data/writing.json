@@ -1,0 +1,216 @@
+{
+    "writing_tools": [
+        {
+            "id": 1,
+            "name": "Notion",
+            "description": "强大的笔记和知识管理工具，支持多种格式，适合写作和整理",
+            "link": "https://www.notion.so/",
+            "image": "https://placehold.co/600x400/000000/FFFFFF?text=Notion"
+        },
+        {
+            "id": 2,
+            "name": "幕布",
+            "description": "极简大纲笔记工具，帮助整理思路和结构化写作",
+            "link": "https://mubu.com/",
+            "image": "https://placehold.co/600x400/2B7FFF/FFFFFF?text=幕布"
+        },
+        {
+            "id": 3,
+            "name": "Flomo",
+            "description": "碎片化记录工具，随时随地记录灵感和想法",
+            "link": "https://flomoapp.com/",
+            "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=Flomo"
+        },
+        {
+            "id": 4,
+            "name": "石墨文档",
+            "description": "在线协作文档工具，支持多人实时协作写作",
+            "link": "https://shimo.im/",
+            "image": "https://placehold.co/600x400/4A90D9/FFFFFF?text=石墨文档"
+        },
+        {
+            "id": 5,
+            "name": "语雀",
+            "description": "阿里旗下的知识管理平台，适合团队和个人写作",
+            "link": "https://www.yuque.com/",
+            "image": "https://placehold.co/600x400/FF6A00/FFFFFF?text=语雀"
+        },
+        {
+            "id": 6,
+            "name": "熊掌记",
+            "description": "优雅的Markdown笔记应用，专注写作体验",
+            "link": "https://bear.app/",
+            "image": "https://placehold.co/600x400/4169E1/FFFFFF?text=熊掌记"
+        },
+        {
+            "id": 7,
+            "name": "橙瓜码字",
+            "description": "专业网络小说创作工具，支持云同步和多种排版格式",
+            "link": "https://www.chenggua.com/",
+            "image": "https://placehold.co/600x400/FF6B35/FFFFFF?text=橙瓜码字"
+        },
+        {
+            "id": 8,
+            "name": "百灵码字",
+            "description": "轻量级写作工具，界面简洁，专注创作",
+            "link": "https://www.bailingmaazi.com/",
+            "image": "https://placehold.co/600x400/8B5CF6/FFFFFF?text=百灵码字"
+        }
+    ],
+    "writing_platforms": [
+        {
+            "id": 1,
+            "name": "晋江文学城",
+            "description": "国内最大的女性网络文学平台，汇聚各类言情小说",
+            "link": "https://www.jjwxc.net/",
+            "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=晋江文学城"
+        },
+        {
+            "id": 2,
+            "name": "番茄小说",
+            "description": "免费阅读平台，海量小说资源，支持听书功能",
+            "link": "https://fanqienovel.com/",
+            "image": "https://placehold.co/600x400/FF6B35/FFFFFF?text=番茄小说"
+        },
+        {
+            "id": 3,
+            "name": "起点中文网",
+            "description": "国内最大的原创文学平台，涵盖各种题材小说",
+            "link": "https://www.qidian.com/",
+            "image": "https://placehold.co/600x400/FF4757/FFFFFF?text=起点中文网"
+        },
+        {
+            "id": 4,
+            "name": "知乎",
+            "description": "问答社区，也支持专栏文章写作和分享",
+            "link": "https://www.zhihu.com/",
+            "image": "https://placehold.co/600x400/0077E6/FFFFFF?text=知乎"
+        },
+        {
+            "id": 5,
+            "name": "豆瓣阅读",
+            "description": "优质电子书阅读平台，支持原创作品发布",
+            "link": "https://read.douban.com/",
+            "image": "https://placehold.co/600x400/00B51D/FFFFFF?text=豆瓣阅读"
+        },
+        {
+            "id": 6,
+            "name": "微信公众号",
+            "description": "自媒体写作平台，面向微信用户发布内容",
+            "link": "https://mp.weixin.qq.com/",
+            "image": "https://placehold.co/600x400/07C160/FFFFFF?text=微信公众号"
+        }
+    ],
+    "writing_skills": {
+        "short_story": [
+            {
+                "id": 1,
+                "title": "短篇小说的结构设计",
+                "content": "短篇小说需要紧凑的结构。经典的三幕式结构包括：开场引入冲突、发展高潮、结尾升华主题。注意控制字数在5000字以内，让故事更精炼有力。"
+            },
+            {
+                "id": 2,
+                "title": "人物塑造技巧",
+                "content": "短篇中人物不宜过多，聚焦1-2个主要角色。通过细节描写展现人物性格，比如习惯动作、口头禅、衣着打扮等，让人物立体鲜活。"
+            },
+            {
+                "id": 3,
+                "title": "悬念设置与节奏把控",
+                "content": "在开头就抛出悬念，吸引读者继续阅读。合理安排段落长度，使用短句制造紧张感，长句营造氛围，保持阅读节奏的起伏。"
+            },
+            {
+                "id": 4,
+                "title": "结尾的艺术",
+                "content": "好的结尾能让故事余味悠长。可以采用开放式结尾引发思考，或用反转颠覆读者预期，也可以用留白让读者自行想象。"
+            }
+        ],
+        "novel": [
+            {
+                "id": 1,
+                "title": "长篇小说的大纲规划",
+                "content": "动笔前先制定详细大纲，包括故事主线、人物弧光、关键情节节点。可以采用章节大纲或思维导图的方式，确保故事结构完整。"
+            },
+            {
+                "id": 2,
+                "title": "世界观构建",
+                "content": "长篇小说需要完整的世界观设定。包括时间线、地理环境、社会规则、文化习俗等，让读者沉浸在你创造的世界中。"
+            },
+            {
+                "id": 3,
+                "title": "多线叙事技巧",
+                "content": "长篇常采用多条故事线并行。注意各条线之间的呼应和交织，在适当的时候让不同线交汇，制造戏剧性效果。"
+            },
+            {
+                "id": 4,
+                "title": "保持写作动力",
+                "content": "长篇写作是马拉松，需要规律的写作习惯。设定每日写作目标，使用番茄工作法，加入写作社群互相激励，保持持续创作热情。"
+            }
+        ],
+        "general": [
+            {
+                "id": 1,
+                "title": "观察生活的艺术",
+                "content": "写作源于生活。培养观察力，留意身边人的言行举止、环境细节、情感变化，这些都是写作的素材来源。"
+            },
+            {
+                "id": 2,
+                "title": "词汇与句式训练",
+                "content": "丰富词汇量，避免重复用词。练习使用不同句式，长短句结合，让文字更有节奏感和感染力。"
+            },
+            {
+                "id": 3,
+                "title": "修改与润色",
+                "content": "好文章是改出来的。完成初稿后，从结构、情节、语言、标点等多个层面反复修改，直到满意为止。"
+            },
+            {
+                "id": 4,
+                "title": "阅读与积累",
+                "content": "广泛阅读各类型作品，分析优秀作品的写作技巧。建立素材库，记录好词好句、灵感片段，为写作储备资源。"
+            }
+        ]
+    },
+    "ebook_resources": [
+        {
+            "id": 1,
+            "name": "Z-Library",
+            "description": "全球最大的免费电子书库，涵盖各种语言和类型的书籍",
+            "link": "https://z-lib.org/",
+            "image": "https://placehold.co/600x400/238636/FFFFFF?text=Z-Library"
+        },
+        {
+            "id": 2,
+            "name": "Project Gutenberg",
+            "description": "经典文学免费电子书库，收录大量版权过期的经典著作",
+            "link": "https://www.gutenberg.org/",
+            "image": "https://placehold.co/600x400/8B4513/FFFFFF?text=Project+Gutenberg"
+        },
+        {
+            "id": 3,
+            "name": "Internet Archive",
+            "description": "互联网档案馆，提供海量免费书籍、音频和视频资源",
+            "link": "https://archive.org/",
+            "image": "https://placehold.co/600x400/003366/FFFFFF?text=Internet+Archive"
+        },
+        {
+            "id": 4,
+            "name": "LibGen",
+            "description": "免费科学书籍和学术论文库，适合研究和学习",
+            "link": "https://libgen.rs/",
+            "image": "https://placehold.co/600x400/800080/FFFFFF?text=LibGen"
+        },
+        {
+            "id": 5,
+            "name": "国家数字图书馆",
+            "description": "中国国家图书馆的数字资源平台，提供海量中文书籍",
+            "link": "http://www.nlc.cn/",
+            "image": "https://placehold.co/600x400/C41E3A/FFFFFF?text=国家数字图书馆"
+        },
+        {
+            "id": 6,
+            "name": "Open Library",
+            "description": "开放图书馆项目，目标是为每本书创建一个网页",
+            "link": "https://openlibrary.org/",
+            "image": "https://placehold.co/600x400/008B8B/FFFFFF?text=Open+Library"
+        }
+    ]
+}

@@ -1,0 +1,732 @@
+{% extends 'base.html' %}
+
+{% block title %}女权主义{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h1>⚧️ 女权主义</h1>
+        <p>探索女权主义历史、电影、视频以及多元讨论渠道</p>
+    </div>
+    
+    <div class="category-tabs">
+        <div class="category-tab active" data-category="history">📚 女权历史</div>
+        <div class="category-tab" data-category="movies">🎬 女权电影</div>
+        <div class="category-tab" data-category="news">📰 女权新闻</div>
+        <div class="category-tab" data-category="discussion">💬 女权讨论</div>
+    </div>
+    
+    <div id="feminism-container">
+        <div id="history-section">
+            <h2>📚 女权主义历史与里程碑</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">1848年</div>
+                    <div class="timeline-content">
+                        <h3>塞尼卡瀑布会议</h3>
+                        <p>美国第一届妇女权利大会，标志着现代女权运动的开始</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1910年</div>
+                    <div class="timeline-content">
+                        <h3>国际妇女节确立</h3>
+                        <p>在丹麦哥本哈根召开的国际社会主义妇女大会上确立</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1920年</div>
+                    <div class="timeline-content">
+                        <h3>美国妇女获得选举权</h3>
+                        <p>第19修正案通过，妇女获得投票权</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1960年代</div>
+                    <div class="timeline-content">
+                        <h3>第二波女权运动</h3>
+                        <p>关注职场平等、性别歧视、 reproductive rights等议题</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">1979年</div>
+                    <div class="timeline-content">
+                        <h3>消除对妇女一切形式歧视公约</h3>
+                        <p>联合国通过，成为国际妇女权利的重要文件</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2017年</div>
+                    <div class="timeline-content">
+                        <h3>#MeToo运动</h3>
+                        <p>反对性骚扰和性侵的全球性运动爆发</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--pink-light) 0%, var(--blue-light) 100%);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: calc(50% + 2rem);
+            text-align: right;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: calc(50% + 2rem);
+        }
+        
+        .timeline-date {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 1;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 15px;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+            max-width: 40%;
+        }
+        
+        .timeline-content h3 {
+            color: var(--blue-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+        
+        .movie-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+        }
+        
+        .movie-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .movie-card-content {
+            padding: 1rem;
+        }
+        
+        .movie-card-content h3 {
+            color: var(--blue-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .movie-card-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .movie-card-content a {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+        }
+        
+        .news-card h3 {
+            color: var(--blue-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .news-card p {
+            color: var(--text-light);
+            margin-bottom: 0.8rem;
+        }
+        
+        .news-card .source {
+            font-size: 0.8rem;
+            color: var(--pink-medium);
+        }
+        
+        .news-card a {
+            color: var(--blue-medium);
+            text-decoration: none;
+        }
+        
+        .news-card a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+        
+        .social-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .social-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+        }
+        
+        .social-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-card h3 {
+            color: var(--blue-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .social-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-card a {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .social-card a:hover {
+            transform: scale(1.05);
+        }
+        
+        .discussion-topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+        
+        .topic-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--pink-medium);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+        }
+        
+        .topic-card h3 {
+            color: var(--blue-dark);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .topic-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .topic-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .topic-card li:last-child {
+            border-bottom: none;
+        }
+        
+        .topic-card a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .topic-card a:hover {
+            color: var(--pink-medium);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 2rem;
+            }
+            
+            .timeline-date {
+                left: 2rem;
+                transform: none;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 5rem;
+                margin-right: 0;
+                max-width: calc(100% - 5rem);
+                text-align: left;
+            }
+        }
+    </style>
+    
+    <script>
+        const feminismData = {
+            movies: [
+                {
+                    title: '隐藏人物',
+                    year: '2016',
+                    genre: '传记/历史',
+                    rating: '8.8',
+                    image: 'https://placehold.co/400x600/FFB6C1/FFFFFF?text=Hidden+Figures',
+                    imdbLink: 'https://www.imdb.com/title/tt4846340/',
+                    rottenLink: 'https://www.rottentomatoes.com/m/hidden_figures',
+                    doubanLink: 'https://movie.douban.com/subject/26688713/',
+                    description: 'NASA三位黑人女性数学家的真实故事，展现女性在科技领域的杰出贡献',
+                    review: '鼓舞人心的真实故事，女性力量的完美诠释！',
+                    awards: '奥斯卡最佳影片提名',
+                    rtScore: '93%',
+                    imdbRating: '7.8'
+                },
+                {
+                    title: '性别为本',
+                    year: '2018',
+                    genre: '传记/剧情',
+                    rating: '7.5',
+                    image: 'https://placehold.co/400x600/4169E1/FFFFFF?text=On+the+Basis',
+                    imdbLink: 'https://www.imdb.com/title/tt6857112/',
+                    rottenLink: 'https://www.rottentomatoes.com/m/on_the_basis_of_sex',
+                    doubanLink: 'https://movie.douban.com/subject/30292166/',
+                    description: '露丝·巴德·金斯伯格大法官的早期奋斗历程',
+                    review: '伟大女性的奋斗历程，激励人心！',
+                    awards: '奥斯卡最佳女主角提名',
+                    rtScore: '82%',
+                    imdbRating: '7.6'
+                },
+                {
+                    title: '末路狂花',
+                    year: '1991',
+                    genre: '剧情/犯罪',
+                    rating: '8.9',
+                    image: 'https://placehold.co/400x600/DC143C/FFFFFF?text=Thelma+Louise',
+                    imdbLink: 'https://www.imdb.com/title/tt0103064/',
+                    rottenLink: 'https://www.rottentomatoes.com/m/thelma_and_louise',
+                    doubanLink: 'https://movie.douban.com/subject/1296142/',
+                    description: '女性觉醒与反抗的经典之作，自由与解放的赞歌',
+                    review: '自由与反抗的赞歌，女性主义电影的里程碑！',
+                    awards: '奥斯卡最佳原创剧本',
+                    rtScore: '91%',
+                    imdbRating: '8.0'
+                },
+                {
+                    title: '小妇人',
+                    year: '2019',
+                    genre: '剧情/爱情',
+                    rating: '8.0',
+                    image: 'https://placehold.co/400x600/DEB887/FFFFFF?text=Little+Women',
+                    imdbLink: 'https://www.imdb.com/title/tt3281548/',
+                    rottenLink: 'https://www.rottentomatoes.com/m/little_women_2019',
+                    doubanLink: 'https://movie.douban.com/subject/30170478/',
+                    description: '女性成长与独立的经典故事，探讨女性的人生选择',
+                    review: '温暖感人的姐妹情谊，女性独立精神的颂歌！',
+                    awards: '奥斯卡最佳服装设计',
+                    rtScore: '95%',
+                    imdbRating: '7.8'
+                },
+                {
+                    title: '芭比',
+                    year: '2023',
+                    genre: '喜剧/奇幻',
+                    rating: '8.1',
+                    image: 'https://placehold.co/400x600/FFB6C1/FFFFFF?text=Barbie',
+                    imdbLink: 'https://www.imdb.com/title/tt1517268/',
+                    rottenLink: 'https://www.rottentomatoes.com/m/barbie',
+                    doubanLink: 'https://movie.douban.com/subject/4070599/',
+                    description: '充满想象力的女性主义宣言，探讨性别平等议题',
+                    review: '粉红色的女性主义革命，幽默与深度兼具！',
+                    awards: '金球奖音乐喜剧最佳影片',
+                    rtScore: '88%',
+                    imdbRating: '7.0'
+                },
+                {
+                    title: '82年生的金智英',
+                    year: '2019',
+                    genre: '剧情',
+                    rating: '8.8',
+                    image: 'https://placehold.co/400x600/9370DB/FFFFFF?text=Kim+Ji+Young',
+                    imdbLink: 'https://www.imdb.com/title/tt11087056/',
+                    rottenLink: 'https://www.rottentomatoes.com/m/kim_ji_young_born_1982',
+                    doubanLink: 'https://movie.douban.com/subject/33456424/',
+                    description: '探讨韩国女性在社会和家庭中面临的种种困境',
+                    review: '引发社会广泛讨论的现象级电影，直击女性困境！',
+                    awards: '韩国电影大钟奖最佳影片提名',
+                    rtScore: '93%',
+                    imdbRating: '7.5'
+                },
+                {
+                    title: '大法官金斯伯格',
+                    year: '2018',
+                    genre: '纪录片',
+                    rating: '9.5',
+                    image: 'https://placehold.co/400x600/1E90FF/FFFFFF?text=RBG',
+                    imdbLink: 'https://www.imdb.com/title/tt7613970/',
+                    rottenLink: 'https://www.rottentomatoes.com/m/rbg',
+                    doubanLink: 'https://movie.douban.com/subject/27608315/',
+                    description: '美国最高法院大法官露丝·巴德·金斯伯格的纪录片',
+                    review: '致敬伟大的女性领袖，激励一代又一代人！',
+                    awards: '奥斯卡最佳纪录片提名',
+                    rtScore: '97%',
+                    imdbRating: '7.9'
+                },
+                {
+                    title: '她的故事',
+                    year: '2015',
+                    genre: '剧情/历史',
+                    rating: '8.3',
+                    image: 'https://placehold.co/400x600/DC143C/FFFFFF?text=Suffragette',
+                    imdbLink: 'https://www.imdb.com/title/tt3074302/',
+                    rottenLink: 'https://www.rottentomatoes.com/m/suffragette',
+                    doubanLink: 'https://movie.douban.com/subject/26322543/',
+                    description: '英国妇女选举权运动的真实故事',
+                    review: '为平等权利而战的勇气与决心！',
+                    awards: '英国电影学院奖提名',
+                    rtScore: '73%',
+                    imdbRating: '6.6'
+                }
+            ],
+            news: [
+                {
+                    title: '联合国发布全球性别差距报告，呼吁加速性别平等进程',
+                    source: '网易新闻',
+                    date: '2024年3月',
+                    link: 'https://news.163.com/',
+                    summary: '报告显示全球性别差距仍需数十年才能消除'
+                },
+                {
+                    title: '女性科技工作者比例持续上升，但薪酬差距依然存在',
+                    source: '科技日报',
+                    date: '2024年2月',
+                    link: 'https://www.stdaily.com/',
+                    summary: 'STEM领域女性比例达到历史新高'
+                },
+                {
+                    title: '#MeToo运动五周年：改变仍在继续',
+                    source: '澎湃新闻',
+                    date: '2024年1月',
+                    link: 'https://www.thepaper.cn/',
+                    summary: '回顾运动以来取得的进展与挑战'
+                },
+                {
+                    title: '多地推进女性权益保护立法，家暴防治取得新进展',
+                    source: '法治日报',
+                    date: '2024年3月',
+                    link: 'https://www.legaldaily.com.cn/',
+                    summary: '反家暴法律体系不断完善'
+                }
+            ],
+            social: [
+                {
+                    name: '小红书',
+                    icon: '📕',
+                    description: '中国最受欢迎的女性生活方式分享社区，汇集大量女权话题讨论、女性成长故事和性别平等观点',
+                    hashtag: '#女性成长 #女权主义 #性别平等 #MeToo',
+                    link: 'https://www.xiaohongshu.com/',
+                    trending: '🔥 热门话题：#她力量 #女性觉醒',
+                    color: '#FF6B6B'
+                },
+                {
+                    name: '微博',
+                    icon: '📱',
+                    description: '中国最大的社交媒体平台，女权话题讨论活跃，是#MeToo运动在中国的主要发声阵地',
+                    hashtag: '#女权 #MeToo #性别平等 #女性权益',
+                    link: 'https://weibo.com/',
+                    trending: '🔥 热门话题：#反对性别暴力 #职场性别歧视',
+                    color: '#E6162D'
+                },
+                {
+                    name: 'Instagram',
+                    icon: '📸',
+                    description: '国际图片社交平台，女性创作者活跃，大量女权运动纪实和女性力量展示',
+                    hashtag: '#Feminism #WomenEmpowerment #GenderEquality #GirlPower',
+                    link: 'https://www.instagram.com/',
+                    trending: '🔥 热门话题：#WomenSupportingWomen #FeministArt',
+                    color: '#E4405F'
+                },
+                {
+                    name: 'Threads',
+                    icon: '🧵',
+                    description: 'Twitter的替代品，支持长文讨论，女权话题热度高，是新一代女权主义者的聚集地',
+                    hashtag: '#Feminist #Feminism #EqualRights #WomenInSTEM',
+                    link: 'https://www.threads.net/',
+                    trending: '🔥 热门话题：#FeministTwitter #WomenUnite',
+                    color: '#000000'
+                },
+                {
+                    name: 'Reddit',
+                    icon: '🔗',
+                    description: '全球最大论坛，拥有多个活跃的女权子版块，讨论深入且多元',
+                    hashtag: 'r/Feminism r/TwoXChromosomes r/WomensRights',
+                    link: 'https://www.reddit.com/',
+                    trending: '🔥 热门版块：r/Feminism (280万成员)',
+                    color: '#FF4500'
+                },
+                {
+                    name: 'X (Twitter)',
+                    icon: '🐦',
+                    description: '实时新闻与观点平台，女权话题讨论热烈，是全球女权运动的重要发声平台',
+                    hashtag: '#Feminism #MeToo #GenderEquality #TimesUp',
+                    link: 'https://twitter.com/',
+                    trending: '🔥 热门话题：#WhyWomenMarch #FeministFriday',
+                    color: '#1DA1F2'
+                }
+            ],
+            discussions: [
+                {
+                    topic: '职场性别平等',
+                    subtopics: [
+                        { title: '女性职业发展路径探讨', link: '#' },
+                        { title: '同工同酬现状分析', link: '#' },
+                        { title: '打破职场玻璃天花板', link: '#' },
+                        { title: '女性领导力培养', link: '#' }
+                    ]
+                },
+                {
+                    topic: '女性健康与权益',
+                    subtopics: [
+                        { title: '女性健康意识提升', link: '#' },
+                        { title: '生育权与身体自主权', link: '#' },
+                        { title: '心理健康关注', link: '#' },
+                        { title: '更年期话题探讨', link: '#' }
+                    ]
+                },
+                {
+                    topic: '性别文化与媒体',
+                    subtopics: [
+                        { title: '影视剧中的女性形象', link: '#' },
+                        { title: '广告中的性别刻板印象', link: '#' },
+                        { title: '女性创作者的声音', link: '#' },
+                        { title: '网络性别暴力防治', link: '#' }
+                    ]
+                },
+                {
+                    topic: '教育与成长',
+                    subtopics: [
+                        { title: '女童教育平等', link: '#' },
+                        { title: '性别平等教育进课堂', link: '#' },
+                        { title: '打破性别职业刻板印象', link: '#' },
+                        { title: '女性终身学习', link: '#' }
+                    ]
+                }
+            ]
+        };
+        
+        function renderSection(section) {
+            const container = document.getElementById('feminism-container');
+            
+            switch(section) {
+                case 'history':
+                    container.innerHTML = `
+                        <h2>📚 女权主义历史与里程碑</h2>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">1848年</div>
+                                <div class="timeline-content">
+                                    <h3>塞尼卡瀑布会议</h3>
+                                    <p>美国第一届妇女权利大会，标志着现代女权运动的开始</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">1910年</div>
+                                <div class="timeline-content">
+                                    <h3>国际妇女节确立</h3>
+                                    <p>在丹麦哥本哈根召开的国际社会主义妇女大会上确立</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">1920年</div>
+                                <div class="timeline-content">
+                                    <h3>美国妇女获得选举权</h3>
+                                    <p>第19修正案通过，妇女获得投票权</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">1960年代</div>
+                                <div class="timeline-content">
+                                    <h3>第二波女权运动</h3>
+                                    <p>关注职场平等、性别歧视、reproductive rights等议题</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">1979年</div>
+                                <div class="timeline-content">
+                                    <h3>消除对妇女一切形式歧视公约</h3>
+                                    <p>联合国通过，成为国际妇女权利的重要文件</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2017年</div>
+                                <div class="timeline-content">
+                                    <h3>#MeToo运动</h3>
+                                    <p>反对性骚扰和性侵的全球性运动爆发</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'movies':
+                    let moviesHtml = '<h2>🎬 女权电影推荐</h2><p style="text-align:center;margin-bottom:2rem;color:var(--pink-medium);">这些电影展现了女性的力量、奋斗与成长，传递积极的女权主义价值观</p><div class="movie-grid">';
+                    feminismData.movies.forEach(movie => {
+                        moviesHtml += `
+                            <div class="movie-card">
+                                <img src="${movie.image}" alt="${movie.title}" onerror="this.src='https://placehold.co/400x600/FFB6C1/FFFFFF?text=${encodeURIComponent(movie.title)}'">
+                                <div class="movie-card-content">
+                                    <h3>${movie.title}</h3>
+                                    <div style="display:flex;gap:1rem;margin-bottom:0.5rem;">
+                                        <span style="color:var(--pink-medium);font-weight:bold;">⭐ ${movie.rating}</span>
+                                        <span>📅 ${movie.year}</span>
+                                    </div>
+                                    <p style="font-size:0.85rem;color:var(--blue-medium);margin-bottom:0.5rem;">🎭 ${movie.genre}</p>
+                                    <p style="font-size:0.9rem;margin-bottom:0.5rem;">${movie.description}</p>
+                                    <p style="font-size:0.8rem;color:#7c3aed;font-style:italic;background:#f3e8ff;padding:0.5rem;border-radius:8px;margin-bottom:0.5rem;">"${movie.review}"</p>
+                                    <p style="font-size:0.8rem;color:#9d174d;margin-bottom:0.8rem;">🏆 ${movie.awards}</p>
+                                    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+                                        <span style="font-size:0.75rem;background:#fef3c7;color:#92400e;padding:0.3rem 0.6rem;border-radius:8px;">🍅 ${movie.rtScore}</span>
+                                        <span style="font-size:0.75rem;background:#dbeafe;color:#1e40af;padding:0.3rem 0.6rem;border-radius:8px;">⭐ IMDB ${movie.imdbRating}</span>
+                                    </div>
+                                    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                                        <a href="${movie.imdbLink}" target="_blank" style="padding:0.3rem 0.8rem;background:linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);color:var(--text-dark);text-decoration:none;border-radius:10px;font-size:0.75rem;">IMDB</a>
+                                        <a href="${movie.rottenLink}" target="_blank" style="padding:0.3rem 0.8rem;background:linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);color:var(--text-dark);text-decoration:none;border-radius:10px;font-size:0.75rem;">烂番茄</a>
+                                        <a href="${movie.doubanLink}" target="_blank" style="padding:0.3rem 0.8rem;background:linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);color:var(--text-dark);text-decoration:none;border-radius:10px;font-size:0.75rem;">豆瓣</a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    moviesHtml += '</div>';
+                    container.innerHTML = moviesHtml;
+                    break;
+                    
+                case 'news':
+                    let newsHtml = '<h2>📰 女权新闻专栏</h2>';
+                    feminismData.news.forEach(news => {
+                        newsHtml += `
+                            <div class="news-card">
+                                <h3><a href="${news.link}" target="_blank">${news.title}</a></h3>
+                                <p>${news.summary}</p>
+                                <div class="source">来源：${news.source} | ${news.date}</div>
+                            </div>
+                        `;
+                    });
+                    newsHtml += '<p style="text-align:center;margin-top:2rem;"><a href="https://news.163.com/" target="_blank" class="link-btn">查看更多网易女权新闻 →</a></p>';
+                    container.innerHTML = newsHtml;
+                    break;
+                    
+                case 'discussion':
+                    let discussionHtml = '<h2>💬 女权讨论板块</h2><p style="text-align:center;margin-bottom:2rem;color:var(--pink-medium);">加入全球女权讨论，聆听多元声音，参与性别平等议题的探讨</p><div class="social-links">';
+                    feminismData.social.forEach(social => {
+                        discussionHtml += `
+                            <div class="social-card" style="border-top: 3px solid ${social.color};">
+                                <div class="icon">${social.icon}</div>
+                                <h3>${social.name}</h3>
+                                <p>${social.description}</p>
+                                <p style="font-size:0.8rem;color:var(--pink-medium);margin-bottom:0.3rem;">热门标签：${social.hashtag}</p>
+                                <p style="font-size:0.75rem;color:#228B22;background:#f0fdf4;padding:0.4rem;border-radius:8px;margin-bottom:1rem;">${social.trending}</p>
+                                <a href="${social.link}" target="_blank">访问 ${social.name}</a>
+                            </div>
+                        `;
+                    });
+                    discussionHtml += '</div>';
+                    
+                    discussionHtml += '<h2 style="margin-top:3rem;">🔥 热门讨论话题</h2><p style="text-align:center;margin-bottom:2rem;">深入探讨以下女权议题，了解更多性别平等相关内容</p><div class="discussion-topics">';
+                    feminismData.discussions.forEach(topic => {
+                        let topicHtml = `<div class="topic-card"><h3>🔖 ${topic.topic}</h3><ul>`;
+                        topic.subtopics.forEach(sub => {
+                            topicHtml += `<li><a href="${sub.link}">• ${sub.title}</a></li>`;
+                        });
+                        topicHtml += '</ul></div>';
+                        discussionHtml += topicHtml;
+                    });
+                    discussionHtml += '</div>';
+                    
+                    container.innerHTML = discussionHtml;
+                    break;
+            }
+        }
+        
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                renderSection(this.dataset.category);
+            });
+        });
+    </script>
+{% endblock %}

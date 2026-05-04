@@ -1,0 +1,321 @@
+{
+  "site": {
+    "title": "Qianyi",
+    "subtitle": "保持对世界的热忱和探索欲 ✨",
+    "description": "这是一个充满热情与探索精神的个人网站。我致力于分享优质内容和有价值的资源，希望能为你的生活和学习带来一点启发。"
+  },
+  "searchEngines": [
+    { "id": "github", "name": "GitHub", "url": "https://github.com/search?q=" },
+    { "id": "gemini", "name": "Gemini", "url": "https://gemini.google.com/search?q=" },
+    { "id": "doubao", "name": "豆包", "url": "https://www.doubao.com/search?q=" },
+    { "id": "yuanbao", "name": "元宝", "url": "https://yuanbao.com/search?q=" },
+    { "id": "google", "name": "Google", "url": "https://www.google.com/search?q=" },
+    { "id": "baidu", "name": "百度", "url": "https://www.baidu.com/s?wd=" }
+  ],
+  "categories": [
+    {
+      "id": "podcast",
+      "name": "播客推荐",
+      "icon": "🎙️",
+      "description": "精选优质播客节目，涵盖科技、文化、职场等多元话题，随时随地获取新知。",
+      "image": "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=600&h=400&fit=crop",
+      "link": "/podcast"
+    },
+    {
+      "id": "movie",
+      "name": "电影推荐",
+      "icon": "🎬",
+      "description": "从经典到最新，涵盖各种类型的电影推荐，让你的观影列表永不枯竭。",
+      "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&h=400&fit=crop",
+      "link": "/movie"
+    },
+    {
+      "id": "game",
+      "name": "游戏世界",
+      "icon": "🎮",
+      "description": "最新游戏资讯与评测，无论是主机、PC还是手游，这里都有精彩推荐。",
+      "image": "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=600&h=400&fit=crop",
+      "link": "/game"
+    },
+    {
+      "id": "travel",
+      "name": "旅行探索",
+      "icon": "✈️",
+      "description": "发现世界美景，提供实用旅行攻略，让你的每一次旅程都充满惊喜。",
+      "image": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&h=400&fit=crop",
+      "link": "/travel"
+    },
+    {
+      "id": "feminism",
+      "name": "女权主义",
+      "icon": "⚧️",
+      "description": "了解女权主义历史发展，推荐优秀女权主题电影与视频资源。",
+      "image": "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=600&h=400&fit=crop",
+      "link": "/feminism"
+    },
+    {
+      "id": "programming",
+      "name": "编程世界",
+      "icon": "💻",
+      "description": "汇聚优质技术资源，分享学习心得与项目经验，提升你的技术能力。",
+      "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop",
+      "link": "/programming"
+    },
+    {
+      "id": "freelance",
+      "name": "自由职业",
+      "icon": "👩‍💻",
+      "description": "探索自由职业机会，了解远程工作资源，开启你的自由职业之旅。",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop",
+      "link": "/freelance"
+    },
+    {
+      "id": "cooking",
+      "name": "厨艺分享",
+      "icon": "🍳",
+      "description": "学习中国特色菜、西餐和面包制作，探索美食的无限可能。",
+      "image": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&h=400&fit=crop",
+      "link": "/cooking"
+    },
+    {
+      "id": "writing",
+      "name": "写作天地",
+      "icon": "✍️",
+      "description": "写作工具推荐、平台介绍、技巧分享，助你成为更好的写作者。",
+      "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop",
+      "link": "/writing"
+    },
+    {
+      "id": "script_kill",
+      "name": "剧本杀",
+      "icon": "🎭",
+      "description": "热门剧本杀推荐、密室逃脱攻略，体验沉浸式推理乐趣。",
+      "image": "https://images.unsplash.com/photo-1535905557558-afc4877a26fc?w=600&h=400&fit=crop",
+      "link": "/script_kill"
+    },
+    {
+      "id": "variety",
+      "name": "综艺节目",
+      "icon": "🎬",
+      "description": "中国和韩国热门综艺推荐，在线观看精彩内容。",
+      "image": "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600&h=400&fit=crop",
+      "link": "/variety"
+    },
+    {
+      "id": "werewolf",
+      "name": "狼人杀",
+      "icon": "🐺",
+      "description": "狼人杀规则、技巧分享，在线桌游平台推荐。",
+      "image": "https://images.unsplash.com/photo-1555685812-4b943f1cb0eb?w=600&h=400&fit=crop",
+      "link": "/werewolf"
+    },
+    {
+      "id": "finance",
+      "name": "金融知识",
+      "icon": "💰",
+      "description": "学习金融基础知识、股票投资、实用工具推荐。",
+      "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop",
+      "link": "/finance"
+    },
+    {
+      "id": "language",
+      "name": "语言学习",
+      "icon": "🌍",
+      "description": "英语、法语、德语、西班牙语、粤语学习资源。",
+      "image": "https://images.unsplash.com/photo-1534854638093-bada1813ca19?w=600&h=400&fit=crop",
+      "link": "/language"
+    },
+    {
+      "id": "notes",
+      "name": "我的笔记",
+      "icon": "📝",
+      "description": "记录想法、保存灵感，支持自动存档和便利贴功能。",
+      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop",
+      "link": "/notes"
+    }
+  ],
+  "writing": {
+    "tools": [
+      { "id": 1, "name": "Notion", "description": "强大的笔记和知识管理工具", "link": "https://www.notion.so/", "image": "https://placehold.co/600x400/000000/FFFFFF?text=Notion" },
+      { "id": 2, "name": "幕布", "description": "极简大纲笔记工具", "link": "https://mubu.com/", "image": "https://placehold.co/600x400/2B7FFF/FFFFFF?text=幕布" },
+      { "id": 3, "name": "Flomo", "description": "碎片化记录工具", "link": "https://flomoapp.com/", "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=Flomo" },
+      { "id": 4, "name": "石墨文档", "description": "在线协作文档工具", "link": "https://shimo.im/", "image": "https://placehold.co/600x400/4A90D9/FFFFFF?text=石墨文档" },
+      { "id": 5, "name": "语雀", "description": "阿里旗下的知识管理平台", "link": "https://www.yuque.com/", "image": "https://placehold.co/600x400/FF6A00/FFFFFF?text=语雀" },
+      { "id": 6, "name": "熊掌记", "description": "优雅的Markdown笔记应用", "link": "https://bear.app/", "image": "https://placehold.co/600x400/4169E1/FFFFFF?text=熊掌记" },
+      { "id": 7, "name": "橙瓜码字", "description": "专业网络小说创作工具", "link": "https://www.chenggua.com/", "image": "https://placehold.co/600x400/FF6B35/FFFFFF?text=橙瓜码字" },
+      { "id": 8, "name": "百灵码字", "description": "轻量级写作工具", "link": "https://www.bailingmaazi.com/", "image": "https://placehold.co/600x400/8B5CF6/FFFFFF?text=百灵码字" }
+    ],
+    "platforms": [
+      { "id": 1, "name": "晋江文学城", "description": "国内最大的女性网络文学平台", "link": "https://www.jjwxc.net/", "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=晋江文学城" },
+      { "id": 2, "name": "番茄小说", "description": "免费阅读平台", "link": "https://fanqienovel.com/", "image": "https://placehold.co/600x400/FF6B35/FFFFFF?text=番茄小说" },
+      { "id": 3, "name": "起点中文网", "description": "国内最大的原创文学平台", "link": "https://www.qidian.com/", "image": "https://placehold.co/600x400/FF4757/FFFFFF?text=起点中文网" },
+      { "id": 4, "name": "知乎", "description": "问答社区", "link": "https://www.zhihu.com/", "image": "https://placehold.co/600x400/0077E6/FFFFFF?text=知乎" },
+      { "id": 5, "name": "豆瓣阅读", "description": "优质电子书阅读平台", "link": "https://read.douban.com/", "image": "https://placehold.co/600x400/00B51D/FFFFFF?text=豆瓣阅读" },
+      { "id": 6, "name": "微信公众号", "description": "自媒体写作平台", "link": "https://mp.weixin.qq.com/", "image": "https://placehold.co/600x400/07C160/FFFFFF?text=微信公众号" }
+    ],
+    "skills": {
+      "short_story": [
+        { "id": 1, "title": "短篇小说的结构设计", "content": "短篇小说需要紧凑的结构。经典的三幕式结构包括：开场引入冲突、发展高潮、结尾升华主题。" },
+        { "id": 2, "title": "人物塑造技巧", "content": "短篇中人物不宜过多，聚焦1-2个主要角色。通过细节描写展现人物性格。" },
+        { "id": 3, "title": "悬念设置与节奏把控", "content": "在开头就抛出悬念，吸引读者继续阅读。合理安排段落长度。" },
+        { "id": 4, "title": "结尾的艺术", "content": "好的结尾能让故事余味悠长。可以采用开放式结尾引发思考。" }
+      ],
+      "novel": [
+        { "id": 1, "title": "长篇小说的大纲规划", "content": "动笔前先制定详细大纲，包括故事主线、人物弧光、关键情节节点。" },
+        { "id": 2, "title": "世界观构建", "content": "长篇小说需要完整的世界观设定，让读者沉浸在你创造的世界中。" },
+        { "id": 3, "title": "多线叙事技巧", "content": "长篇常采用多条故事线并行，注意各条线之间的呼应和交织。" },
+        { "id": 4, "title": "保持写作动力", "content": "长篇写作是马拉松，需要规律的写作习惯和持续的创作热情。" }
+      ],
+      "general": [
+        { "id": 1, "title": "观察生活的艺术", "content": "写作源于生活。培养观察力，留意身边人的言行举止和环境细节。" },
+        { "id": 2, "title": "词汇与句式训练", "content": "丰富词汇量，练习使用不同句式，让文字更有节奏感。" },
+        { "id": 3, "title": "修改与润色", "content": "好文章是改出来的。完成初稿后，从多个层面反复修改。" },
+        { "id": 4, "title": "阅读与积累", "content": "广泛阅读各类型作品，建立素材库，记录好词好句和灵感片段。" }
+      ]
+    },
+    "ebooks": [
+      { "id": 1, "name": "Z-Library", "description": "全球最大的免费电子书库", "link": "https://z-lib.org/", "image": "https://placehold.co/600x400/238636/FFFFFF?text=Z-Library" },
+      { "id": 2, "name": "Project Gutenberg", "description": "经典文学免费电子书库", "link": "https://www.gutenberg.org/", "image": "https://placehold.co/600x400/8B4513/FFFFFF?text=Project+Gutenberg" },
+      { "id": 3, "name": "Internet Archive", "description": "互联网档案馆", "link": "https://archive.org/", "image": "https://placehold.co/600x400/003366/FFFFFF?text=Internet+Archive" },
+      { "id": 4, "name": "LibGen", "description": "免费科学书籍和学术论文库", "link": "https://libgen.rs/", "image": "https://placehold.co/600x400/800080/FFFFFF?text=LibGen" },
+      { "id": 5, "name": "国家数字图书馆", "description": "中国国家图书馆的数字资源平台", "link": "http://www.nlc.cn/", "image": "https://placehold.co/600x400/C41E3A/FFFFFF?text=国家数字图书馆" },
+      { "id": 6, "name": "Open Library", "description": "开放图书馆项目", "link": "https://openlibrary.org/", "image": "https://placehold.co/600x400/008B8B/FFFFFF?text=Open+Library" }
+    ]
+  },
+  "languages": [
+    {
+      "id": 1,
+      "name": "英语",
+      "flag": "🇺🇸",
+      "description": "全球通用语言，国际商务和学术交流必备",
+      "level": "入门",
+      "resources": [
+        { "id": 1, "title": "BBC Learning English", "description": "BBC官方英语学习频道", "link": "https://www.bbc.co.uk/learningenglish", "image": "https://placehold.co/600x400/2E7D32/FFFFFF?text=BBC+English" },
+        { "id": 2, "title": "Duolingo", "description": "趣味英语学习APP", "link": "https://www.duolingo.com", "image": "https://placehold.co/600x400/4A148C/FFFFFF?text=Duolingo" },
+        { "id": 3, "title": "VOA Learning English", "description": "美国之音英语学习频道", "link": "https://learningenglish.voanews.com/", "image": "https://placehold.co/600x400/0288D1/FFFFFF?text=VOA" },
+        { "id": 4, "title": "English with Lucy", "description": "YouTube英语学习频道", "link": "https://www.youtube.com/c/EnglishwithLucy", "image": "https://placehold.co/600x400/FF0000/FFFFFF?text=YouTube" }
+      ],
+      "tips": ["每天坚持学习30分钟", "多听多练，模仿发音", "看英文电影和电视剧", "尝试用英语写日记"]
+    },
+    {
+      "id": 2,
+      "name": "法语",
+      "flag": "🇫🇷",
+      "description": "浪漫的语言，联合国官方语言之一",
+      "level": "入门",
+      "resources": [
+        { "id": 1, "title": "FrenchPod101", "description": "专业法语学习平台", "link": "https://www.frenchpod101.com/", "image": "https://placehold.co/600x400/0055A4/FFFFFF?text=FrenchPod101" },
+        { "id": 2, "title": "Coffee Break French", "description": "播客形式的法语课程", "link": "https://coffeebreaklanguages.com/french/", "image": "https://placehold.co/600x400/DC143C/FFFFFF?text=Coffee+Break" },
+        { "id": 3, "title": "Memrise法语", "description": "记忆法学习法语词汇", "link": "https://www.memrise.com/course/98/french/", "image": "https://placehold.co/600x400/00BFFF/FFFFFF?text=Memrise" },
+        { "id": 4, "title": "French with Vincent", "description": "YouTube法语频道", "link": "https://www.youtube.com/c/FrenchwithVincent", "image": "https://placehold.co/600x400/FF0000/FFFFFF?text=YouTube" }
+      ],
+      "tips": ["注重发音和语调", "学习法语歌曲", "用法语思考", "观看法国电影"]
+    },
+    {
+      "id": 3,
+      "name": "德语",
+      "flag": "🇩🇪",
+      "description": "严谨的语言，欧洲重要语言之一",
+      "level": "入门",
+      "resources": [
+        { "id": 1, "title": "GermanPod101", "description": "专业德语学习平台", "link": "https://www.germanpod101.com/", "image": "https://placehold.co/600x400/FFCC00/000000?text=GermanPod101" },
+        { "id": 2, "title": "Coffee Break German", "description": "播客形式的德语课程", "link": "https://coffeebreaklanguages.com/german/", "image": "https://placehold.co/600x400/DC143C/FFFFFF?text=Coffee+Break" },
+        { "id": 3, "title": "DW Learn German", "description": "德国之声德语学习频道", "link": "https://www.dw.com/en/learn-german/s-2469", "image": "https://placehold.co/600x400/003399/FFFFFF?text=DW+German" },
+        { "id": 4, "title": "German with Anja", "description": "YouTube德语频道", "link": "https://www.youtube.com/c/GermanwithAnja", "image": "https://placehold.co/600x400/FF0000/FFFFFF?text=YouTube" }
+      ],
+      "tips": ["掌握德语语法规则", "学习德语谚语", "练习德语发音", "阅读德语儿童读物"]
+    },
+    {
+      "id": 4,
+      "name": "西班牙语",
+      "flag": "🇪🇸",
+      "description": "世界第二大语言，20多个国家官方语言",
+      "level": "入门",
+      "resources": [
+        { "id": 1, "title": "SpanishPod101", "description": "专业西班牙语学习平台", "link": "https://www.spanishpod101.com/", "image": "https://placehold.co/600x400/FF0000/FFFFFF?text=SpanishPod101" },
+        { "id": 2, "title": "Butterfly Spanish", "description": "轻松有趣的西班牙语学习频道", "link": "https://www.youtube.com/c/ButterflySpanish", "image": "https://placehold.co/600x400/FF0000/FFFFFF?text=YouTube" },
+        { "id": 3, "title": "Coffee Break Spanish", "description": "播客形式的西班牙语课程", "link": "https://coffeebreaklanguages.com/spanish/", "image": "https://placehold.co/600x400/DC143C/FFFFFF?text=Coffee+Break" },
+        { "id": 4, "title": "BBC Mundo", "description": "BBC西班牙语新闻", "link": "https://www.bbc.com/mundo", "image": "https://placehold.co/600x400/2E7D32/FFFFFF?text=BBC+Mundo" }
+      ],
+      "tips": ["多听西班牙语音乐", "学习拉丁美洲文化", "练习大舌音", "用西班牙语购物"]
+    },
+    {
+      "id": 5,
+      "name": "粤语",
+      "flag": "🇭🇰",
+      "description": "中国南方重要方言，香港澳门官方语言",
+      "level": "入门",
+      "resources": [
+        { "id": 1, "title": "粤语学习网", "description": "专业粤语学习资源网站", "link": "https://www.yueyu.net/", "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=粤语学习" },
+        { "id": 2, "title": "Learn Cantonese with Paul", "description": "YouTube粤语频道", "link": "https://www.youtube.com/c/learncantonesewithpaul", "image": "https://placehold.co/600x400/FF0000/FFFFFF?text=YouTube" },
+        { "id": 3, "title": "粤语会话", "description": "日常粤语对话学习", "link": "https://www.cantonese.sheik.co.uk/", "image": "https://placehold.co/600x400/4169E1/FFFFFF?text=Cantonese" },
+        { "id": 4, "title": "香港电台", "description": "收听粤语广播", "link": "https://www.rthk.hk/", "image": "https://placehold.co/600x400/1E90FF/FFFFFF?text=RTHK" }
+      ],
+      "tips": ["多听粤语歌曲", "看香港电影和电视剧", "学习粤语拼音", "练习日常对话"]
+    }
+  ],
+  "learningTips": [
+    { "id": 1, "title": "设定明确目标", "content": "设定具体的学习目标，如：3个月内达到日常对话水平" },
+    { "id": 2, "title": "沉浸式学习", "content": "尽可能多地接触目标语言，改变手机和电脑语言设置" },
+    { "id": 3, "title": "多听多说", "content": "语言学习的关键是听说，不要害怕犯错" },
+    { "id": 4, "title": "使用记忆技巧", "content": "使用闪卡、联想记忆等方法记忆单词" },
+    { "id": 5, "title": "找到语伴", "content": "寻找语言交换伙伴，实践口语能力" },
+    { "id": 6, "title": "保持耐心", "content": "语言学习需要时间，每天进步一点点" }
+  ],
+  "finance": {
+    "basics": [
+      { "id": 1, "title": "什么是股票", "content": "股票是股份公司发行的所有权凭证，代表持有者对公司的部分所有权。" },
+      { "id": 2, "title": "股票市场", "content": "股票市场分为一级市场（发行市场）和二级市场（交易市场）。" },
+      { "id": 3, "title": "常见投资术语", "content": "PE市盈率、PB市净率、ROE净资产收益率是常用的投资分析指标。" },
+      { "id": 4, "title": "如何看K线图", "content": "K线图是股票价格走势的直观展示，红色阳线表示收盘价高于开盘价。" }
+    ],
+    "stockPlatforms": [
+      { "id": 1, "name": "东方财富", "description": "国内领先的财经资讯和交易平台", "link": "https://www.eastmoney.com/", "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=东方财富" },
+      { "id": 2, "name": "同花顺", "description": "专业的股票行情分析软件", "link": "https://www.10jqka.com.cn/", "image": "https://placehold.co/600x400/00D4AA/FFFFFF?text=同花顺" },
+      { "id": 3, "name": "雪球", "description": "投资者社区，分享投资观点和经验", "link": "https://xueqiu.com/", "image": "https://placehold.co/600x400/1E90FF/FFFFFF?text=雪球" },
+      { "id": 4, "name": "富途牛牛", "description": "一站式投资平台，支持港股美股", "link": "https://www.futu.com/", "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=富途牛牛" }
+    ],
+    "investmentTools": [
+      { "id": 1, "name": "基金", "description": "集合投资者资金进行专业投资", "link": "https://www.天天基金网.com/", "image": "https://placehold.co/600x400/98FB98/000000?text=基金" },
+      { "id": 2, "name": "债券", "description": "固定收益类投资产品", "link": "https://www.chinabond.com.cn/", "image": "https://placehold.co/600x400/87CEEB/000000?text=债券" },
+      { "id": 3, "name": "ETF", "description": "交易所交易基金，跟踪指数", "link": "https://www.csindex.com.cn/", "image": "https://placehold.co/600x400/FFD700/000000?text=ETF" },
+      { "id": 4, "name": "理财产品", "description": "银行发行的稳健型理财产品", "link": "https://www.icbc.com.cn/", "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=理财产品" }
+    ],
+    "macTools": [
+      { "id": 1, "name": "Alfred", "description": "效率神器，快速启动应用和搜索", "link": "https://www.alfredapp.com/", "category": "效率工具" },
+      { "id": 2, "name": "Notion", "description": "全能笔记和知识管理工具", "link": "https://www.notion.so/", "category": "笔记工具" },
+      { "id": 3, "name": "Rectangle", "description": "窗口管理工具，快速调整窗口大小", "link": "https://rectangleapp.com/", "category": "效率工具" },
+      { "id": 4, "name": "CleanMyMac", "description": "系统清理和优化工具", "link": "https://macpaw.com/cleanmymac", "category": "系统工具" },
+      { "id": 5, "name": "iStat Menus", "description": "系统状态监控工具", "link": "https://bjango.com/mac/istatmenus/", "category": "系统工具" },
+      { "id": 6, "name": "Grammarly", "description": "英文语法检查工具", "link": "https://www.grammarly.com/", "category": "写作工具" }
+    ],
+    "onlineResources": [
+      { "id": 1, "name": "GitHub", "description": "代码托管平台，学习优秀项目", "link": "https://github.com/", "category": "编程资源" },
+      { "id": 2, "name": "Stack Overflow", "description": "程序员问答社区", "link": "https://stackoverflow.com/", "category": "编程资源" },
+      { "id": 3, "name": "Medium", "description": "优质技术文章平台", "link": "https://medium.com/", "category": "阅读资源" },
+      { "id": 4, "name": "Coursera", "description": "在线课程平台，名校课程", "link": "https://www.coursera.org/", "category": "学习资源" },
+      { "id": 5, "name": "LeetCode", "description": "算法练习平台", "link": "https://leetcode.com/", "category": "编程资源" },
+      { "id": 6, "name": "MDN Web Docs", "description": "Web开发权威文档", "link": "https://developer.mozilla.org/", "category": "编程资源" }
+    ],
+    "appDev": [
+      { "id": 1, "title": "市场调研", "content": "了解目标市场需求，分析竞争对手，确定App定位和核心功能。" },
+      { "id": 2, "title": "设计规划", "content": "设计App架构、用户界面和用户体验，制作原型图。" },
+      { "id": 3, "title": "技术开发", "content": "选择合适的技术栈，开发核心功能，进行测试和调试。" },
+      { "id": 4, "title": "上架准备", "content": "准备App Store和Google Play上架材料，完成审核流程。" },
+      { "id": 5, "title": "广告投放", "content": "制定营销策略，使用Google Ads、Facebook Ads等平台进行推广。" },
+      { "id": 6, "title": "数据分析", "content": "分析用户数据，优化App功能，提升用户体验和留存率。" }
+    ]
+  },
+  "werewolf": {
+    "rules": "狼人杀是一款多人社交推理游戏。玩家分为狼人阵营和好人阵营。狼人每晚杀死一名玩家，好人通过白天投票找出狼人。",
+    "tips": ["观察玩家发言状态", "注意投票行为模式", "建立逻辑链条", "保持冷静分析"],
+    "onlineGames": [
+      { "id": 1, "name": "天天狼人杀", "type": "狼人杀", "description": "在线狼人杀游戏", "link": "https://www.ttlangrensha.com/", "play_link": "https://www.ttlangrensha.com/play", "image": "https://placehold.co/600x400/8B0000/FFFFFF?text=天天狼人杀", "playable": true },
+      { "id": 2, "name": "阿瓦隆", "type": "策略推理", "description": "亚瑟王传奇主题的身份推理游戏", "link": "https://www.avalon-game.com/", "play_link": "https://www.avalon-game.com/play", "image": "https://placehold.co/600x400/4169E1/FFFFFF?text=阿瓦隆", "playable": true },
+      { "id": 3, "name": "谁是卧底", "type": "语言推理", "description": "通过描述找出卧底", "link": "https://www.shuihiwodi.com/", "play_link": "https://www.shuihiwodi.com/play", "image": "https://placehold.co/600x400/FFD700/000000?text=谁是卧底", "playable": true },
+      { "id": 4, "name": "你画我猜", "type": "创意绘画", "description": "通过绘画让队友猜词", "link": "https://www.nihuawocai.com/", "play_link": "https://www.nihuawocai.com/play", "image": "https://placehold.co/600x400/00CED1/FFFFFF?text=你画我猜", "playable": true },
+      { "id": 5, "name": "炸弹猫咪", "type": "卡牌游戏", "description": "策略卡牌游戏，躲避炸弹", "link": "https://www.bombcat.com/", "play_link": "https://www.bombcat.com/play", "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=炸弹猫咪", "playable": true },
+      { "id": 6, "name": "UNO", "type": "卡牌游戏", "description": "经典卡牌游戏", "link": "https://www.uno-game.com/", "play_link": "https://www.uno-game.com/play", "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=UNO", "playable": true }
+    ]
+  }
+}

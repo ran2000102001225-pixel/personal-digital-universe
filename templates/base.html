@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Qianyi{% endblock %}</title>
+    <style>
+        /* 主题变量 */
+        :root {
+            --pink-light: #FFB6C1;
+            --pink-medium: #FF69B4;
+            --pink-dark: #FF1493;
+            --blue-light: #87CEEB;
+            --blue-medium: #00BFFF;
+            --blue-dark: #1E90FF;
+            --green-light: #98FB98;
+            --green-medium: #90EE90;
+            --green-dark: #3CB371;
+            --white: #FFFFFF;
+            --gray-light: #F5F5F5;
+            --gray-medium: #E0E0E0;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --current-bg: linear-gradient(135deg, 
+                rgba(255, 182, 193, 0.15) 0%, 
+                rgba(135, 206, 235, 0.15) 50%, 
+                rgba(152, 251, 152, 0.1) 100%);
+            --current-wallpaper: none;
+        }
+        
+        /* 红色科技主题 */
+        .theme-red {
+            --pink-light: #ff4444;
+            --pink-medium: #cc0000;
+            --pink-dark: #8b0000;
+            --blue-light: #33b5e5;
+            --blue-medium: #0099cc;
+            --blue-dark: #006699;
+            --green-light: #99cc00;
+            --green-medium: #669900;
+            --green-dark: #336600;
+            --current-bg: linear-gradient(135deg, 
+                rgba(255, 68, 68, 0.2) 0%, 
+                rgba(51, 181, 229, 0.15) 50%, 
+                rgba(255, 68, 68, 0.1) 100%);
+        }
+        
+        /* 粉色可爱主题 */
+        .theme-pink {
+            --pink-light: #FFB6C1;
+            --pink-medium: #FF69B4;
+            --pink-dark: #FF1493;
+            --blue-light: #87CEEB;
+            --blue-medium: #00BFFF;
+            --blue-dark: #1E90FF;
+            --green-light: #98FB98;
+            --green-medium: #90EE90;
+            --green-dark: #3CB371;
+            --current-bg: linear-gradient(135deg, 
+                rgba(255, 182, 193, 0.15) 0%, 
+                rgba(135, 206, 235, 0.15) 50%, 
+                rgba(152, 251, 152, 0.1) 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            background: var(--current-bg);
+            background-image: var(--current-wallpaper);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: -1;
+        }
+        
+        .header {
+            background: rgba(12, 12, 30, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 0.7rem 1.5rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 0.1em;
+        }
+
+        .logo:hover {
+            color: rgba(147, 112, 219, 0.9);
+            transition: color 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 18px;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav a:hover {
+            background: rgba(147, 112, 219, 0.4);
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 2rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(147, 112, 219, 0.5);
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+        
+        .cute-box {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+        }
+        
+        .cute-box:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.2);
+            border-color: var(--pink-medium);
+        }
+        
+        .cute-box img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 1.2rem;
+        }
+        
+        .card-content h3 {
+            font-size: 1.2rem;
+            color: var(--blue-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+        
+        .card-content a {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card-content a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+        
+        .category-tabs {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 2rem 0;
+            padding: 0 1rem;
+        }
+        
+        .category-tab {
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            background: var(--white);
+            border: 2px solid var(--pink-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+        
+        .category-tab:hover {
+            background: var(--pink-light);
+            color: var(--white);
+        }
+        
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--blue-medium) 100%);
+            color: var(--white);
+            border-color: var(--pink-medium);
+        }
+        
+        .theme-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--blue-medium) 100%);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .theme-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+        }
+        
+        .wallpaper-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--blue-medium) 100%);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .wallpaper-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+        }
+        
+        .wallpaper-panel {
+            position: fixed;
+            bottom: 140px;
+            right: 20px;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            max-width: 350px;
+            max-height: 500px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            border: 2px solid var(--pink-light);
+        }
+        
+        .wallpaper-panel.show {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .wallpaper-panel h3 {
+            margin-bottom: 1rem;
+            color: var(--blue-dark);
+            font-size: 1.1rem;
+        }
+        
+        .wallpaper-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+        }
+        
+        .wallpaper-item {
+            cursor: pointer;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .wallpaper-item:hover {
+            border-color: var(--pink-medium);
+            transform: scale(1.05);
+        }
+        
+        .wallpaper-item img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+        }
+        
+        .wallpaper-item span {
+            display: block;
+            padding: 0.3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            background: var(--gray-light);
+        }
+        
+        .color-picker {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .color-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .color-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        .theme-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .theme-option {
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            border: 2px solid transparent;
+        }
+        
+        .theme-option:hover {
+            transform: scale(1.05);
+        }
+        
+        .theme-option.theme-red-option {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: white;
+        }
+        
+        .theme-option.theme-pink-option {
+            background: linear-gradient(135deg, #FFB6C1 0%, #87CEEB 100%);
+            color: white;
+        }
+        
+        .theme-option.active {
+            border-color: var(--blue-dark);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            margin-top: 3rem;
+            border-top: 1px solid var(--gray-medium);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav {
+                gap: 0.3rem;
+            }
+            
+            .nav a {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .wallpaper-panel {
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body class="theme-red">
+    <header class="header">
+        <div class="header-content">
+            <a href="/" class="logo">🌸 Qianyi</a>
+            <nav class="nav">
+                <a href="/podcast">🎙️ 播客</a>
+                <a href="/movie">🎬 电影</a>
+                <a href="/game">🎮 游戏</a>
+                <a href="/travel">✈️ 旅行</a>
+                <a href="/feminism">⚧️ 女权</a>
+                <a href="/programming">💻 编程</a>
+                <a href="/freelance">👩‍💻 自由职业</a>
+                <a href="/cooking">🍳 厨艺</a>
+                <a href="/writing">✍️ 写作</a>
+                <a href="/script_kill">🎭 剧本杀</a>
+                <a href="/variety">🎬 综艺</a>
+                <a href="/werewolf">🐺 狼人杀</a>
+                <a href="/finance">💰 金融</a>
+                <a href="/language">🌍 语言</a>
+                <a href="/notes">📝 笔记</a>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    
+    <button class="theme-btn" onclick="toggleThemePanel()" title="切换主题">🎨</button>
+    <button class="wallpaper-btn" onclick="toggleWallpaperPanel()" title="切换壁纸">🖼️</button>
+    
+    <div class="wallpaper-panel" id="themePanel">
+        <h3>🌈 选择主题</h3>
+        <div class="theme-selector">
+            <div class="theme-option theme-red-option" onclick="setTheme('red')">🔥 红色科技</div>
+            <div class="theme-option theme-pink-option" onclick="setTheme('pink')">🌸 粉色可爱</div>
+        </div>
+    </div>
+    
+    <div class="wallpaper-panel" id="wallpaperPanel">
+        <h3>🌈 更换壁纸</h3>
+        <div class="wallpaper-grid" id="wallpaperGrid"></div>
+        <h3 style="margin-top: 1rem;">🎨 背景颜色</h3>
+        <div class="color-picker">
+            <button class="color-btn" style="background: linear-gradient(135deg, #FFB6C1, #87CEEB);" onclick="changeBgColor('pink-blue')"></button>
+            <button class="color-btn" style="background: linear-gradient(135deg, #98FB98, #87CEEB);" onclick="changeBgColor('green-blue')"></button>
+            <button class="color-btn" style="background: linear-gradient(135deg, #FFB6C1, #FF69B4);" onclick="changeBgColor('pink-pink')"></button>
+            <button class="color-btn" style="background: linear-gradient(135deg, #E6E6FA, #87CEEB);" onclick="changeBgColor('lavender-blue')"></button>
+            <button class="color-btn" style="background: #FFFFFF;" onclick="changeBgColor('white')"></button>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>&copy; 2024 Qianyi | 保持对世界的热忱和探索欲 ✨</p>
+    </footer>
+    
+    <script>
+        const wallpapers = [
+            { id: 1, name: '粉色樱花', url: 'https://placehold.co/1920x1080/FFB6C1/FFFFFF?text=Sakura' },
+            { id: 2, name: '蓝色天空', url: 'https://placehold.co/1920x1080/87CEEB/FFFFFF?text=Sky' },
+            { id: 3, name: '绿色森林', url: 'https://placehold.co/1920x1080/98FB98/000000?text=Forest' },
+            { id: 4, name: '浪漫夕阳', url: 'https://placehold.co/1920x1080/FF6B6B/FFFFFF?text=Sunset' },
+            { id: 5, name: '清新草地', url: 'https://placehold.co/1920x1080/7BC955/FFFFFF?text=Grass' },
+            { id: 6, name: '梦幻极光', url: 'https://placehold.co/1920x1080/4ECDC4/FFFFFF?text=Aurora' }
+        ];
+        
+        function initWallpaperPanel() {
+            const grid = document.getElementById('wallpaperGrid');
+            wallpapers.forEach(wp => {
+                const thumbUrl = wp.url.replace('1920x1080', '300x200');
+                const item = document.createElement('div');
+                item.className = 'wallpaper-item';
+                item.innerHTML = `<img src="${thumbUrl}" alt="${wp.name}"><span>${wp.name}</span>`;
+                item.onclick = () => changeWallpaper(wp.url);
+                grid.appendChild(item);
+            });
+        }
+        
+        function toggleWallpaperPanel() {
+            const panel = document.getElementById('wallpaperPanel');
+            const themePanel = document.getElementById('themePanel');
+            themePanel.classList.remove('show');
+            panel.classList.toggle('show');
+        }
+        
+        function toggleThemePanel() {
+            const panel = document.getElementById('themePanel');
+            const wallpaperPanel = document.getElementById('wallpaperPanel');
+            wallpaperPanel.classList.remove('show');
+            panel.classList.toggle('show');
+            updateThemeOptions();
+        }
+        
+        function changeWallpaper(url) {
+            document.body.style.setProperty('--current-wallpaper', `url(${url})`);
+            localStorage.setItem('wallpaper', url);
+        }
+        
+        function changeBgColor(type) {
+            const colors = {
+                'pink-blue': 'linear-gradient(135deg, rgba(255, 182, 193, 0.15) 0%, rgba(135, 206, 235, 0.15) 50%, rgba(152, 251, 152, 0.1) 100%)',
+                'green-blue': 'linear-gradient(135deg, rgba(152, 251, 152, 0.15) 0%, rgba(135, 206, 235, 0.15) 50%, rgba(255, 182, 193, 0.1) 100%)',
+                'pink-pink': 'linear-gradient(135deg, rgba(255, 182, 193, 0.2) 0%, rgba(255, 105, 180, 0.15) 50%, rgba(255, 182, 193, 0.1) 100%)',
+                'lavender-blue': 'linear-gradient(135deg, rgba(230, 230, 250, 0.15) 0%, rgba(135, 206, 235, 0.15) 50%, rgba(255, 182, 193, 0.1) 100%)',
+                'white': 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.9) 100%)'
+            };
+            document.body.style.setProperty('--current-bg', colors[type]);
+            localStorage.setItem('bgcolor', type);
+        }
+        
+        function setTheme(theme) {
+            document.body.className = `theme-${theme}`;
+            localStorage.setItem('theme', theme);
+            updateThemeOptions();
+        }
+        
+        function updateThemeOptions() {
+            const currentTheme = localStorage.getItem('theme') || 'red';
+            document.querySelectorAll('.theme-option').forEach(opt => {
+                opt.classList.remove('active');
+                if (opt.classList.contains(`theme-${currentTheme}-option`)) {
+                    opt.classList.add('active');
+                }
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initWallpaperPanel();
+            const savedTheme = localStorage.getItem('theme') || 'red';
+            const savedWallpaper = localStorage.getItem('wallpaper');
+            const savedColor = localStorage.getItem('bgcolor');
+            
+            if (savedTheme) {
+                setTheme(savedTheme);
+            }
+            if (savedWallpaper) {
+                document.body.style.setProperty('--current-wallpaper', `url(${savedWallpaper})`);
+            }
+            if (savedColor) {
+                changeBgColor(savedColor);
+            }
+        });
+        
+        document.addEventListener('click', function(e) {
+            const wallpaperPanel = document.getElementById('wallpaperPanel');
+            const themePanel = document.getElementById('themePanel');
+            const wallpaperBtn = document.querySelector('.wallpaper-btn');
+            const themeBtn = document.querySelector('.theme-btn');
+            
+            if (!wallpaperPanel.contains(e.target) && !wallpaperBtn.contains(e.target)) {
+                wallpaperPanel.classList.remove('show');
+            }
+            if (!themePanel.contains(e.target) && !themeBtn.contains(e.target)) {
+                themePanel.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

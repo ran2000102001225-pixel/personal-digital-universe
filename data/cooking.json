@@ -1,0 +1,294 @@
+{
+    "categories": [
+        {
+            "id": 1,
+            "name": "中国特色菜",
+            "icon": "🥡",
+            "recipes": [
+                {
+                    "id": 1,
+                    "title": "宫保鸡丁",
+                    "description": "经典川菜，鸡肉鲜嫩，花生香脆，辣中带甜。",
+                    "link": "https://www.xiachufang.com/recipe/100427268/",
+                    "image": "https://placehold.co/600x400/C41E3A/FFFFFF?text=Kung+Pao+Chicken"
+                },
+                {
+                    "id": 2,
+                    "title": "麻婆豆腐",
+                    "description": "四川传统名菜，豆腐嫩滑，麻辣鲜香。",
+                    "link": "https://www.xiachufang.com/recipe/100427269/",
+                    "image": "https://placehold.co/600x400/C41E3A/FFFFFF?text=Mapo+Tofu"
+                },
+                {
+                    "id": 3,
+                    "title": "糖醋排骨",
+                    "description": "酸甜可口，外酥里嫩的经典中式菜肴。",
+                    "link": "https://www.xiachufang.com/recipe/100427270/",
+                    "image": "https://placehold.co/600x400/C41E3A/FFFFFF?text=Sweet+Sour+Pork"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "name": "西餐",
+            "icon": "🍝",
+            "recipes": [
+                {
+                    "id": 1,
+                    "title": "意大利面",
+                    "description": "经典意大利面，搭配番茄酱和各种配料。",
+                    "link": "https://www.bbcgoodfood.com/recipes/classic-spaghetti-bolognese",
+                    "image": "https://placehold.co/600x400/008C45/FFFFFF?text=Spaghetti"
+                },
+                {
+                    "id": 2,
+                    "title": "牛排",
+                    "description": "完美煎制的牛排，外焦里嫩，口感绝佳。",
+                    "link": "https://www.bbcgoodfood.com/recipes/perfect-steak",
+                    "image": "https://placehold.co/600x400/8B4513/FFFFFF?text=Steak"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "name": "面包",
+            "icon": "🍞",
+            "recipes": [
+                {
+                    "id": 1,
+                    "title": "法式长棍面包",
+                    "description": "经典法式面包，外皮酥脆，内部柔软。",
+                    "link": "https://www.kingarthurbaking.com/recipes/french-baguette-recipe",
+                    "image": "https://placehold.co/600x400/D2691E/FFFFFF?text=French+Baguette"
+                },
+                {
+                    "id": 2,
+                    "title": "全麦面包",
+                    "description": "健康营养的全麦面包，富含膳食纤维。",
+                    "link": "https://www.kingarthurbaking.com/recipes/whole-wheat-bread-recipe",
+                    "image": "https://placehold.co/600x400/DAA520/FFFFFF?text=Whole+Wheat+Bread"
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "name": "烘焙甜点",
+            "icon": "🍰",
+            "recipes": [
+                {
+                    "id": 1,
+                    "title": "提拉米苏",
+                    "description": "经典意大利甜点，咖啡与马斯卡彭的完美结合。",
+                    "link": "https://www.bbcgoodfood.com/recipes/tiramisu",
+                    "image": "https://placehold.co/600x400/8B0000/FFFFFF?text=Tiramisu"
+                },
+                {
+                    "id": 2,
+                    "title": "芝士蛋糕",
+                    "description": "浓郁绵密的芝士蛋糕，口感细腻。",
+                    "link": "https://www.kingarthurbaking.com/recipes/new-york-style-cheesecake-recipe",
+                    "image": "https://placehold.co/600x400/FFD700/FFFFFF?text=Cheesecake"
+                },
+                {
+                    "id": 3,
+                    "title": "戚风蛋糕",
+                    "description": "柔软轻盈的戚风蛋糕，入口即化。",
+                    "link": "https://www.xiachufang.com/recipe/100427271/",
+                    "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=Chiffon+Cake"
+                }
+            ]
+        }
+    ],
+    "baking_links": [
+        {
+            "id": 1,
+            "name": "下厨房",
+            "description": "国内最大的美食社区，烘焙食谱丰富",
+            "link": "https://www.xiachufang.com/",
+            "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=下厨房"
+        },
+        {
+            "id": 2,
+            "name": "小红书",
+            "description": "分享各种烘焙教程和美食打卡",
+            "link": "https://www.xiaohongshu.com/",
+            "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=小红书"
+        },
+        {
+            "id": 3,
+            "name": "抖音",
+            "description": "短视频烘焙教程，简单易学",
+            "link": "https://www.douyin.com/",
+            "image": "https://placehold.co/600x400/000000/FFFFFF?text=抖音"
+        },
+        {
+            "id": 4,
+            "name": "YouTube",
+            "description": "国外烘焙达人教程，专业详细",
+            "link": "https://www.youtube.com/",
+            "image": "https://placehold.co/600x400/FF0000/FFFFFF?text=YouTube"
+        },
+        {
+            "id": 5,
+            "name": "King Arthur Baking",
+            "description": "专业烘焙网站，配方可靠",
+            "link": "https://www.kingarthurbaking.com/",
+            "image": "https://placehold.co/600x400/8B4513/FFFFFF?text=King+Arthur"
+        },
+        {
+            "id": 6,
+            "name": "Bon Appétit",
+            "description": "美食杂志官网，高级烘焙教程",
+            "link": "https://www.bonappetit.com/",
+            "image": "https://placehold.co/600x400/000000/FFFFFF?text=Bon+Appetit"
+        }
+    ],
+    "china_food_map": [
+        {
+            "id": 1,
+            "province": "四川",
+            "capital": "成都",
+            "cuisine": "川菜",
+            "famous_dishes": [
+                {"name": "麻婆豆腐", "description": "麻辣鲜香，嫩滑可口"},
+                {"name": "水煮鱼", "description": "麻辣过瘾，鱼肉鲜嫩"},
+                {"name": "回锅肉", "description": "肥而不腻，咸香适口"}
+            ],
+            "image": "https://placehold.co/600x400/C41E3A/FFFFFF?text=四川美食"
+        },
+        {
+            "id": 2,
+            "province": "广东",
+            "capital": "广州",
+            "cuisine": "粤菜",
+            "famous_dishes": [
+                {"name": "白切鸡", "description": "皮脆肉嫩，原汁原味"},
+                {"name": "烧腊", "description": "色泽红亮，香味浓郁"},
+                {"name": "清蒸鱼", "description": "鲜嫩爽滑，清淡可口"}
+            ],
+            "image": "https://placehold.co/600x400/2E7D32/FFFFFF?text=广东美食"
+        },
+        {
+            "id": 3,
+            "province": "山东",
+            "capital": "济南",
+            "cuisine": "鲁菜",
+            "famous_dishes": [
+                {"name": "糖醋黄河鲤鱼", "description": "外酥里嫩，酸甜适口"},
+                {"name": "九转大肠", "description": "色泽红润，肥而不腻"},
+                {"name": "葱烧海参", "description": "葱香浓郁，海参软糯"}
+            ],
+            "image": "https://placehold.co/600x400/1565C0/FFFFFF?text=山东美食"
+        },
+        {
+            "id": 4,
+            "province": "江苏",
+            "capital": "南京",
+            "cuisine": "苏菜",
+            "famous_dishes": [
+                {"name": "松鼠桂鱼", "description": "外酥里嫩，酸甜可口"},
+                {"name": "狮子头", "description": "肉质鲜嫩，汤汁浓郁"},
+                {"name": "盐水鸭", "description": "皮白肉嫩，咸香适口"}
+            ],
+            "image": "https://placehold.co/600x400/0288D1/FFFFFF?text=江苏美食"
+        },
+        {
+            "id": 5,
+            "province": "浙江",
+            "capital": "杭州",
+            "cuisine": "浙菜",
+            "famous_dishes": [
+                {"name": "西湖醋鱼", "description": "酸甜适口，鱼肉鲜嫩"},
+                {"name": "龙井虾仁", "description": "茶香浓郁，虾仁鲜嫩"},
+                {"name": "叫化鸡", "description": "香气扑鼻，肉质酥烂"}
+            ],
+            "image": "https://placehold.co/600x400/00BFA5/FFFFFF?text=浙江美食"
+        },
+        {
+            "id": 6,
+            "province": "湖南",
+            "capital": "长沙",
+            "cuisine": "湘菜",
+            "famous_dishes": [
+                {"name": "剁椒鱼头", "description": "酸辣开胃，鱼头鲜嫩"},
+                {"name": "辣椒炒肉", "description": "香辣下饭，经典家常菜"},
+                {"name": "臭豆腐", "description": "闻臭吃香，外酥里嫩"}
+            ],
+            "image": "https://placehold.co/600x400/E65100/FFFFFF?text=湖南美食"
+        },
+        {
+            "id": 7,
+            "province": "北京",
+            "capital": "北京",
+            "cuisine": "京菜",
+            "famous_dishes": [
+                {"name": "北京烤鸭", "description": "皮脆肉嫩，肥而不腻"},
+                {"name": "炸酱面", "description": "酱香浓郁，筋道爽滑"},
+                {"name": "涮羊肉", "description": "清汤涮肉，鲜嫩可口"}
+            ],
+            "image": "https://placehold.co/600x400/795548/FFFFFF?text=北京美食"
+        },
+        {
+            "id": 8,
+            "province": "上海",
+            "capital": "上海",
+            "cuisine": "本帮菜",
+            "famous_dishes": [
+                {"name": "红烧肉", "description": "色泽红亮，肥而不腻"},
+                {"name": "响油鳝糊", "description": "鲜香爽滑，口感丰富"},
+                {"name": "生煎包", "description": "底脆馅鲜，汤汁浓郁"}
+            ],
+            "image": "https://placehold.co/600x400/5D4037/FFFFFF?text=上海美食"
+        }
+    ],
+    "world_cuisines": [
+        {
+            "id": 1,
+            "country": "意大利",
+            "flag": "🇮🇹",
+            "famous_dishes": ["披萨", "意大利面", "提拉米苏", "意式咖啡"],
+            "description": "以橄榄油、番茄、奶酪为主要食材，口味丰富",
+            "image": "https://placehold.co/600x400/008C45/FFFFFF?text=意大利美食"
+        },
+        {
+            "id": 2,
+            "country": "法国",
+            "flag": "🇫🇷",
+            "famous_dishes": ["法式蜗牛", "鹅肝酱", "马卡龙", "红酒炖牛肉"],
+            "description": "精致优雅，注重酱汁和烹饪技巧",
+            "image": "https://placehold.co/600x400/0055A4/FFFFFF?text=法国美食"
+        },
+        {
+            "id": 3,
+            "country": "日本",
+            "flag": "🇯🇵",
+            "famous_dishes": ["寿司", "刺身", "拉面", "天妇罗"],
+            "description": "注重食材原味，讲究新鲜和摆盘",
+            "image": "https://placehold.co/600x400/BC002D/FFFFFF?text=日本美食"
+        },
+        {
+            "id": 4,
+            "country": "韩国",
+            "flag": "🇰🇷",
+            "famous_dishes": ["烤肉", "泡菜", "石锅拌饭", "部队火锅"],
+            "description": "辛辣开胃，注重发酵食品",
+            "image": "https://placehold.co/600x400/003478/FFFFFF?text=韩国美食"
+        },
+        {
+            "id": 5,
+            "country": "泰国",
+            "flag": "🇹🇭",
+            "famous_dishes": ["冬阴功汤", "咖喱", "芒果糯米饭", "炒河粉"],
+            "description": "酸甜辣平衡，香料丰富",
+            "image": "https://placehold.co/600x400/2E7D32/FFFFFF?text=泰国美食"
+        },
+        {
+            "id": 6,
+            "country": "墨西哥",
+            "flag": "🇲🇽",
+            "famous_dishes": ["塔可", "玉米卷", "莎莎酱", "墨西哥辣椒"],
+            "description": "玉米、豆类、辣椒为主要食材，色彩丰富",
+            "image": "https://placehold.co/600x400/006847/FFFFFF?text=墨西哥美食"
+        }
+    ]
+}

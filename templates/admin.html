@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+
+{% block title %}网站管理{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h1 class="glow-text">⚙️ 网站管理</h1>
+        <p>管理网站内容，添加、编辑和删除数据</p>
+    </div>
+    
+    <div class="admin-section">
+        <h2>内容管理</h2>
+        <div class="category-tabs">
+            <div class="category-tab active" data-category="podcast">🎙️ 播客</div>
+            <div class="category-tab" data-category="movie">🎬 电影</div>
+            <div class="category-tab" data-category="game">🎮 游戏</div>
+            <div class="category-tab" data-category="travel">✈️ 旅行</div>
+            <div class="category-tab" data-category="feminism">⚧️ 女权主义</div>
+            <div class="category-tab" data-category="programming">💻 编程</div>
+            <div class="category-tab" data-category="freelance">👩‍💻 自由职业</div>
+            <div class="category-tab" data-category="cooking">🍳 厨艺</div>
+            <div class="category-tab" data-category="blog">📝 博客</div>
+        </div>
+        
+        <div id="content-area">
+            <h3>加载中...</h3>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.category-tab');
+            const contentArea = document.getElementById('content-area');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const category = this.dataset.category;
+                    
+                    // 更新选中状态
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 加载内容
+                    loadContent(category);
+                });
+            });
+            
+            // 默认加载第一个分类
+            loadContent('podcast');
+            
+            function loadContent(category) {
+                contentArea.innerHTML = '<h3>加载中...</h3>';
+                
+                fetch(`/api/${category}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            renderContent(category, data.data);
+                        } else {
+                            contentArea.innerHTML = '<h3>加载失败</h3>';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        contentArea.innerHTML = '<h3>加载失败</h3>';
+                    });
+            }
+            
+            function renderContent(category, data) {
+                let html = '';
+                
+                if (category === 'game') {
+                    html = `
+                        <h3>游戏分类</h3>
+                        <div class="grid">
+                            ${data.categories.map(item => `
+                                <div class="card">
+                                    ${item.image ? `<img src="${item.image}" alt="${item.name}" class="card-image">` : ''}
+                                    <div class="card-content">
+                                        <h4>${item.name}</h4>
+                                        <p>${item.description}</p>
+                                        <a href="${item.link}" target="_blank">查看</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <h3>地区游戏</h3>
+                        <div class="grid">
+                            ${data.regions.map(item => `
+                                <div class="card">
+                                    ${item.image ? `<img src="${item.image}" alt="${item.name}" class="card-image">` : ''}
+                                    <div class="card-content">
+                                        <h4>${item.name}</h4>
+                                        <p>${item.description}</p>
+                                        <a href="${item.link}" target="_blank">查看</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <h3>游戏排行榜</h3>
+                        <div class="grid">
+                            ${data.rankings.map(item => `
+                                <div class="card">
+                                    ${item.image ? `<img src="${item.image}" alt="${item.name}" class="card-image">` : ''}
+                                    <div class="card-content">
+                                        <h4>${item.name}</h4>
+                                        <p>${item.description}</p>
+                                        <a href="${item.link}" target="_blank">查看</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (category === 'feminism') {
+                    html = `
+                        <h3>最新新闻</h3>
+                        <div class="grid">
+                            ${data.news.map(item => `
+                                <div class="news-card">
+                                    <h4>${item.title}</h4>
+                                    <p class="meta">${item.date} - ${item.source}</p>
+                                    <p>${item.summary}</p>
+                                    <a href="${item.link}" target="_blank">阅读</a>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <h3>历史</h3>
+                        <div class="grid">
+                            ${data.history.map(item => `
+                                <div class="card">
+                                    ${item.image ? `<img src="${item.image}" alt="${item.title}" class="card-image">` : ''}
+                                    <div class="card-content">
+                                        <h4>${item.title}</h4>
+                                        <p>${item.description}</p>
+                                        <a href="${item.link}" target="_blank">查看</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <h3>视频</h3>
+                        <div class="grid">
+                            ${data.videos.map(item => `
+                                <div class="card">
+                                    ${item.image ? `<img src="${item.image}" alt="${item.title}" class="card-image">` : ''}
+                                    <div class="card-content">
+                                        <h4>${item.title}</h4>
+                                        <p>${item.description}</p>
+                                        <a href="${item.link}" target="_blank">观看</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (category === 'travel') {
+                    html = `
+                        <h3>目的地</h3>
+                        <div class="grid">
+                            ${data.destinations.map(item => `
+                                <div class="card">
+                                    ${item.image ? `<img src="${item.image}" alt="${item.name}" class="card-image">` : ''}
+                                    <div class="card-content">
+                                        <h4>${item.name}</h4>
+                                        <p>${item.description}</p>
+                                        <a href="${item.link}" target="_blank">查看</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <h3>攻略</h3>
+                        <div class="grid">
+                            ${data.guides.map(item => `
+                                <div class="card">
+                                    ${item.image ? `<img src="${item.image}" alt="${item.title}" class="card-image">` : ''}
+                                    <div class="card-content">
+                                        <h4>${item.title}</h4>
+                                        <p>${item.description}</p>
+                                        <a href="${item.link}" target="_blank">查看</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (category === 'freelance') {
+                    html = `
+                        <h3>自由职业网站</h3>
+                        <div class="grid">
+                            ${data.websites.map(item => `
+                                <div class="card">
+                                    ${item.image ? `<img src="${item.image}" alt="${item.name}" class="card-image">` : ''}
+                                    <div class="card-content">
+                                        <h4>${item.name}</h4>
+                                        <p>${item.description}</p>
+                                        <a href="${item.link}" target="_blank">访问</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <h3>自由职业者博客</h3>
+                        <div class="grid">
+                            ${data.blogs.map(item => `
+                                <div class="card">
+                                    ${item.image ? `<img src="${item.image}" alt="${item.title}" class="card-image">` : ''}
+                                    <div class="card-content">
+                                        <h4>${item.title}</h4>
+                                        <p>${item.description}</p>
+                                        <a href="${item.link}" target="_blank">阅读</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (category === 'cooking') {
+                    html = `
+                        ${data.categories.map(category => `
+                            <h3>${category.icon} ${category.name}</h3>
+                            <div class="grid">
+                                ${category.recipes.map(recipe => `
+                                    <div class="card">
+                                        ${recipe.image ? `<img src="${recipe.image}" alt="${recipe.title}" class="card-image">` : ''}
+                                        <div class="card-content">
+                                            <h4>${recipe.title}</h4>
+                                            <p>${recipe.description}</p>
+                                            <a href="${recipe.link}" target="_blank">查看做法</a>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `).join('')}
+                    `;
+                } else if (category === 'programming') {
+                    html = `
+                        <h3>技术资源</h3>
+                        <div class="grid">
+                            ${data.map(item => `
+                                <div class="card">
+                                    ${item.image ? `<img src="${item.image}" alt="${item.title}" class="card-image">` : ''}
+                                    <div class="card-content">
+                                        <h4>${item.title}</h4>
+                                        <p>${item.description}</p>
+                                        <a href="${item.link}" target="_blank">访问</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                } else if (category === 'blog') {
+                    html = `
+                        <h3>个人博客</h3>
+                        <div class="card">
+                            ${data.image ? `<img src="${data.image}" alt="${data.title}" class="card-image">` : ''}
+                            <div class="card-content">
+                                <h4>${data.title}</h4>
+                                <p>${data.description}</p>
+                                <ul>
+                                    ${data.content.map(item => `<li>${item}</li>`).join('')}
+                                </ul>
+                                <a href="${data.link}" target="_blank">访问博客</a>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // 处理其他简单列表类型
+                    html = `
+                        <div class="grid">
+                            ${data.map(item => `
+                                <div class="card">
+                                    ${item.image ? `<img src="${item.image}" alt="${item.title}" class="card-image">` : ''}
+                                    <div class="card-content">
+                                        <h4>${item.title}</h4>
+                                        <p>${item.description}</p>
+                                        <a href="${item.link}" target="_blank">访问</a>
+                                        ${item.spotify_link ? `<a href="${item.spotify_link}" target="_blank" style="margin-left: 10px;">Spotify</a>` : ''}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+                
+                contentArea.innerHTML = html;
+            }
+        });
+    </script>
+{% endblock %}

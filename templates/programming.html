@@ -1,0 +1,513 @@
+{% extends 'base.html' %}
+
+{% block title %}编程知识{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h1 class="glow-text">💻 编程世界</h1>
+        <p>汇聚优质技术资源，提升编程能力</p>
+    </div>
+    
+    <div class="category-tabs">
+        <div class="category-tab active" data-category="resources">🔗 技术资源</div>
+        <div class="category-tab" data-category="github">🐙 GitHub</div>
+        <div class="category-tab" data-category="universities">🎓 大学课程</div>
+        <div class="category-tab" data-category="textbooks">📚 经典教材</div>
+        <div class="category-tab" data-category="software">🛠️ 开发软件</div>
+        <div class="category-tab" data-category="ai_news">🤖 AI大模型</div>
+        <div class="category-tab" data-category="jobs">💼 求职平台</div>
+        <div class="category-tab" data-category="freelance">🌐 远程工作</div>
+    </div>
+    
+    <div id="programming-container">
+        <h2>🔗 技术资源链接</h2>
+        <div class="grid">
+            {% for resource in programming.resources %}
+            <div class="card">
+                {% if resource.image %}
+                <img src="{{ resource.image }}" alt="{{ resource.title }}" class="card-image" onerror="this.src='https://placehold.co/600x400/667EEA/FFFFFF?text={{ resource.title }}'">
+                {% endif %}
+                <div class="card-content">
+                    <h3>{{ resource.title }}</h3>
+                    <p>{{ resource.description }}</p>
+                    <a href="{{ resource.link }}" target="_blank">🔗 访问</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="blog-section">
+        {% if blog.image %}
+        <img src="{{ blog.image }}" alt="{{ blog.title }}" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px; margin-bottom: 1.5rem;">
+        {% endif %}
+        <h3>{{ blog.title }}</h3>
+        <p>{{ blog.description }}</p>
+        <h4 style="color: var(--pink-medium); margin-top: 1.5rem;">📝 主要内容包括：</h4>
+        <ul>
+            {% for item in blog.content %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+        <a href="{{ blog.link }}" target="_blank" style="margin-top: 1.5rem; display: inline-block;">📝 访问博客</a>
+    </div>
+    
+    <style>
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+        
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+        }
+        
+        .card-content {
+            padding: 1.2rem;
+        }
+        
+        .card-content h3 {
+            color: var(--blue-dark);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .card-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .card-content a {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card-content a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+        
+        .blog-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+        }
+        
+        .blog-section h3 {
+            color: var(--blue-dark);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .blog-section p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        
+        .blog-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .blog-section li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--gray-light);
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+        
+        .blog-section li:before {
+            content: '✨ ';
+        }
+        
+        .blog-section a {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--blue-medium) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .blog-section a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+        
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+        
+        .category-tab {
+            padding: 0.6rem 1.5rem;
+            background: white;
+            border: 2px solid var(--pink-light);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+        
+        .category-tab:hover {
+            background: var(--pink-light);
+            color: white;
+        }
+        
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--blue-medium) 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .section-intro {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--pink-medium);
+        }
+        
+        .section-intro h3 {
+            color: var(--blue-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-intro p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+        }
+        
+        .news-card h3 {
+            color: var(--blue-dark);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .news-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .news-card .source {
+            display: inline-block;
+            background: var(--pink-light);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+        
+        .news-card .date {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        
+        .news-card a {
+            display: inline-block;
+            margin-top: 0.8rem;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+        
+        .textbook-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .textbook-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+        }
+        
+        .textbook-card h3 {
+            color: var(--blue-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .textbook-card .author {
+            color: var(--pink-medium);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .textbook-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .textbook-card a {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+        
+        .university-section {
+            margin-bottom: 2rem;
+        }
+        
+        .university-section h3 {
+            color: var(--blue-dark);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--pink-light);
+        }
+    </style>
+    
+    <script>
+        const programmingData = {{ programming | tojson }};
+        
+        const sectionInfo = {
+            resources: {
+                title: '🔗 技术资源链接',
+                intro: '优质的技术学习资源，帮助你掌握编程技能',
+                data: programmingData.resources
+            },
+            github: {
+                title: '🐙 GitHub资源',
+                intro: '探索GitHub热门项目和学习资源',
+                data: null
+            },
+            universities: {
+                title: '🎓 大学课程资源',
+                intro: '国内外顶尖大学的计算机课程，系统学习计算机科学',
+                data: null
+            },
+            textbooks: {
+                title: '📚 经典计算机教材',
+                intro: '计算机科学经典书籍推荐，扎实的理论基础',
+                data: programmingData.textbooks
+            },
+            software: {
+                title: '🛠️ 程序员开发软件',
+                intro: '提升开发效率的必备工具',
+                data: programmingData.software
+            },
+            ai_news: {
+                title: '🤖 AI大模型最新资讯',
+                intro: '追踪人工智能和大模型领域的最新动态',
+                data: programmingData.ai_news
+            },
+            jobs: {
+                title: '💼 计算机求职平台',
+                intro: '找到理想的程序员工作',
+                data: programmingData.jobs
+            },
+            freelance: {
+                title: '🌐 计算机远程工作平台',
+                intro: '成为数字游民，远程接单赚钱',
+                data: programmingData.freelance
+            }
+        };
+        
+        function renderSection(category) {
+            const info = sectionInfo[category];
+            const container = document.getElementById('programming-container');
+            
+            let html = `<h2>${info.title}</h2>`;
+            html += `<div class="section-intro"><p>${info.intro}</p></div>`;
+            
+            if (category === 'github') {
+                html += '<div class="university-section"><h3>🔥 GitHub热门项目</h3><div class="grid">';
+                programmingData.github.trending.forEach(repo => {
+                    html += `
+                        <div class="card">
+                            <div class="card-content" style="padding-top: 1rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <h3>${repo.title}</h3>
+                                    <span style="background: #FFD700; color: #333; padding: 0.3rem 0.6rem; border-radius: 10px; font-size: 0.8rem; font-weight: bold;">⭐ ${repo.stars}</span>
+                                </div>
+                                <p>${repo.description}</p>
+                                <a href="${repo.link}" target="_blank">🔗 GitHub</a>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div></div>';
+                
+                html += '<div class="university-section"><h3>👤 我的GitHub项目</h3><div class="grid">';
+                programmingData.github.my_projects.forEach(repo => {
+                    html += `
+                        <div class="card">
+                            <div class="card-content" style="padding-top: 1rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <h3>${repo.title}</h3>
+                                    <span style="background: #181717; color: #fff; padding: 0.3rem 0.6rem; border-radius: 10px; font-size: 0.8rem;">⭐ ${repo.stars}</span>
+                                </div>
+                                <p>${repo.description}</p>
+                                <a href="${repo.link}" target="_blank">🔗 GitHub</a>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div></div>';
+                
+                html += '<div class="university-section"><h3>📖 GitHub学习资源</h3><div class="grid">';
+                programmingData.github.resources.forEach(res => {
+                    html += `
+                        <div class="card">
+                            <div class="card-content" style="padding-top: 1rem;">
+                                <h3>${res.title}</h3>
+                                <p>${res.description}</p>
+                                <a href="${res.link}" target="_blank">🔗 访问</a>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div></div>';
+            } else if (category === 'universities') {
+                html += '<div class="university-section"><h3>🇨🇳 国内顶尖大学</h3><div class="grid">';
+                programmingData.universities.china.forEach(uni => {
+                    html += `
+                        <div class="card">
+                            <img src="${uni.image}" alt="${uni.title}" class="card-image" onerror="this.src='https://placehold.co/600x400/667EEA/FFFFFF?text=${encodeURIComponent(uni.title)}'">
+                            <div class="card-content">
+                                <h3>${uni.title}</h3>
+                                <p>${uni.description}</p>
+                                <a href="${uni.link}" target="_blank">🔗 访问</a>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div></div>';
+                
+                html += '<div class="university-section"><h3>🌍 国际顶尖大学</h3><div class="grid">';
+                programmingData.universities.international.forEach(uni => {
+                    html += `
+                        <div class="card">
+                            <img src="${uni.image}" alt="${uni.title}" class="card-image" onerror="this.src='https://placehold.co/600x400/667EEA/FFFFFF?text=${encodeURIComponent(uni.title)}'">
+                            <div class="card-content">
+                                <h3>${uni.title}</h3>
+                                <p>${uni.description}</p>
+                                <a href="${uni.link}" target="_blank">🔗 访问</a>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div></div>';
+            } else if (category === 'ai_news') {
+                html += '<div class="grid">';
+                info.data.forEach(news => {
+                    html += `
+                        <div class="news-card">
+                            <h3>${news.title}</h3>
+                            <p>${news.description}</p>
+                            <span class="source">${news.source}</span>
+                            <span class="date">${news.date}</span>
+                            <br>
+                            <a href="${news.link}" target="_blank">查看详情 →</a>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            } else if (category === 'textbooks') {
+                html += '<div class="grid">';
+                info.data.forEach(book => {
+                    html += `
+                        <div class="textbook-card">
+                            <h3>${book.title}</h3>
+                            <p class="author">👤 ${book.author}</p>
+                            <p>${book.description}</p>
+                            <a href="${book.link}" target="_blank">📖 查看详情</a>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            } else {
+                html += '<div class="grid">';
+                info.data.forEach(item => {
+                    html += `
+                        <div class="card">
+                            ${item.image ? `<img src="${item.image}" alt="${item.title}" class="card-image" onerror="this.src='https://placehold.co/600x400/667EEA/FFFFFF?text=${encodeURIComponent(item.title)}'">` : ''}
+                            <div class="card-content">
+                                <h3>${item.title}</h3>
+                                <p>${item.description}</p>
+                                <a href="${item.link}" target="_blank">🔗 访问</a>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                renderSection(this.dataset.category);
+            });
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            renderSection('resources');
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,221 @@
+{
+    "finance_basics": [
+        {
+            "id": 1,
+            "title": "什么是股票",
+            "content": "股票是股份公司发行的所有权凭证，代表持有者对公司的部分所有权。购买股票意味着成为公司的股东，有权分享公司的利润（分红）和参与公司决策。"
+        },
+        {
+            "id": 2,
+            "title": "股票的种类",
+            "content": "常见的股票类型包括普通股和优先股。普通股享有投票权和分红权，而优先股通常有固定股息但没有投票权。"
+        },
+        {
+            "id": 3,
+            "title": "股票市场",
+            "content": "股票市场分为一级市场（IPO发行）和二级市场（股票交易）。主要的股票交易所有上海证券交易所、深圳证券交易所、纽约证券交易所和纳斯达克等。"
+        },
+        {
+            "id": 4,
+            "title": "如何看K线图",
+            "content": "K线图是股票价格走势的直观展示。红色阳线表示收盘价高于开盘价，绿色阴线表示收盘价低于开盘价。上影线和下影线分别表示当日最高价和最低价。"
+        },
+        {
+            "id": 5,
+            "title": "基本分析vs技术分析",
+            "content": "基本分析关注公司的财务报表、行业地位和宏观经济环境。技术分析则通过图表和指标预测价格走势，常用指标包括均线、MACD、RSI等。"
+        },
+        {
+            "id": 6,
+            "title": "风险管理",
+            "content": "投资股票存在风险，需要合理配置资产，不要把所有资金投入单一股票。设置止损点，控制仓位，保持理性投资心态。"
+        }
+    ],
+    "stock_platforms": [
+        {
+            "id": 1,
+            "name": "东方财富",
+            "description": "国内领先的财经资讯和交易平台，提供实时行情和专业分析",
+            "link": "https://www.eastmoney.com/",
+            "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=东方财富"
+        },
+        {
+            "id": 2,
+            "name": "同花顺",
+            "description": "专业的股票交易软件，支持多市场行情查看",
+            "link": "https://www.10jqka.com.cn/",
+            "image": "https://placehold.co/600x400/00AEEF/FFFFFF?text=同花顺"
+        },
+        {
+            "id": 3,
+            "name": "雪球",
+            "description": "投资者社区平台，分享投资观点和交流心得",
+            "link": "https://xueqiu.com/",
+            "image": "https://placehold.co/600x400/2E7D32/FFFFFF?text=雪球"
+        },
+        {
+            "id": 4,
+            "name": "富途牛牛",
+            "description": "支持港股和美股交易的互联网券商",
+            "link": "https://www.futu.com/",
+            "image": "https://placehold.co/600x400/1E88E5/FFFFFF?text=富途牛牛"
+        },
+        {
+            "id": 5,
+            "name": "老虎证券",
+            "description": "专注于美股和港股的互联网券商",
+            "link": "https://www.tigersecurities.com/",
+            "image": "https://placehold.co/600x400/E53935/FFFFFF?text=老虎证券"
+        }
+    ],
+    "investment_tools": [
+        {
+            "id": 1,
+            "name": "基金",
+            "description": "集合投资工具，由专业基金经理管理，分散投资风险",
+            "risk": "中等",
+            "return": "稳健"
+        },
+        {
+            "id": 2,
+            "name": "债券",
+            "description": "固定收益产品，发行方承诺按期支付利息和本金",
+            "risk": "低",
+            "return": "稳定"
+        },
+        {
+            "id": 3,
+            "name": "ETF",
+            "description": "交易型开放式指数基金，跟踪特定指数",
+            "risk": "中等",
+            "return": "市场平均"
+        },
+        {
+            "id": 4,
+            "name": "期货",
+            "description": "标准化合约，约定未来以特定价格交易",
+            "risk": "高",
+            "return": "高波动"
+        },
+        {
+            "id": 5,
+            "name": "期权",
+            "description": "赋予持有者在特定时间以特定价格买卖的权利",
+            "risk": "高",
+            "return": "高风险高回报"
+        }
+    ],
+    "mac_tools": [
+        {
+            "id": 1,
+            "name": "Alfred",
+            "description": "强大的效率工具，通过快捷键快速启动应用、搜索文件、执行命令",
+            "link": "https://www.alfredapp.com/",
+            "image": "https://placehold.co/600x400/5A4A3A/FFFFFF?text=Alfred"
+        },
+        {
+            "id": 2,
+            "name": "Magnet",
+            "description": "窗口管理工具，轻松排列和调整窗口大小",
+            "link": "https://magnet.crowdcafe.com/",
+            "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=Magnet"
+        },
+        {
+            "id": 3,
+            "name": "CleanMyMac",
+            "description": "系统清理工具，释放存储空间，优化Mac性能",
+            "link": "https://macpaw.com/cleanmymac",
+            "image": "https://placehold.co/600x400/00D4AA/FFFFFF?text=CleanMyMac"
+        },
+        {
+            "id": 4,
+            "name": "Notion",
+            "description": "全能笔记和知识管理工具，整理思路和项目",
+            "link": "https://www.notion.so/",
+            "image": "https://placehold.co/600x400/000000/FFFFFF?text=Notion"
+        },
+        {
+            "id": 5,
+            "name": "Raycast",
+            "description": "现代化的启动器，替代Spotlight，功能更强大",
+            "link": "https://www.raycast.com/",
+            "image": "https://placehold.co/600x400/6366F1/FFFFFF?text=Raycast"
+        },
+        {
+            "id": 6,
+            "name": "Rectangle",
+            "description": "开源窗口管理工具，免费且功能强大",
+            "link": "https://rectangleapp.com/",
+            "image": "https://placehold.co/600x400/1DA1F2/FFFFFF?text=Rectangle"
+        }
+    ],
+    "online_resources": [
+        {
+            "id": 1,
+            "name": "GitHub",
+            "description": "代码托管平台，学习优秀开源项目",
+            "link": "https://github.com/",
+            "image": "https://placehold.co/600x400/181717/FFFFFF?text=GitHub"
+        },
+        {
+            "id": 2,
+            "name": "Stack Overflow",
+            "description": "编程问答社区，解决技术问题",
+            "link": "https://stackoverflow.com/",
+            "image": "https://placehold.co/600x400/F58025/FFFFFF?text=Stack+Overflow"
+        },
+        {
+            "id": 3,
+            "name": "Codecademy",
+            "description": "在线编程学习平台，交互式学习体验",
+            "link": "https://www.codecademy.com/",
+            "image": "https://placehold.co/600x400/000000/FFFFFF?text=Codecademy"
+        },
+        {
+            "id": 4,
+            "name": "Medium",
+            "description": "优质技术文章和博客平台",
+            "link": "https://medium.com/",
+            "image": "https://placehold.co/600x400/000000/FFFFFF?text=Medium"
+        },
+        {
+            "id": 5,
+            "name": "Dev.to",
+            "description": "开发者社区，分享技术文章和经验",
+            "link": "https://dev.to/",
+            "image": "https://placehold.co/600x400/0A0A0A/FFFFFF?text=Dev.to"
+        }
+    ],
+    "app_development": [
+        {
+            "id": 1,
+            "title": "选择开发平台",
+            "content": "海外App主要发布在Apple App Store和Google Play。需要分别注册开发者账号，了解各自的审核规则和要求。"
+        },
+        {
+            "id": 2,
+            "title": "技术选型",
+            "content": "可以选择原生开发（Swift/iOS, Kotlin/Android）或跨平台方案（Flutter, React Native）。跨平台开发效率更高，适合快速上线。"
+        },
+        {
+            "id": 3,
+            "title": "App Store上架流程",
+            "content": "1. 注册Apple开发者账号（年费99美元）\n2. 创建App ID和配置文件\n3. 使用Xcode打包提交\n4. 填写App信息和截图\n5. 等待审核（通常1-3个工作日）"
+        },
+        {
+            "id": 4,
+            "title": "Google Play上架流程",
+            "content": "1. 注册Google Play开发者账号（一次性费用25美元）\n2. 创建应用并上传APK/AAB文件\n3. 填写应用信息和截图\n4. 设置定价和分发地区\n5. 发布应用"
+        },
+        {
+            "id": 5,
+            "title": "广告投放",
+            "content": "常见的广告平台包括Google AdMob、Facebook Audience Network、Unity Ads等。需要集成SDK，设置广告单元，优化广告展示位置和频率。"
+        },
+        {
+            "id": 6,
+            "title": "应用推广",
+            "content": "可以通过社交媒体、ASO优化、网红推广、广告投放等方式推广应用。关注应用商店评论和用户反馈，持续改进产品。"
+        }
+    ]
+}

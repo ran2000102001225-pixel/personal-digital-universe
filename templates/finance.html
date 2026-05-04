@@ -1,0 +1,341 @@
+{% extends 'base.html' %}
+
+{% block title %}金融与工具{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h1 class="glow-text">💰 金融与工具</h1>
+        <p>学习金融知识，掌握实用工具，开启财富之路</p>
+    </div>
+    
+    <div class="category-tabs">
+        <div class="category-tab active" data-category="finance">📊 金融基础</div>
+        <div class="category-tab" data-category="platforms">📈 股票平台</div>
+        <div class="category-tab" data-category="investment">💹 投资工具</div>
+        <div class="category-tab" data-category="mac">💻 Mac工具</div>
+        <div class="category-tab" data-category="resources">🔗 线上资源</div>
+        <div class="category-tab" data-category="appdev">📱 App开发</div>
+    </div>
+    
+    <div id="finance-container">
+        <h2>📊 金融基础知识</h2>
+        <div class="section-intro"><p>从零开始学习金融知识，了解股票、投资和风险管理</p></div>
+        <div class="knowledge-cards">
+            {% for item in finance.finance_basics %}
+            <div class="knowledge-card">
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.content }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <style>
+        .knowledge-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .knowledge-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.15);
+        }
+        
+        .knowledge-card h3 {
+            color: var(--blue-dark);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .knowledge-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+        
+        .knowledge-cards {
+            padding: 1rem 0;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 1.2rem;
+        }
+        
+        .card-content h3 {
+            color: var(--blue-dark);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .card-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .card-content a {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card-content a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+        
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+        
+        .category-tab {
+            padding: 0.6rem 1.5rem;
+            background: white;
+            border: 2px solid var(--pink-light);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+        
+        .category-tab:hover {
+            background: var(--pink-light);
+            color: white;
+        }
+        
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--blue-medium) 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .section-intro {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--pink-medium);
+        }
+        
+        .section-intro p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        
+        .investment-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+            text-align: center;
+        }
+        
+        .investment-card h3 {
+            color: var(--blue-dark);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .investment-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 0.8rem;
+        }
+        
+        .risk-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .risk-low {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+        
+        .risk-medium {
+            background: #FFF3E0;
+            color: #EF6C00;
+        }
+        
+        .risk-high {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+    </style>
+    
+    <script>
+        const financeData = {{ finance | tojson }};
+        
+        const sectionInfo = {
+            finance: {
+                title: '📊 金融基础知识',
+                intro: '从零开始学习金融知识，了解股票、投资和风险管理',
+                type: 'knowledge'
+            },
+            platforms: {
+                title: '📈 股票交易平台',
+                intro: '推荐优质的股票交易和资讯平台',
+                type: 'grid'
+            },
+            investment: {
+                title: '💹 投资工具介绍',
+                intro: '了解各种投资工具的风险和收益特点',
+                type: 'investment'
+            },
+            mac: {
+                title: '💻 MacBook实用工具',
+                intro: '提升Mac使用效率的必备软件',
+                type: 'grid'
+            },
+            resources: {
+                title: '🔗 线上学习资源',
+                intro: '优质的技术学习和资讯平台',
+                type: 'grid'
+            },
+            appdev: {
+                title: '📱 海外App开发与上架',
+                intro: '从开发到上架，完整的App发布指南',
+                type: 'knowledge'
+            }
+        };
+        
+        function renderKnowledge(data, titleKey) {
+            let html = '<div class="knowledge-cards">';
+            data.forEach(item => {
+                html += `
+                    <div class="knowledge-card">
+                        <h3>${item.title}</h3>
+                        <p>${item.content}</p>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            return html;
+        }
+        
+        function renderGrid(data, titleKey) {
+            let html = '<div class="grid">';
+            data.forEach(item => {
+                html += `
+                    <div class="card">
+                        <img src="${item.image}" alt="${item.name}" class="card-image" onerror="this.src='https://placehold.co/600x400/667EEA/FFFFFF?text=${encodeURIComponent(item.name)}'">
+                        <div class="card-content">
+                            <h3>${item.name}</h3>
+                            <p>${item.description}</p>
+                            <a href="${item.link}" target="_blank">🔗 访问</a>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            return html;
+        }
+        
+        function renderInvestment(data) {
+            let html = '<div class="grid">';
+            data.forEach(item => {
+                let riskClass = 'risk-medium';
+                if (item.risk === '低') riskClass = 'risk-low';
+                else if (item.risk === '高') riskClass = 'risk-high';
+                
+                html += `
+                    <div class="investment-card">
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                        <span class="risk-tag ${riskClass}">风险: ${item.risk}</span>
+                        <span class="risk-tag risk-medium">收益: ${item.return}</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            return html;
+        }
+        
+        function renderSection(category) {
+            const info = sectionInfo[category];
+            const container = document.getElementById('finance-container');
+            
+            let html = `<h2>${info.title}</h2>`;
+            html += `<div class="section-intro"><p>${info.intro}</p></div>`;
+            
+            if (info.type === 'knowledge') {
+                if (category === 'finance') {
+                    html += renderKnowledge(financeData.finance_basics, category);
+                } else if (category === 'appdev') {
+                    html += renderKnowledge(financeData.app_development, category);
+                }
+            } else if (info.type === 'grid') {
+                if (category === 'platforms') {
+                    html += renderGrid(financeData.stock_platforms, category);
+                } else if (category === 'mac') {
+                    html += renderGrid(financeData.mac_tools, category);
+                } else if (category === 'resources') {
+                    html += renderGrid(financeData.online_resources, category);
+                }
+            } else if (info.type === 'investment') {
+                html += renderInvestment(financeData.investment_tools);
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                renderSection(this.dataset.category);
+            });
+        });
+    </script>
+{% endblock %}

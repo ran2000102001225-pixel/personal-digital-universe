@@ -1,0 +1,57 @@
+{
+    "destinations": [
+        {
+            "id": 1,
+            "name": "巴黎",
+            "description": "浪漫之都，拥有埃菲尔铁塔、卢浮宫等著名景点。",
+            "link": "https://www.parisinfo.com/",
+            "image": "https://placehold.co/600x400/0055A4/FFFFFF?text=Paris"
+        },
+        {
+            "id": 2,
+            "name": "东京",
+            "description": "现代化大都市，融合传统与现代文化。",
+            "link": "https://www.gotokyo.org/en/",
+            "image": "https://placehold.co/600x400/BC002D/FFFFFF?text=Tokyo"
+        },
+        {
+            "id": 3,
+            "name": "纽约",
+            "description": "世界金融中心，拥有自由女神像、时代广场等标志性景点。",
+            "link": "https://www.nycgo.com/",
+            "image": "https://placehold.co/600x400/4A86C7/FFFFFF?text=New+York"
+        }
+    ],
+    "guides": [
+        {
+            "id": 1,
+            "title": "穷游攻略",
+            "description": "如何用最少的钱，体验最丰富的旅行。",
+            "link": "https://www.qyer.com/",
+            "image": "https://placehold.co/600x400/00AF87/FFFFFF?text=Budget+Travel"
+        },
+        {
+            "id": 2,
+            "title": "订票攻略",
+            "description": "如何找到最优惠的机票和酒店。",
+            "link": "https://www.tripadvisor.com/",
+            "image": "https://placehold.co/600x400/00AF87/FFFFFF?text=Booking"
+        }
+    ],
+    "api_links": [
+        {
+            "id": 1,
+            "name": "Booking.com",
+            "description": "全球领先的酒店预订平台。",
+            "link": "https://www.booking.com/",
+            "image": "https://placehold.co/600x400/003580/FFFFFF?text=Booking+com"
+        },
+        {
+            "id": 2,
+            "name": "携程旅行",
+            "description": "中国领先的在线旅行服务提供商。",
+            "link": "https://www.ctrip.com/",
+            "image": "https://placehold.co/600x400/FF9500/FFFFFF?text=Ctrip"
+        }
+    ]
+}

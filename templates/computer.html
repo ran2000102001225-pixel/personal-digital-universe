@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}计算机知识{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h1 class="glow-text">💻 计算机知识</h1>
+        <p>汇聚优质技术资源，提升编程能力</p>
+    </div>
+    
+    <h2>🔗 技术资源链接</h2>
+    <div class="grid">
+        {% for resource in resources %}
+        <div class="card">
+            {% if resource.image %}
+            <img src="{{ resource.image }}" alt="{{ resource.title }}" class="card-image">
+            {% endif %}
+            <div class="card-content">
+                <h3>{{ resource.title }}</h3>
+                <p>{{ resource.description }}</p>
+                <a href="{{ resource.link }}" target="_blank">🔗 访问</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="blog-section">
+        {% if blog.image %}
+        <img src="{{ blog.image }}" alt="{{ blog.title }}" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px; margin-bottom: 1.5rem;">
+        {% endif %}
+        <h3>{{ blog.title }}</h3>
+        <p>{{ blog.description }}</p>
+        <h4 style="color: #ff6633; margin-top: 1.5rem;">主要内容包括：</h4>
+        <ul>
+            {% for item in blog.content %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+        <a href="{{ blog.link }}" target="_blank" style="margin-top: 1.5rem; display: inline-block;">📝 访问博客</a>
+    </div>
+{% endblock %}

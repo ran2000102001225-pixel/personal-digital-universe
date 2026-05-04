@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Python官方文档",
+    "description": "Python编程语言的官方文档，包含教程和参考资料。",
+    "link": "https://docs.python.org/3/"
+  },
+  {
+    "id": 2,
+    "title": "GitHub",
+    "description": "代码托管平台，学习开源项目和版本控制。",
+    "link": "https://github.com/"
+  },
+  {
+    "id": 3,
+    "title": "Stack Overflow",
+    "description": "编程问答社区，解决编程问题的好帮手。",
+    "link": "https://stackoverflow.com/"
+  },
+  {
+    "id": 4,
+    "title": "MDN Web Docs",
+    "description": "Web开发相关文档，包括HTML、CSS和JavaScript。",
+    "link": "https://developer.mozilla.org/"
+  },
+  {
+    "id": 5,
+    "title": "LeetCode",
+    "description": "编程练习平台，提升算法和数据结构能力。",
+    "link": "https://leetcode.com/"
+  },
+  {
+    "id": 6,
+    "title": "Codecademy",
+    "description": "交互式编程学习平台，适合初学者。",
+    "link": "https://www.codecademy.com/"
+  }
+]

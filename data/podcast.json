@@ -1,0 +1,138 @@
+{
+    "platforms": [
+        {
+            "id": 1,
+            "name": "Spotify",
+            "description": "全球最大的音乐和播客流媒体平台",
+            "link": "https://open.spotify.com/",
+            "image": "https://placehold.co/600x400/1DB954/FFFFFF?text=Spotify"
+        },
+        {
+            "id": 2,
+            "name": "小宇宙",
+            "description": "国内优质播客平台，发现更多有趣播客",
+            "link": "https://www.xiaoyuzhoufm.com/",
+            "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=小宇宙"
+        },
+        {
+            "id": 3,
+            "name": "喜马拉雅",
+            "description": "中国领先的音频分享平台，海量有声内容",
+            "link": "https://www.ximalaya.com/",
+            "image": "https://placehold.co/600x400/FF4757/FFFFFF?text=喜马拉雅"
+        },
+        {
+            "id": 4,
+            "name": "Apple Podcasts",
+            "description": "苹果官方播客平台，品质保证",
+            "link": "https://podcasts.apple.com/",
+            "image": "https://placehold.co/600x400/000000/FFFFFF?text=Apple+Podcasts"
+        },
+        {
+            "id": 5,
+            "name": "网易云音乐",
+            "description": "网易云音乐播客频道，发现精彩内容",
+            "link": "https://music.163.com/#/podcast",
+            "image": "https://placehold.co/600x400/FF2D55/FFFFFF?text=网易云音乐"
+        },
+        {
+            "id": 6,
+            "name": "QQ音乐",
+            "description": "QQ音乐播客专区，一站式音频体验",
+            "link": "https://y.qq.com/n/ryqq/topicDetail?topicId=100000000000000001",
+            "image": "https://placehold.co/600x400/1677FF/FFFFFF?text=QQ音乐"
+        }
+    ],
+    "recommendations": [
+        {
+            "id": 1,
+            "title": "鲁豫有约·岩中花述",
+            "description": "鲁豫深度访谈，倾听女性力量的声音",
+            "host": "鲁豫",
+            "platforms": ["喜马拉雅", "小宇宙", "Apple Podcasts"],
+            "link": "https://www.ximalaya.com/album/51234567",
+            "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=鲁豫有约"
+        },
+        {
+            "id": 2,
+            "title": "Serial",
+            "description": "获奖播客，讲述真实犯罪故事，带你深入案件背后",
+            "host": "Sarah Koenig",
+            "platforms": ["Spotify", "Apple Podcasts"],
+            "link": "https://serialpodcast.org/",
+            "image": "https://placehold.co/600x400/4A154B/FFFFFF?text=Serial"
+        },
+        {
+            "id": 3,
+            "title": "The Daily",
+            "description": "纽约时报每日新闻播客，深入解读当日热点",
+            "host": "Michael Barbaro",
+            "platforms": ["Spotify", "Apple Podcasts"],
+            "link": "https://www.nytimes.com/column/the-daily",
+            "image": "https://placehold.co/600x400/000000/FFFFFF?text=The+Daily"
+        },
+        {
+            "id": 4,
+            "title": "忽左忽右",
+            "description": "理性与感性之间，探讨世界的多种可能",
+            "host": "程衍樑",
+            "platforms": ["小宇宙", "喜马拉雅"],
+            "link": "https://www.xiaoyuzhoufm.com/podcast/5f8f7e4b24a2d32d9c5e4b1a",
+            "image": "https://placehold.co/600x400/667EEA/FFFFFF?text=忽左忽右"
+        },
+        {
+            "id": 5,
+            "title": "日谈公园",
+            "description": "北京土著视角，畅聊生活点滴",
+            "host": "李叔、小伙子",
+            "platforms": ["小宇宙", "喜马拉雅", "网易云音乐"],
+            "link": "https://www.xiaoyuzhoufm.com/podcast/5c4e7d8a9b3c1e2f0d5a6b7c",
+            "image": "https://placehold.co/600x400/F39C12/FFFFFF?text=日谈公园"
+        },
+        {
+            "id": 6,
+            "title": "随机波动",
+            "description": "三位媒体人，观察记录时代",
+            "host": "杨笠、傅适野、刘楠",
+            "platforms": ["小宇宙", "喜马拉雅"],
+            "link": "https://www.xiaoyuzhoufm.com/podcast/5f1a3b7c9d2e4f8a0b1c2d3e",
+            "image": "https://placehold.co/600x400/E74C3C/FFFFFF?text=随机波动"
+        },
+        {
+            "id": 7,
+            "title": "商业就是这样",
+            "description": "商业世界的底层逻辑，让商业更易懂",
+            "host": "商业就是这样团队",
+            "platforms": ["喜马拉雅", "网易云音乐"],
+            "link": "https://www.ximalaya.com/album/62345678",
+            "image": "https://placehold.co/600x400/3498DB/FFFFFF?text=商业就是这样"
+        },
+        {
+            "id": 8,
+            "title": "早安英文",
+            "description": "每天10分钟，轻松学英语",
+            "host": "贝贝老师",
+            "platforms": ["喜马拉雅", "小宇宙"],
+            "link": "https://www.ximalaya.com/album/34567890",
+            "image": "https://placehold.co/600x400/1ABC9C/FFFFFF?text=早安英文"
+        },
+        {
+            "id": 9,
+            "title": "声动早咖啡",
+            "description": "清晨第一杯资讯咖啡，开启活力一天",
+            "host": "声动活泼团队",
+            "platforms": ["小宇宙", "喜马拉雅"],
+            "link": "https://www.xiaoyuzhoufm.com/podcast/5e8a9b2c3d4e5f6a7b8c9d0e",
+            "image": "https://placehold.co/600x400/E91E63/FFFFFF?text=声动早咖啡"
+        },
+        {
+            "id": 10,
+            "title": "组织进化论",
+            "description": "探讨组织管理与职场发展",
+            "host": "组织进化论团队",
+            "platforms": ["小宇宙", "喜马拉雅"],
+            "link": "https://www.xiaoyuzhoufm.com/podcast/5d6a7b8c9e0f1a2b3c4d5e6f",
+            "image": "https://placehold.co/600x400/9C27B0/FFFFFF?text=组织进化论"
+        }
+    ]
+}

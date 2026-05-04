@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+
+{% block title %}语言学习{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h1 class="glow-text">🌍 语言学习</h1>
+        <p>探索世界语言，开启跨文化交流之旅</p>
+    </div>
+    
+    <div class="language-tabs">
+        {% for lang in language.languages %}
+        <div class="language-tab" data-lang="{{ lang.id }}">
+            {{ lang.flag }} {{ lang.name }}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div id="language-container">
+        {% if language.languages|length > 0 %}
+        {% set first_lang = language.languages[0] %}
+        <div class="language-header">
+            <h2>{{ first_lang.flag }} {{ first_lang.name }}</h2>
+            <p>{{ first_lang.description }}</p>
+        </div>
+        
+        <div class="learning-section">
+            <h3>📚 学习资源</h3>
+            <div class="grid">
+                {% for resource in first_lang.resources %}
+                <div class="card">
+                    <img src="{{ resource.image }}" alt="{{ resource.title }}" class="card-image" onerror="this.src='https://placehold.co/600x400/667EEA/FFFFFF?text={{ resource.title }}'">
+                    <div class="card-content">
+                        <h4>{{ resource.title }}</h4>
+                        <p>{{ resource.description }}</p>
+                        <a href="{{ resource.link }}" target="_blank">🔗 访问</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="tips-section">
+            <h3>💡 学习小贴士</h3>
+            <div class="tips-grid">
+                {% for tip in first_lang.tips %}
+                <div class="tip-card">
+                    ✓ {{ tip }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="general-tips">
+        <h3>🎯 通用学习技巧</h3>
+        <div class="tips-list">
+            {% for tip in language.learning_tips %}
+            <div class="tip-item">
+                <h4>{{ tip.title }}</h4>
+                <p>{{ tip.content }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <style>
+        .language-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .language-tab {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid var(--pink-light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        
+        .language-tab:hover {
+            background: var(--pink-light);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .language-tab.active {
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--blue-medium) 100%);
+            color: white;
+            border-color: var(--pink-medium);
+        }
+        
+        .language-header {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+        
+        .language-header h2 {
+            font-size: 2rem;
+            color: var(--blue-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .language-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 1.2rem;
+        }
+        
+        .card-content h4 {
+            color: var(--blue-dark);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .card-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .card-content a {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card-content a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .tip-card {
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: var(--text-dark);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        
+        .general-tips {
+            margin-top: 3rem;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+        }
+        
+        .general-tips h3 {
+            color: var(--blue-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .tip-item {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.1) 0%, rgba(135, 206, 235, 0.1) 100%);
+            border-radius: 15px;
+            border-left: 4px solid var(--pink-medium);
+        }
+        
+        .tip-item h4 {
+            color: var(--blue-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .tip-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .learning-section, .tips-section {
+            margin-bottom: 2rem;
+        }
+        
+        .learning-section h3, .tips-section h3 {
+            color: var(--blue-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .language-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .grid, .tips-grid, .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    
+    <script>
+        const languageData = {{ language | tojson }};
+        
+        function renderLanguage(langId) {
+            const lang = languageData.languages.find(l => l.id === langId);
+            if (!lang) return;
+            
+            const container = document.getElementById('language-container');
+            
+            let html = `
+                <div class="language-header">
+                    <h2>${lang.flag} ${lang.name}</h2>
+                    <p>${lang.description}</p>
+                </div>
+                
+                <div class="learning-section">
+                    <h3>📚 学习资源</h3>
+                    <div class="grid">
+            `;
+            
+            lang.resources.forEach(resource => {
+                html += `
+                    <div class="card">
+                        <img src="${resource.image}" alt="${resource.title}" class="card-image" onerror="this.src='https://placehold.co/600x400/667EEA/FFFFFF?text=${encodeURIComponent(resource.title)}'">
+                        <div class="card-content">
+                            <h4>${resource.title}</h4>
+                            <p>${resource.description}</p>
+                            <a href="${resource.link}" target="_blank">🔗 访问</a>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                    </div>
+                </div>
+                
+                <div class="tips-section">
+                    <h3>💡 学习小贴士</h3>
+                    <div class="tips-grid">
+            `;
+            
+            lang.tips.forEach(tip => {
+                html += `<div class="tip-card">✓ ${tip}</div>`;
+            });
+            
+            html += `
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+        
+        document.querySelectorAll('.language-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.language-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                renderLanguage(parseInt(this.dataset.lang));
+            });
+        });
+        
+        // 默认选中第一个语言
+        document.querySelector('.language-tab').classList.add('active');
+    </script>
+{% endblock %}

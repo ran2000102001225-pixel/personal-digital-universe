@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}旅行目的地{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h1 class="glow-text">✈️ 旅行目的地</h1>
+        <p>探索全球美景，获取实用旅行攻略</p>
+    </div>
+    
+    <h2>🌍 热门目的地</h2>
+    <div class="grid">
+        {% for destination in travel_data.destinations %}
+        <div class="card">
+            {% if destination.image %}
+            <img src="{{ destination.image }}" alt="{{ destination.name }}" class="card-image">
+            {% endif %}
+            <div class="card-content">
+                <h3>{{ destination.name }}</h3>
+                <p>{{ destination.description }}</p>
+                <a href="{{ destination.link }}" target="_blank">✈️ 了解更多</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <h2>📖 旅行攻略</h2>
+    <div class="grid">
+        {% for guide in travel_data.guides %}
+        <div class="card">
+            {% if guide.image %}
+            <img src="{{ guide.image }}" alt="{{ guide.title }}" class="card-image">
+            {% endif %}
+            <div class="card-content">
+                <h3>{{ guide.title }}</h3>
+                <p>{{ guide.description }}</p>
+                <a href="{{ guide.link }}" target="_blank">📖 查看攻略</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <h2>🔌 旅行 API</h2>
+    <div class="grid">
+        {% for api in travel_data.api_links %}
+        <div class="card">
+            {% if api.image %}
+            <img src="{{ api.image }}" alt="{{ api.name }}" class="card-image">
+            {% endif %}
+            <div class="card-content">
+                <h3>{{ api.name }}</h3>
+                <p>{{ api.description }}</p>
+                <a href="{{ api.link }}" target="_blank">🔗 访问网站</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

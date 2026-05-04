@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "title": "《奥本海默》",
+        "description": "克里斯托弗·诺兰执导的传记电影，讲述原子弹之父奥本海默的故事。",
+        "link": "https://www.imdb.com/title/tt15398776/",
+        "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Oppenheimer%20movie%20poster&image_size=square"
+    },
+    {
+        "id": 2,
+        "title": "《芭比》",
+        "description": "关于芭比娃娃的真人版电影，探讨性别和身份议题。",
+        "link": "https://www.imdb.com/title/tt15172682/",
+        "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Barbie%20movie%20poster&image_size=square"
+    },
+    {
+        "id": 3,
+        "title": "《沙丘2》",
+        "description": "丹尼斯·维伦纽瓦执导的科幻电影，改编自弗兰克·赫伯特的同名小说。",
+        "link": "https://www.imdb.com/title/tt15699252/",
+        "image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Dune%20Part%20Two%20movie%20poster&image_size=square"
+    }
+]

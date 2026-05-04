@@ -1,0 +1,979 @@
+{% extends 'base.html' %}
+
+{% block title %}My Digital Garden - Qianyi{% endblock %}
+
+{% block content %}
+<!-- 语言切换 -->
+<div class="lang-switcher">
+    <button class="lang-btn active" data-lang="zh">中</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="fr">FR</button>
+    <button class="lang-btn" data-lang="ja">日</button>
+</div>
+
+<!-- 星空背景 -->
+<div class="starry-bg">
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+    <div class="nebula"></div>
+</div>
+
+<!-- 全屏英雄区 -->
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">My Digital Garden</h1>
+        <p class="hero-subtitle" data-i18n="subtitle">欢迎来到千伊的数字花园 🌌</p>
+        <p class="hero-tagline" data-i18n="tagline">探索无限可能 · 记录美好时光</p>
+    </div>
+    <div class="scroll-indicator">
+        <span>↓</span>
+    </div>
+</section>
+
+<!-- 全局搜索框 -->
+<div class="glass-search">
+    <div class="search-box-wrapper">
+        <div class="search-engine-selector">
+            <select id="search-engine">
+                <option value="github">GitHub</option>
+                <option value="gemini">Gemini</option>
+                <option value="doubao">豆包</option>
+                <option value="yuanbao">元宝</option>
+                <option value="google">Google</option>
+                <option value="baidu">百度</option>
+            </select>
+        </div>
+        <div class="search-input-wrapper">
+            <input type="text" id="search-input" placeholder="搜索内容..." data-i18n-placeholder="search_placeholder" />
+            <button id="voice-btn" class="search-btn" title="语音输入">🎤</button>
+            <button id="record-btn" class="search-btn record-btn" title="录音搜索">🎙️</button>
+            <button id="search-btn" class="search-btn main-btn">🔍</button>
+        </div>
+    </div>
+</div>
+
+<!-- 毛玻璃卡片区域 -->
+<section class="modules-section">
+    <h2 class="section-title" data-i18n="modules_title">🎨 探索空间</h2>
+
+    <div class="glass-grid">
+        <!-- 文学区 - 古典优雅 -->
+        <div class="glass-card novel-card" data-category="novel">
+            <div class="card-icon">📚</div>
+            <h3 data-i18n="novel_title">小说区</h3>
+            <p data-i18n="novel_desc">古典优雅的文学世界</p>
+            <div class="card-tags">
+                <span class="tag" data-i18n="novel_tag1">创作</span>
+                <span class="tag" data-i18n="novel_tag2">阅读</span>
+            </div>
+            <a href="/writing" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 技术区 - 极客现代 -->
+        <div class="glass-card tech-card" data-category="tech">
+            <div class="card-icon">⚡</div>
+            <h3 data-i18n="tech_title">技术区</h3>
+            <p data-i18n="tech_desc">极客现代的技术天地</p>
+            <div class="card-tags">
+                <span class="tag" data-i18n="tech_tag1">编程</span>
+                <span class="tag" data-i18n="tech_tag2">开发</span>
+            </div>
+            <a href="/programming" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 播客 -->
+        <div class="glass-card" data-category="media">
+            <div class="card-icon">🎙️</div>
+            <h3 data-i18n="podcast_title">播客推荐</h3>
+            <p data-i18n="podcast_desc">精选优质播客节目</p>
+            <div class="card-tags">
+                <span>🎧</span>
+                <span>🎵</span>
+            </div>
+            <a href="/podcast" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 电影 -->
+        <div class="glass-card" data-category="media">
+            <div class="card-icon">🎬</div>
+            <h3 data-i18n="movie_title">电影推荐</h3>
+            <p data-i18n="movie_desc">发现精彩影视作品</p>
+            <div class="card-tags">
+                <span>🎥</span>
+                <span>🍿</span>
+            </div>
+            <a href="/movie" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 游戏 -->
+        <div class="glass-card" data-category="entertainment">
+            <div class="card-icon">🎮</div>
+            <h3 data-i18n="game_title">游戏世界</h3>
+            <p data-i18n="game_desc">最新游戏资讯与评测</p>
+            <div class="card-tags">
+                <span>🕹️</span>
+                <span>🏆</span>
+            </div>
+            <a href="/game" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 旅行 -->
+        <div class="glass-card" data-category="lifestyle">
+            <div class="card-icon">✈️</div>
+            <h3 data-i18n="travel_title">旅行探索</h3>
+            <p data-i18n="travel_desc">发现世界美景</p>
+            <div class="card-tags">
+                <span>🌍</span>
+                <span>📸</span>
+            </div>
+            <a href="/travel" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 女权主义 -->
+        <div class="glass-card" data-category="social">
+            <div class="card-icon">⚧️</div>
+            <h3 data-i18n="feminism_title">女权主义</h3>
+            <p data-i18n="feminism_desc">了解与探索</p>
+            <div class="card-tags">
+                <span>✊</span>
+                <span>💪</span>
+            </div>
+            <a href="/feminism" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 自由职业 -->
+        <div class="glass-card" data-category="career">
+            <div class="card-icon">👩‍💻</div>
+            <h3 data-i18n="freelance_title">自由职业</h3>
+            <p data-i18n="freelance_desc">开启自由职业之旅</p>
+            <div class="card-tags">
+                <span>💼</span>
+                <span>🌐</span>
+            </div>
+            <a href="/freelance" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 厨艺 -->
+        <div class="glass-card" data-category="lifestyle">
+            <div class="card-icon">🍳</div>
+            <h3 data-i18n="cooking_title">厨艺分享</h3>
+            <p data-i18n="cooking_desc">探索美食的无限可能</p>
+            <div class="card-tags">
+                <span>🍜</span>
+                <span>🥘</span>
+            </div>
+            <a href="/cooking" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 剧本杀 -->
+        <div class="glass-card" data-category="entertainment">
+            <div class="card-icon">🎭</div>
+            <h3 data-i18n="script_title">剧本杀</h3>
+            <p data-i18n="script_desc">沉浸式推理乐趣</p>
+            <div class="card-tags">
+                <span>🔍</span>
+                <span>🧩</span>
+            </div>
+            <a href="/script_kill" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 综艺 -->
+        <div class="glass-card" data-category="media">
+            <div class="card-icon">📺</div>
+            <h3 data-i18n="variety_title">综艺节目</h3>
+            <p data-i18n="variety_desc">热门综艺推荐</p>
+            <div class="card-tags">
+                <span>🎤</span>
+                <span>👏</span>
+            </div>
+            <a href="/variety" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 狼人杀 -->
+        <div class="glass-card" data-category="entertainment">
+            <div class="card-icon">🐺</div>
+            <h3 data-i18n="werewolf_title">狼人杀</h3>
+            <p data-i18n="werewolf_desc">桌游推理游戏</p>
+            <div class="card-tags">
+                <span>🎲</span>
+                <span>🤫</span>
+            </div>
+            <a href="/werewolf" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 金融 -->
+        <div class="glass-card" data-category="finance">
+            <div class="card-icon">💰</div>
+            <h3 data-i18n="finance_title">金融知识</h3>
+            <p data-i18n="finance_desc">投资与理财</p>
+            <div class="card-tags">
+                <span>📈</span>
+                <span>💎</span>
+            </div>
+            <a href="/finance" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 语言学习 -->
+        <div class="glass-card" data-category="learning">
+            <div class="card-icon">🌍</div>
+            <h3 data-i18n="language_title">语言学习</h3>
+            <p data-i18n="language_desc">英法德西粤</p>
+            <div class="card-tags">
+                <span>📖</span>
+                <span>🗣️</span>
+            </div>
+            <a href="/language" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+
+        <!-- 笔记 -->
+        <div class="glass-card" data-category="tools">
+            <div class="card-icon">📝</div>
+            <h3 data-i18n="notes_title">我的笔记</h3>
+            <p data-i18n="notes_desc">记录想法与灵感</p>
+            <div class="card-tags">
+                <span>✏️</span>
+                <span>💡</span>
+            </div>
+            <a href="/notes" class="card-link" data-i18n="explore">探索 →</a>
+        </div>
+    </div>
+</section>
+
+<!-- 关于网站 -->
+<section class="about-section">
+    <div class="glass-card about-card">
+        <h2 data-i18n="about_title">🌸 关于 Qianyi</h2>
+        <p data-i18n="about_desc">
+            这是一个充满热情与探索精神的数字花园。我致力于分享优质内容和有价值的资源，
+            希望能为你的生活和学习带来一点启发。
+        </p>
+        <div class="about-tags">
+            <span>数字花园</span>
+            <span>个人探索</span>
+            <span>持续更新</span>
+        </div>
+    </div>
+</section>
+
+<style>
+/* 星空背景 - 神秘色彩 */
+.starry-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(135deg, #0c0c1e 0%, #1a1a3e 30%, #2d1b4e 60%, #1a0a2e 100%);
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.stars::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 230px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 300px 150px, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 370px 60px, #fff, transparent),
+        radial-gradient(2px 2px at 450px 200px, rgba(255,255,255,0.8), transparent);
+    background-repeat: repeat;
+    background-size: 500px 250px;
+}
+
+.stars2 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: twinkle 4s ease-in-out infinite 1s;
+}
+
+.stars2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 60px 100px, rgba(200,200,255,0.6), transparent),
+        radial-gradient(2px 2px at 120px 180px, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 200px 50px, rgba(200,220,255,0.5), transparent),
+        radial-gradient(2px 2px at 280px 220px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 350px 130px, rgba(200,200,255,0.6), transparent),
+        radial-gradient(2px 2px at 420px 70px, rgba(255,255,255,0.7), transparent);
+    background-repeat: repeat;
+    background-size: 450px 280px;
+}
+
+.stars3 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: twinkle 5s ease-in-out infinite 2s;
+}
+
+.stars3::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 80px 200px, rgba(180,180,255,0.5), transparent),
+        radial-gradient(1px 1px at 150px 40px, rgba(200,200,255,0.6), transparent),
+        radial-gradient(1px 1px at 220px 160px, rgba(180,180,255,0.5), transparent),
+        radial-gradient(1px 1px at 300px 100px, rgba(200,200,255,0.6), transparent),
+        radial-gradient(1px 1px at 380px 200px, rgba(180,180,255,0.5), transparent);
+    background-repeat: repeat;
+    background-size: 400px 220px;
+}
+
+.nebula {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 20% 30%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(75, 0, 130, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(147, 112, 219, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 30% 80%, rgba(0, 191, 255, 0.06) 0%, transparent 50%);
+    animation: nebulaFloat 15s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+@keyframes nebulaFloat {
+    0%, 100% { transform: translate(0, 0); opacity: 0.8; }
+    25% { transform: translate(2%, -2%); opacity: 1; }
+    50% { transform: translate(0, 2%); opacity: 0.9; }
+    75% { transform: translate(-2%, 0); opacity: 1; }
+}
+
+/* 语言切换器 */
+.lang-switcher {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 0.5rem;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.lang-btn {
+    padding: 0.4rem 0.8rem;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+}
+
+.lang-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.lang-btn.active {
+    background: rgba(147, 112, 219, 0.6);
+    color: white;
+    font-weight: bold;
+}
+
+/* 英雄区 */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.hero-content {
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: white;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 40px rgba(147, 112, 219, 0.6);
+}
+
+.hero-subtitle {
+    font-size: 1.6rem;
+    color: white;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 20px rgba(147, 112, 219, 0.5);
+}
+
+.hero-tagline {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.15em;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    animation: bounce 2s infinite;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.5rem;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* 毛玻璃搜索框 */
+.glass-search {
+    max-width: 700px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.glass-search .search-box-wrapper {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.glass-search .search-engine-selector select {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.glass-search .search-engine-selector select option {
+    color: #333;
+}
+
+.glass-search .search-input-wrapper {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 0.25rem;
+}
+
+.glass-search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.5rem 1rem;
+    color: white;
+    outline: none;
+}
+
+.glass-search input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* 模块区域 */
+.modules-section {
+    padding: 2rem 1.5rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 3rem;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.glass-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* 毛玻璃卡片 */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.glass-card:hover::before {
+    left: 100%;
+}
+
+.glass-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.glass-card .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.glass-card h3 {
+    font-size: 1.3rem;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.glass-card p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1rem;
+}
+
+.glass-card .card-tags {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.glass-card .tag,
+.glass-card .card-tags span {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.glass-card .card-link {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover .card-link {
+    color: white;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* 小说区 - 古典优雅风格 */
+.novel-card {
+    background: linear-gradient(135deg, rgba(139, 90, 43, 0.3), rgba(210, 180, 140, 0.2));
+    border-color: rgba(210, 180, 140, 0.3);
+}
+
+.novel-card:hover {
+    background: linear-gradient(135deg, rgba(139, 90, 43, 0.4), rgba(210, 180, 140, 0.3));
+    box-shadow: 0 20px 40px rgba(139, 90, 43, 0.3);
+}
+
+.novel-card .card-icon {
+    font-family: serif;
+    font-style: italic;
+}
+
+/* 技术区 - 极客现代风格 */
+.tech-card {
+    background: linear-gradient(135deg, rgba(0, 255, 127, 0.2), rgba(0, 191, 255, 0.2));
+    border-color: rgba(0, 255, 127, 0.2);
+}
+
+.tech-card:hover {
+    background: linear-gradient(135deg, rgba(0, 255, 127, 0.3), rgba(0, 191, 255, 0.3));
+    box-shadow: 0 20px 40px rgba(0, 255, 127, 0.2);
+}
+
+.tech-card .card-icon {
+    font-family: monospace;
+    font-weight: bold;
+}
+
+/* 关于区域 */
+.about-section {
+    padding: 4rem 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-card {
+    text-align: center;
+    padding: 3rem;
+}
+
+.about-card h2 {
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+.about-card p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.about-tags {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.about-tags span {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 3rem;
+        letter-spacing: 0.15em;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .hero-tagline {
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+    }
+
+    .floating-clock {
+        position: static;
+        margin: 2rem auto;
+    }
+
+    .glass-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .glass-search .search-box-wrapper {
+        flex-direction: column;
+        border-radius: 20px;
+    }
+
+    .glass-search .search-engine-selector {
+        width: 100%;
+    }
+
+    .glass-search .search-engine-selector select {
+        width: 100%;
+    }
+
+    .lang-switcher {
+        top: 1rem;
+        right: 1rem;
+    }
+}
+</style>
+
+<script>
+// 多语言支持
+const translations = {
+    zh: {
+        subtitle: '保持对世界的热忱和探索欲 ✨',
+        tagline: '数字花园 · 个人探索空间',
+        search_placeholder: '搜索内容...',
+        modules_title: '🎨 探索空间',
+        explore: '探索 →',
+        about_title: '🌸 关于 Qianyi',
+        about_desc: '这是一个充满热情与探索精神的数字花园。我致力于分享优质内容和有价值的资源，希望能为你的生活和学习带来一点启发。',
+        novel_title: '小说区',
+        novel_desc: '古典优雅的文学世界',
+        novel_tag1: '创作',
+        novel_tag2: '阅读',
+        tech_title: '技术区',
+        tech_desc: '极客现代的技术天地',
+        tech_tag1: '编程',
+        tech_tag2: '开发',
+        podcast_title: '播客推荐',
+        podcast_desc: '精选优质播客节目',
+        movie_title: '电影推荐',
+        movie_desc: '发现精彩影视作品',
+        game_title: '游戏世界',
+        game_desc: '最新游戏资讯与评测',
+        travel_title: '旅行探索',
+        travel_desc: '发现世界美景',
+        feminism_title: '女权主义',
+        feminism_desc: '了解与探索',
+        freelance_title: '自由职业',
+        freelance_desc: '开启自由职业之旅',
+        cooking_title: '厨艺分享',
+        cooking_desc: '探索美食的无限可能',
+        script_title: '剧本杀',
+        script_desc: '沉浸式推理乐趣',
+        variety_title: '综艺节目',
+        variety_desc: '热门综艺推荐',
+        werewolf_title: '狼人杀',
+        werewolf_desc: '桌游推理游戏',
+        finance_title: '金融知识',
+        finance_desc: '投资与理财',
+        language_title: '语言学习',
+        language_desc: '英法德西粤',
+        notes_title: '我的笔记',
+        notes_desc: '记录想法与灵感'
+    },
+    en: {
+        subtitle: 'Stay passionate and curious about the world ✨',
+        tagline: 'Digital Garden · Personal Exploration Space',
+        search_placeholder: 'Search...',
+        modules_title: '🎨 Explore',
+        explore: 'Explore →',
+        about_title: '🌸 About Qianyi',
+        about_desc: 'This is a digital garden full of passion and exploration spirit. I am committed to sharing quality content and valuable resources, hoping to bring you some inspiration in life and learning.',
+        novel_title: 'Novels',
+        novel_desc: 'Classical elegant literary world',
+        novel_tag1: 'Create',
+        novel_tag2: 'Read',
+        tech_title: 'Tech Zone',
+        tech_desc: 'Geek modern tech space',
+        tech_tag1: 'Code',
+        tech_tag2: 'Build',
+        podcast_title: 'Podcasts',
+        podcast_desc: 'Selected quality podcasts',
+        movie_title: 'Movies',
+        movie_desc: 'Discover great films',
+        game_title: 'Gaming',
+        game_desc: 'Latest game news & reviews',
+        travel_title: 'Travel',
+        travel_desc: 'Discover world wonders',
+        feminism_title: 'Feminism',
+        feminism_desc: 'Understand & Explore',
+        freelance_title: 'Freelance',
+        freelance_desc: 'Start your freelance journey',
+        cooking_title: 'Cooking',
+        cooking_desc: 'Explore culinary possibilities',
+        script_title: 'Script Games',
+        script_desc: 'Immersive detective fun',
+        variety_title: 'Variety Shows',
+        variety_desc: 'Popular variety shows',
+        werewolf_title: 'Werewolf',
+        werewolf_desc: 'Board game推理',
+        finance_title: 'Finance',
+        finance_desc: 'Investment & Wealth',
+        language_title: 'Languages',
+        language_desc: 'EN FR DE ES CT',
+        notes_title: 'My Notes',
+        notes_desc: 'Record thoughts & ideas'
+    },
+    fr: {
+        subtitle: 'Restez passionné et curieux du monde ✨',
+        tagline: 'Jardin Numérique · Espace d\'Exploration',
+        search_placeholder: 'Rechercher...',
+        modules_title: '🎨 Explorer',
+        explore: 'Explorer →',
+        about_title: '🌸 À propos de Qianyi',
+        about_desc: 'Ceci est un jardin numérique plein de passion et d\'esprit d\'exploration. Je m\'engage à partager du contenu de qualité et des ressources précieuses.',
+        novel_title: 'Romans',
+        novel_desc: 'Monde littéraire classique et élégant',
+        novel_tag1: 'Créer',
+        novel_tag2: 'Lire',
+        tech_title: 'Tech',
+        tech_desc: 'Espace technique geek moderne',
+        tech_tag1: 'Code',
+        tech_tag2: 'Développer',
+        podcast_title: 'Podcasts',
+        podcast_desc: 'Podcasts de qualité sélectionnés',
+        movie_title: 'Films',
+        movie_desc: 'Découvrez de grands films',
+        game_title: 'Jeux',
+        game_desc: 'Actualités et avis jeux',
+        travel_title: 'Voyage',
+        travel_desc: 'Découvrez les merveilles',
+        feminism_title: 'Féminisme',
+        feminism_desc: 'Comprendre & Explorer',
+        freelance_title: 'Freelance',
+        freelance_desc: 'Commencez votre voyage freelance',
+        cooking_title: 'Cuisine',
+        cooking_desc: 'Explorez les possibilités culinaires',
+        script_title: 'Jeux de Rôle',
+        script_desc: 'Fun de détective immersif',
+        variety_title: 'Émissions',
+        variety_desc: 'Émissions populaires',
+        werewolf_title: 'Loup-Garou',
+        werewolf_desc: 'Jeu de société',
+        finance_title: 'Finance',
+        finance_desc: 'Investissement & Patrimoine',
+        language_title: 'Langues',
+        language_desc: 'AN FR DE ES CT',
+        notes_title: 'Mes Notes',
+        notes_desc: 'Enregistrez vos pensées'
+    },
+    ja: {
+        subtitle: '世界に対する情熱と探求心を持ち続ける ✨',
+        tagline: 'デジタルガーデン · 個人探求空間',
+        search_placeholder: '検索...',
+        modules_title: '🎨 探求',
+        explore: '探求 →',
+        about_title: '🌸 Qianyiについて',
+        about_desc: 'これは情熱と探求心に満ちたデジタルガーデンです。高品質なコンテンツと価値のあるリソースを共有することに力を入れています。',
+        novel_title: '小説エリア',
+        novel_desc: '古典的な優雅な文学世界',
+        novel_tag1: '創作',
+        novel_tag2: '読書',
+        tech_title: '技術エリア',
+        tech_desc: 'ギークな現代技術空間',
+        tech_tag1: 'コーディング',
+        tech_tag2: '開発',
+        podcast_title: 'ポッドキャスト',
+        podcast_desc: '厳選ポッドキャスト',
+        movie_title: '映画',
+        movie_desc: '素晴らしい映画を発見',
+        game_title: 'ゲーム',
+        game_desc: '最新ゲームニュースとレビュー',
+        travel_title: '旅行',
+        travel_desc: '世界の美景を発見',
+        feminism_title: 'フェミニズム',
+        feminism_desc: '理解と探求',
+        freelance_title: 'フリーランス',
+        freelance_desc: 'フリーランスの旅を開始',
+        cooking_title: '料理',
+        cooking_desc: '料理の無限の可能性を探る',
+        script_title: 'スクリプトゲーム',
+        script_desc: '没入型推理ゲーム',
+        variety_title: 'バラエティ',
+        variety_desc: '人気のバラエティ番組',
+        werewolf_title: '人狼ゲーム',
+        werewolf_desc: 'ボードゲーム推理',
+        finance_title: '金融知識',
+        finance_desc: '投資と資産形成',
+        language_title: '言語学習',
+        language_desc: '英仏独西広',
+        notes_title: 'マイノート',
+        notes_desc: '想法と靈感を記録'
+    }
+};
+
+let currentLang = 'zh';
+
+function setLanguage(lang) {
+    currentLang = lang;
+    const t = translations[lang];
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) {
+            el.textContent = t[key];
+        }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key]) {
+            el.placeholder = t[key];
+        }
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+
+    localStorage.setItem('preferred-lang', lang);
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+});
+
+// 恢复语言设置
+const savedLang = localStorage.getItem('preferred-lang');
+if (savedLang && translations[savedLang]) {
+    setLanguage(savedLang);
+}
+
+// 卡片浮动动画
+const cards = document.querySelectorAll('.glass-card');
+cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (y - centerY) / 20;
+        const rotateY = (centerX - x) / 20;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px) scale(1.02)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+    });
+});
+</script>
+{% endblock %}

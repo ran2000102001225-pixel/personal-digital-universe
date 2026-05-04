@@ -1,0 +1,64 @@
+{
+    "categories": [
+        {
+            "id": 1,
+            "name": "手游",
+            "description": "手机游戏推荐和最新资讯。",
+            "link": "https://www.taptap.com/",
+            "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=Mobile+Games"
+        },
+        {
+            "id": 2,
+            "name": "端游",
+            "description": "PC游戏推荐和最新资讯。",
+            "link": "https://store.steampowered.com/",
+            "image": "https://placehold.co/600x400/1F1F1F/FFFFFF?text=PC+Games"
+        }
+    ],
+    "regions": [
+        {
+            "id": 1,
+            "name": "中国",
+            "description": "中国热门游戏推荐。",
+            "link": "https://www.17173.com/",
+            "image": "https://placehold.co/600x400/DE2910/FFFFFF?text=China+Games"
+        },
+        {
+            "id": 2,
+            "name": "美国",
+            "description": "美国热门游戏推荐。",
+            "link": "https://www.gamespot.com/",
+            "image": "https://placehold.co/600x400/3C3B6E/FFFFFF?text=USA+Games"
+        },
+        {
+            "id": 3,
+            "name": "欧洲",
+            "description": "欧洲热门游戏推荐。",
+            "link": "https://www.eurogamer.net/",
+            "image": "https://placehold.co/600x400/003399/FFFFFF?text=EU+Games"
+        },
+        {
+            "id": 4,
+            "name": "澳洲",
+            "description": "澳洲热门游戏推荐。",
+            "link": "https://www.kotaku.com.au/",
+            "image": "https://placehold.co/600x400/00008B/FFFFFF?text=AU+Games"
+        }
+    ],
+    "rankings": [
+        {
+            "id": 1,
+            "name": "全球游戏排行榜",
+            "description": "全球最受欢迎的游戏排行榜。",
+            "link": "https://www.ign.com/best-games",
+            "image": "https://placehold.co/600x400/CC0000/FFFFFF?text=Global+Ranking"
+        },
+        {
+            "id": 2,
+            "name": "销售排行榜",
+            "description": "游戏销售数据排行榜。",
+            "link": "https://www.vgchartz.com/",
+            "image": "https://placehold.co/600x400/FFD700/000000?text=Sales+Ranking"
+        }
+    ]
+}

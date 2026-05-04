@@ -1,0 +1,146 @@
+{
+    "popular_scripts": [
+        {
+            "id": 1,
+            "title": "《年轮》",
+            "type": "硬核推理",
+            "players": 5,
+            "duration": "4-5小时",
+            "description": "经典硬核推理本，时间线复杂，逻辑严密，需要玩家细致分析",
+            "difficulty": "⭐⭐⭐⭐⭐",
+            "image": "https://placehold.co/600x400/4A154B/FFFFFF?text=年轮"
+        },
+        {
+            "id": 2,
+            "title": "《窗边的女人》",
+            "type": "恐怖推理",
+            "players": 6,
+            "duration": "3-4小时",
+            "description": "根据真实事件改编，氛围恐怖，推理与沉浸并重",
+            "difficulty": "⭐⭐⭐⭐",
+            "image": "https://placehold.co/600x400/2F1847/FFFFFF?text=窗边的女人"
+        },
+        {
+            "id": 3,
+            "title": "《孤城》",
+            "type": "阵营机制",
+            "players": 7,
+            "duration": "4小时",
+            "description": "民国背景阵营本，充满尔虞我诈，适合喜欢对抗的玩家",
+            "difficulty": "⭐⭐⭐",
+            "image": "https://placehold.co/600x400/1A1A2E/FFFFFF?text=孤城"
+        },
+        {
+            "id": 4,
+            "title": "《古木吟》",
+            "type": "情感沉浸",
+            "players": 6,
+            "duration": "4-5小时",
+            "description": "催泪情感本，校园题材，适合情感丰富的玩家",
+            "difficulty": "⭐⭐⭐",
+            "image": "https://placehold.co/600x400/2D5016/FFFFFF?text=古木吟"
+        },
+        {
+            "id": 5,
+            "title": "《死者在幻夜中醒来》",
+            "type": "硬核推理",
+            "players": "6-7",
+            "duration": "6小时",
+            "description": "日式推理神作，多重反转，挑战你的逻辑极限",
+            "difficulty": "⭐⭐⭐⭐⭐",
+            "image": "https://placehold.co/600x400/0D1B2A/FFFFFF?text=死者在幻夜中醒来"
+        },
+        {
+            "id": 6,
+            "title": "《来电》",
+            "type": "欢乐机制",
+            "players": 6,
+            "duration": "3-4小时",
+            "description": "轻松欢乐的诈骗题材，机制新颖，适合朋友聚会",
+            "difficulty": "⭐⭐",
+            "image": "https://placehold.co/600x400/F39C12/FFFFFF?text=来电"
+        }
+    ],
+    "script_types": [
+        {
+            "id": 1,
+            "name": "硬核推理",
+            "description": "注重逻辑推理和细节分析，适合喜欢挑战的玩家",
+            "icon": "🧠"
+        },
+        {
+            "id": 2,
+            "name": "情感沉浸",
+            "description": "注重情感体验和角色代入，容易让人感动落泪",
+            "icon": "💖"
+        },
+        {
+            "name": "阵营机制",
+            "description": "玩家分为不同阵营，通过机制对抗达成目标",
+            "icon": "⚔️"
+        },
+        {
+            "id": 4,
+            "name": "欢乐搞笑",
+            "description": "轻松幽默的剧情，适合朋友聚会娱乐",
+            "icon": "😄"
+        },
+        {
+            "id": 5,
+            "name": "恐怖惊悚",
+            "description": "营造恐怖氛围，结合推理和惊吓元素",
+            "icon": "👻"
+        },
+        {
+            "id": 6,
+            "name": "还原故事",
+            "description": "通过线索还原完整故事真相",
+            "icon": "🔍"
+        }
+    ],
+    "escape_rooms": [
+        {
+            "id": 1,
+            "name": "密室大逃脱",
+            "description": "芒果TV热门密室逃脱真人秀，明星挑战各种密室",
+            "link": "https://www.mgtv.com/h/331826.html",
+            "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=密室大逃脱"
+        },
+        {
+            "id": 2,
+            "name": "逃脱艺术家",
+            "description": "专业密室逃脱品牌，全国连锁，精心设计的谜题",
+            "link": "https://www.taotaotuo.com/",
+            "image": "https://placehold.co/600x400/4ECDC4/FFFFFF?text=逃脱艺术家"
+        },
+        {
+            "id": 3,
+            "name": "超级密室",
+            "description": "高端沉浸式密室体验，结合声光电效果",
+            "link": "https://www.superescape.com/",
+            "image": "https://placehold.co/600x400/45B7D1/FFFFFF?text=超级密室"
+        }
+    ],
+    "tips": [
+        {
+            "id": 1,
+            "title": "新手入门指南",
+            "content": "第一次玩剧本杀不要紧张，认真阅读剧本，代入角色。注意倾听其他玩家的发言，记录关键信息。不要急于指认凶手，先理清人物关系和时间线。"
+        },
+        {
+            "id": 2,
+            "title": "如何扮演好角色",
+            "content": "仔细阅读角色背景故事，理解角色的性格和动机。用角色的语气说话，表现出角色应有的情绪。即使拿到凶手本，也要保持冷静，合理编造谎言。"
+        },
+        {
+            "id": 3,
+            "title": "线索分析技巧",
+            "content": "注意收集所有线索，分析线索之间的关联。不要忽视任何细节，有时候看似无关的线索可能是破案的关键。学会换位思考，从不同角度分析问题。"
+        },
+        {
+            "id": 4,
+            "title": "团队合作重要性",
+            "content": "剧本杀是团队游戏，需要玩家之间的配合。分享你发现的线索，讨论你的推理，听取他人的观点。只有团队协作，才能找出真相。"
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "id": 1,
+    "title": "个人技术博客",
+    "description": "分享编程心得、技术教程和开发经验。",
+    "link": "https://blog.example.com/",
+    "image": "https://placehold.co/600x400/667EEA/FFFFFF?text=Tech+Blog",
+    "content": [
+        "Python编程技巧",
+        "Web开发教程",
+        "数据科学入门",
+        "人工智能基础",
+        "DevOps实践"
+    ]
+}

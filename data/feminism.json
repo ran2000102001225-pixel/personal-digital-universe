@@ -1,0 +1,70 @@
+{
+    "news": [
+        {
+            "id": 1,
+            "title": "2024年全球女权运动回顾",
+            "date": "2024-01-15",
+            "source": "网易新闻",
+            "summary": "回顾2024年全球女权运动的重要事件和进展。",
+            "link": "https://news.163.com/",
+            "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=Global+Feminism"
+        },
+        {
+            "id": 2,
+            "title": "女性在科技行业的地位提升",
+            "date": "2024-01-10",
+            "source": "网易科技",
+            "summary": "探讨女性在科技行业的职业发展和地位变化。",
+            "link": "https://tech.163.com/",
+            "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=Women+in+Tech"
+        }
+    ],
+    "history": [
+        {
+            "id": 1,
+            "title": "女权主义第一波浪潮",
+            "description": "19世纪末到20世纪初，争取女性选举权的运动。",
+            "link": "https://en.wikipedia.org/wiki/First-wave_feminism",
+            "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=First+Wave"
+        },
+        {
+            "id": 2,
+            "title": "女权主义第二波浪潮",
+            "description": "20世纪60-80年代，争取性别平等的广泛运动。",
+            "link": "https://en.wikipedia.org/wiki/Second-wave_feminism",
+            "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=Second+Wave"
+        },
+        {
+            "id": 3,
+            "title": "女权主义第三波浪潮",
+            "description": "20世纪90年代至今，关注 intersectionality 和多样性的运动。",
+            "link": "https://en.wikipedia.org/wiki/Third-wave_feminism",
+            "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=Third+Wave"
+        }
+    ],
+    "videos": [
+        {
+            "id": 1,
+            "title": "《性别为本》",
+            "description": "讲述鲁思·巴德·金斯伯格法官的故事，她是美国最高法院第一位女性大法官之一。",
+            "link": "https://www.imdb.com/title/tt6857112/",
+            "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=Basis+of+Sex"
+        },
+        {
+            "id": 2,
+            "title": "《隐藏人物》",
+            "description": "讲述 NASA 三位非裔美国女性数学家的故事，她们在太空竞赛中发挥了关键作用。",
+            "link": "https://www.imdb.com/title/tt4846340/",
+            "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=Hidden+Figures"
+        }
+    ],
+    "api_links": [
+        {
+            "id": 1,
+            "name": "网易女权专栏",
+            "description": "网易新闻的女权主义专题专栏。",
+            "link": "https://news.163.com/special/women/",
+            "image": "https://placehold.co/600x400/FF69B4/FFFFFF?text=163+Women"
+        }
+    ]
+}

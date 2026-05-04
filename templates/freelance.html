@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}自由职业探索{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h1>👩‍💻 自由职业探索</h1>
+        <p>发现自由职业的无限可能，连接全球机会</p>
+    </div>
+    
+    <h2>🌐 自由职业网站</h2>
+    <div class="grid">
+        {% for website in freelance_data.websites %}
+        <div class="card">
+            {% if website.image %}
+            <img src="{{ website.image }}" alt="{{ website.name }}" class="card-image">
+            {% endif %}
+            <div class="card-content">
+                <h3>{{ website.name }}</h3>
+                <p>{{ website.description }}</p>
+                <a href="{{ website.link }}" target="_blank">🔗 访问</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <h2>📝 自由职业者博客</h2>
+    <div class="grid">
+        {% for blog in freelance_data.blogs %}
+        <div class="card">
+            {% if blog.image %}
+            <img src="{{ blog.image }}" alt="{{ blog.title }}" class="card-image">
+            {% endif %}
+            <div class="card-content">
+                <h3>{{ blog.title }}</h3>
+                <p>{{ blog.description }}</p>
+                <a href="{{ blog.link }}" target="_blank">📝 阅读</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <h2>🔌 API 集成</h2>
+    <div class="grid">
+        {% for api in freelance_data.api_links %}
+        <div class="card">
+            {% if api.image %}
+            <img src="{{ api.image }}" alt="{{ api.name }}" class="card-image">
+            {% endif %}
+            <div class="card-content">
+                <h3>{{ api.name }}</h3>
+                <p>{{ api.description }}</p>
+                <a href="{{ api.link }}" target="_blank">🔗 了解更多</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

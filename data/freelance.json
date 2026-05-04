@@ -1,0 +1,50 @@
+{
+    "websites": [
+        {
+            "id": 1,
+            "name": "Upwork",
+            "description": "全球最大的自由职业平台之一，提供各种类型的自由职业机会。",
+            "link": "https://www.upwork.com/",
+            "image": "https://placehold.co/600x400/14A800/FFFFFF?text=Upwork"
+        },
+        {
+            "id": 2,
+            "name": "Fiverr",
+            "description": "提供各种创意和专业服务的自由职业平台。",
+            "link": "https://www.fiverr.com/",
+            "image": "https://placehold.co/600x400/00B558/FFFFFF?text=Fiverr"
+        },
+        {
+            "id": 3,
+            "name": "Freelancer",
+            "description": "全球自由职业者和雇主的在线市场。",
+            "link": "https://www.freelancer.com/",
+            "image": "https://placehold.co/600x400/0E76BC/FFFFFF?text=Freelancer"
+        }
+    ],
+    "blogs": [
+        {
+            "id": 1,
+            "title": "自由职业者指南",
+            "description": "分享自由职业者的经验和技巧，帮助你成功开展自由职业。",
+            "link": "https://www.freelancersunion.org/",
+            "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=Freelancer+Guide"
+        },
+        {
+            "id": 2,
+            "title": "Remote OK",
+            "description": "远程工作和自由职业的最新资讯和机会。",
+            "link": "https://remoteok.io/",
+            "image": "https://placehold.co/600x400/4A154B/FFFFFF?text=Remote+OK"
+        }
+    ],
+    "api_links": [
+        {
+            "id": 1,
+            "name": "小红书API",
+            "description": "小红书开放平台，提供内容和用户数据API。",
+            "link": "https://open.xiaohongshu.com/",
+            "image": "https://placehold.co/600x400/FF2442/FFFFFF?text=Xiaohongshu"
+        }
+    ]
+}

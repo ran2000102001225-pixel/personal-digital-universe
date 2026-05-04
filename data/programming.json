@@ -1,0 +1,84 @@
+{
+  "resources": [
+    {"id": 1, "title": "Python官方文档", "description": "Python编程语言的官方文档，包含教程和参考资料。", "link": "https://docs.python.org/3/", "image": "https://placehold.co/600x400/306998/FFFFFF?text=Python"},
+    {"id": 2, "title": "GitHub", "description": "全球最大的代码托管平台，学习开源项目和版本控制。", "link": "https://github.com/", "image": "https://placehold.co/600x400/181717/FFFFFF?text=GitHub"},
+    {"id": 3, "title": "Stack Overflow", "description": "编程问答社区，解决编程问题的好帮手。", "link": "https://stackoverflow.com/", "image": "https://placehold.co/600x400/F48024/FFFFFF?text=StackOverflow"},
+    {"id": 4, "title": "MDN Web Docs", "description": "Web开发相关文档，包括HTML、CSS和JavaScript。", "link": "https://developer.mozilla.org/", "image": "https://placehold.co/600x400/000000/FFFFFF?text=MDN"},
+    {"id": 5, "title": "LeetCode", "description": "编程练习平台，提升算法和数据结构能力。", "link": "https://leetcode.com/", "image": "https://placehold.co/600x400/FFA116/FFFFFF?text=LeetCode"},
+    {"id": 6, "title": "Codecademy", "description": "交互式编程学习平台，适合初学者。", "link": "https://www.codecademy.com/", "image": "https://placehold.co/600x400/6E4C7D/FFFFFF?text=Codecademy"}
+  ],
+  "github": {
+    "trending": [
+      {"id": 1, "title": "freeCodeCamp", "description": "免费编程学习平台，包含前端、后端、数据科学等课程", "link": "https://github.com/freeCodeCamp/freeCodeCamp", "stars": "370k+"},
+      {"id": 2, "title": "TensorFlow", "description": "Google开源的机器学习框架", "link": "https://github.com/tensorflow/tensorflow", "stars": "180k+"},
+      {"id": 3, "title": "React", "description": "Facebook开源的前端框架", "link": "https://github.com/facebook/react", "stars": "220k+"},
+      {"id": 4, "title": "Vue.js", "description": "渐进式JavaScript框架", "link": "https://github.com/vuejs/core", "stars": "210k+"},
+      {"id": 5, "title": "Flask", "description": "轻量级Python Web框架", "link": "https://github.com/pallets/flask", "stars": "63k+"},
+      {"id": 6, "title": "Awesome", "description": "精选的各种主题资源列表集合", "link": "https://github.com/sindresorhus/awesome", "stars": "220k+"}
+    ],
+    "my_projects": [
+      {"id": 1, "title": "Qianyi-Website", "description": "个人网站项目，使用Flask + React构建", "link": "https://github.com/example/qianyi-website", "stars": "120"},
+      {"id": 2, "title": "Python-Utils", "description": "Python工具函数库，提升开发效率", "link": "https://github.com/example/python-utils", "stars": "85"},
+      {"id": 3, "title": "Data-Analysis", "description": "数据分析项目合集，包含可视化和机器学习", "link": "https://github.com/example/data-analysis", "stars": "60"}
+    ],
+    "resources": [
+      {"id": 1, "title": "GitHub Guides", "description": "GitHub官方指南，学习Git和GitHub使用", "link": "https://guides.github.com/"},
+      {"id": 2, "title": "Git Handbook", "description": "Git官方手册，深入学习版本控制", "link": "https://guides.github.com/introduction/git-handbook/"},
+      {"id": 3, "title": "GitHub Actions", "description": "CI/CD自动化工具，实现持续集成部署", "link": "https://github.com/features/actions"}
+    ]
+  },
+  "universities": {
+    "china": [
+      {"id": 1, "title": "清华大学计算机课程", "description": "清华大学的计算机科学课程，包括数据结构、算法、操作系统等", "link": "https://www.tsinghua.edu.cn/", "image": "https://placehold.co/600x400/C41E3A/FFFFFF?text=清华大学"},
+      {"id": 2, "title": "北京大学计算机课程", "description": "北京大学的计算机课程，涵盖软件工程、人工智能等领域", "link": "https://www.pku.edu.cn/", "image": "https://placehold.co/600x400/001E62/FFFFFF?text=北京大学"},
+      {"id": 3, "title": "浙江大学计算机课程", "description": "浙江大学的计算机课程，包括计算机网络、数据库等", "link": "https://www.zju.edu.cn/", "image": "https://placehold.co/600x400/1E4D8C/FFFFFF?text=浙江大学"},
+      {"id": 4, "title": "上海交通大学计算机课程", "description": "上海交大的计算机课程，涵盖编译原理、分布式系统等", "link": "https://www.sjtu.edu.cn/", "image": "https://placehold.co/600x400/E31937/FFFFFF?text=上海交通大学"}
+    ],
+    "international": [
+      {"id": 1, "title": "MIT OpenCourseWare", "description": "麻省理工学院免费开放课程，涵盖所有计算机科学基础课程", "link": "https://ocw.mit.edu/", "image": "https://placehold.co/600x400/A31F34/FFFFFF?text=MIT+OCW"},
+      {"id": 2, "title": "Stanford Online", "description": "斯坦福大学在线课程，包括机器学习、人工智能等前沿课程", "link": "https://online.stanford.edu/", "image": "https://placehold.co/600x400/8C1515/FFFFFF?text=Stanford"},
+      {"id": 3, "title": "Coursera", "description": "与世界顶尖大学合作的在线学习平台", "link": "https://www.coursera.org/", "image": "https://placehold.co/600x400/0056D2/FFFFFF?text=Coursera"},
+      {"id": 4, "title": "edX", "description": "哈佛和MIT联合创立的在线学习平台", "link": "https://www.edx.org/", "image": "https://placehold.co/600x400/02262B/FFFFFF?text=edX"}
+    ]
+  },
+  "textbooks": [
+    {"id": 1, "title": "《数据结构与算法》", "description": "经典的计算机科学教材，系统讲解数据结构与算法设计", "author": "严蔚敏", "link": "https://book.douban.com/subject/1135500/"},
+    {"id": 2, "title": "《计算机网络》", "description": "详细讲解计算机网络原理与协议", "author": "谢希仁", "link": "https://book.douban.com/subject/1179807/"},
+    {"id": 3, "title": "《操作系统概念》", "description": "操作系统设计原理与实现", "author": "Abraham Silberschatz", "link": "https://book.douban.com/subject/1241386/"},
+    {"id": 4, "title": "《深度学习》", "description": "Ian Goodfellow等著的深度学习权威教材", "author": "Ian Goodfellow", "link": "https://book.douban.com/subject/27014212/"},
+    {"id": 5, "title": "《算法导论》", "description": "CLRS经典算法教材，计算机科学必读", "author": "Thomas H. Cormen", "link": "https://book.douban.com/subject/1885179/"},
+    {"id": 6, "title": "《Python编程：从入门到实践》", "description": "Python入门经典教材，理论与实践结合", "author": "Eric Matthes", "link": "https://book.douban.com/subject/26829016/"}
+  ],
+  "software": [
+    {"id": 1, "title": "Visual Studio Code", "description": "微软出品的轻量级代码编辑器，支持多种编程语言", "link": "https://code.visualstudio.com/", "image": "https://placehold.co/600x400/007ACC/FFFFFF?text=VS+Code"},
+    {"id": 2, "title": "JetBrains IDE", "description": "专业的IDE系列，包括IntelliJ IDEA、PyCharm等", "link": "https://www.jetbrains.com/", "image": "https://placehold.co/600x400/F97316/FFFFFF?text=JetBrains"},
+    {"id": 3, "title": "Git", "description": "分布式版本控制系统，程序员必备工具", "link": "https://git-scm.com/", "image": "https://placehold.co/600x400/F05032/FFFFFF?text=Git"},
+    {"id": 4, "title": "Docker", "description": "容器化平台，简化应用部署和开发环境配置", "link": "https://www.docker.com/", "image": "https://placehold.co/600x400/2496ED/FFFFFF?text=Docker"},
+    {"id": 5, "title": "Postman", "description": "API开发和测试工具，简化接口调试", "link": "https://www.postman.com/", "image": "https://placehold.co/600x400/FF6C37/FFFFFF?text=Postman"},
+    {"id": 6, "title": "Notion", "description": "强大的笔记和知识管理工具，适合程序员文档整理", "link": "https://www.notion.so/", "image": "https://placehold.co/600x400/000000/FFFFFF?text=Notion"}
+  ],
+  "ai_news": [
+    {"id": 1, "title": "ChatGPT-5发布", "description": "OpenAI发布最新一代ChatGPT，带来革命性AI交互体验", "source": "OpenAI", "date": "2026-05-15", "link": "https://openai.com/"},
+    {"id": 2, "title": "Claude 4系列发布", "description": "Anthropic发布Claude 4，在推理和编程能力上大幅提升", "source": "Anthropic", "date": "2026-05-10", "link": "https://www.anthropic.com/"},
+    {"id": 3, "title": "Gemini 2.0全面升级", "description": "Google发布Gemini 2.0，多模态能力达到新高度", "source": "Google", "date": "2026-05-08", "link": "https://deepmind.google/gemini"},
+    {"id": 4, "title": "Llama 4开源发布", "description": "Meta发布Llama 4，开源大模型进入新纪元", "source": "Meta", "date": "2026-05-05", "link": "https://llama.meta.com/"},
+    {"id": 5, "title": "国产大模型崛起", "description": "百度文心、阿里通义、字节豆包等国产大模型快速发展", "source": "综合", "date": "2026-05-01", "link": "https://www.163.com/"},
+    {"id": 6, "title": "AI编程工具爆发", "description": "Cursor、Windsurf等AI编程助手引领开发新范式", "source": "TechCrunch", "date": "2026-04-28", "link": "https://techcrunch.com/"}
+  ],
+  "jobs": [
+    {"id": 1, "title": "BOSS直聘", "description": "国内知名的互联网招聘平台，大量计算机岗位", "link": "https://www.zhipin.com/", "image": "https://placehold.co/600x400/1A1A1A/FFFFFF?text=BOSS直聘"},
+    {"id": 2, "title": "拉勾网", "description": "专注互联网行业的垂直招聘平台", "link": "https://www.lagou.com/", "image": "https://placehold.co/600x400/1F9E3F/FFFFFF?text=拉勾网"},
+    {"id": 3, "title": "猎聘网", "description": "中高端人才招聘平台，适合资深工程师", "link": "https://www.liepin.com/", "image": "https://placehold.co/600x400/00B42A/FFFFFF?text=猎聘网"},
+    {"id": 4, "title": "脉脉", "description": "职场社交+招聘，拓展人脉找机会", "link": "https://maimai.cn/", "image": "https://placehold.co/600x400/007AFF/FFFFFF?text=脉脉"},
+    {"id": 5, "title": "LinkedIn", "description": "全球职业社交平台，适合国际化发展", "link": "https://www.linkedin.com/", "image": "https://placehold.co/600x400/0077B5/FFFFFF?text=LinkedIn"},
+    {"id": 6, "title": "Indeed", "description": "全球招聘信息聚合平台", "link": "https://www.indeed.com/", "image": "https://placehold.co/600x400/003A9B/FFFFFF?text=Indeed"}
+  ],
+  "freelance": [
+    {"id": 1, "title": "程序员客栈", "description": "国内领先的程序员远程工作平台，专注中高端技术人才", "link": "https://www.proginn.com/", "image": "https://placehold.co/600x400/FF6B6B/FFFFFF?text=程序员客栈"},
+    {"id": 2, "title": "电鸭社区", "description": "国内数字游民社区，远程工作机会丰富", "link": "https://eleduck.com/", "image": "https://placehold.co/600x400/4CAF50/FFFFFF?text=电鸭社区"},
+    {"id": 3, "title": "开源中国外包", "description": "开源中国旗下外包服务平台", "link": "https://www.oschina.net/", "image": "https://placehold.co/600x400/BB2437/FFFFFF?text=开源中国"},
+    {"id": 4, "title": "Upwork", "description": "全球最大的自由职业平台，程序员的海外接单渠道", "link": "https://www.upwork.com/", "image": "https://placehold.co/600x400/14A800/FFFFFF?text=Upwork"},
+    {"id": 5, "title": "Freelancer", "description": "国际自由职业平台，涵盖各类技术项目", "link": "https://www.freelancer.com/", "image": "https://placehold.co/600x400/0E76BC/FFFFFF?text=Freelancer"},
+    {"id": 6, "title": "Toptal", "description": "高端技术人才平台，只招top 3%的开发者", "link": "https://www.toptal.com/", "image": "https://placehold.co/600x400/204ECF/FFFFFF?text=Toptal"}
+  ]
+}

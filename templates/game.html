@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}游戏推荐{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h1>🎮 游戏推荐</h1>
+        <p>探索全球热门游戏，体验不同类型的游戏乐趣</p>
+    </div>
+    
+    <h2>🎯 游戏分类</h2>
+    <div class="grid">
+        {% for category in game_data.categories %}
+        <div class="card">
+            {% if category.image %}
+            <img src="{{ category.image }}" alt="{{ category.name }}" class="card-image">
+            {% endif %}
+            <div class="card-content">
+                <h3>{{ category.name }}</h3>
+                <p>{{ category.description }}</p>
+                <a href="{{ category.link }}" target="_blank">🎮 探索</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <h2>🌍 地区游戏</h2>
+    <div class="grid">
+        {% for region in game_data.regions %}
+        <div class="card">
+            {% if region.image %}
+            <img src="{{ region.image }}" alt="{{ region.name }}" class="card-image">
+            {% endif %}
+            <div class="card-content">
+                <h3>{{ region.name }}</h3>
+                <p>{{ region.description }}</p>
+                <a href="{{ region.link }}" target="_blank">🌍 查看</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <h2>🏆 游戏排行榜</h2>
+    <div class="grid">
+        {% for ranking in game_data.rankings %}
+        <div class="card">
+            {% if ranking.image %}
+            <img src="{{ ranking.image }}" alt="{{ ranking.name }}" class="card-image">
+            {% endif %}
+            <div class="card-content">
+                <h3>{{ ranking.name }}</h3>
+                <p>{{ ranking.description }}</p>
+                <a href="{{ ranking.link }}" target="_blank">🏆 查看排行</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

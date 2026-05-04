@@ -1,0 +1,1271 @@
+{% extends 'base.html' %}
+
+{% block title %}电影推荐{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h1 class="glow-text">🎬 电影推荐</h1>
+        <p>从经典到最新，涵盖各种类型的电影推荐，让你的观影列表永不枯竭</p>
+    </div>
+    
+    <div class="category-tabs">
+        <div class="category-tab active" data-category="popular">🔥 最受欢迎</div>
+        <div class="category-tab" data-category="imdb">⭐ IMDB Top 250</div>
+        <div class="category-tab" data-category="rottentomatoes">🍅 烂番茄新鲜度</div>
+        <div class="category-tab" data-category="douban">🏆 豆瓣高分</div>
+        <div class="category-tab" data-category="awards">🏅 获奖电影</div>
+        <div class="category-tab" data-category="animation">🎌 动漫电影</div>
+        <div class="category-tab" data-category="feminist">⚧️ 女性电影</div>
+        <div class="category-tab" data-category="marvel">🦸 漫威电影</div>
+        <div class="category-tab" data-category="disney">🏰 迪士尼电影</div>
+        <div class="category-tab" data-category="pixar">🎨 皮克斯电影</div>
+    </div>
+    
+    <div id="movie-container">
+        <h2>🔥 最受欢迎电影</h2>
+        <div class="grid" id="movie-grid">
+            <p>加载中...</p>
+        </div>
+    </div>
+    
+    <div id="loading" style="text-align: center; padding: 2rem; display: none;">
+        <p>🌸 加载中...</p>
+    </div>
+    
+    <style>
+        .movie-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 2px solid var(--pink-light);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+            cursor: pointer;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.2);
+            border-color: var(--pink-medium);
+        }
+        
+        .movie-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .movie-card-content {
+            padding: 1.2rem;
+        }
+        
+        .movie-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--blue-dark);
+        }
+        
+        .movie-card .rating {
+            font-size: 0.9rem;
+            color: var(--pink-medium);
+            margin-bottom: 0.3rem;
+            font-weight: bold;
+        }
+        
+        .movie-card .year {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+        
+        .movie-card .genre {
+            font-size: 0.8rem;
+            color: var(--blue-medium);
+            margin-bottom: 0.5rem;
+        }
+        
+        .movie-card p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 0.3rem;
+        }
+        
+        .movie-card .review {
+            font-size: 0.75rem;
+            color: #7c3aed;
+            font-style: italic;
+            background: #f3e8ff;
+            padding: 0.4rem;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+        
+        .movie-card .links {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+            flex-wrap: wrap;
+        }
+        
+        .movie-card .link-btn {
+            padding: 0.3rem 0.8rem;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--blue-light) 100%);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        
+        .movie-card .link-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 10px rgba(255, 105, 180, 0.3);
+        }
+        
+        .movie-card a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+        
+        .movie-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.75rem;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: #f0fdf4;
+            padding: 0.3rem 0.6rem;
+            border-radius: 8px;
+            color: #166534;
+        }
+        
+        .stat-item:nth-child(2) {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .stat-item:nth-child(3) {
+            background: #fce7f3;
+            color: #9d174d;
+        }
+        
+        .stat-item:nth-child(4) {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .award-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #8B4513;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+        
+        .award-card {
+            border: 3px solid #FFD700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, rgba(255, 165, 0, 0.05) 100%);
+        }
+        
+        .award-card:hover {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            border-color: #FFA500;
+        }
+        
+        .category-tabs .category-tab.active {
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--blue-medium) 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+    </style>
+    
+    <script>
+        const movieData = {
+            popular: {
+                title: '🔥 最受欢迎电影',
+                movies: [
+                    { 
+                        title: '奥本海默', 
+                        rating: '8.8', 
+                        year: '2023',
+                        genre: '传记/历史/剧情',
+                        image: 'https://placehold.co/400x600/FF6B6B/FFFFFF?text=Oppenheimer', 
+                        imdbLink: 'https://www.imdb.com/title/tt15398776/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/oppenheimer_2023',
+                        doubanLink: 'https://movie.douban.com/subject/35575567/',
+                        description: '克里斯托弗·诺兰执导的传记电影',
+                        review: '震撼人心的历史重现，演员表演出神入化。',
+                        votes: '78万',
+                        awards: '奥斯卡最佳影片',
+                        rtScore: '93%',
+                        imdbRating: '8.8'
+                    },
+                    { 
+                        title: '芭比', 
+                        rating: '8.1', 
+                        year: '2023',
+                        genre: '喜剧/奇幻/冒险',
+                        image: 'https://placehold.co/400x600/FFB6C1/FFFFFF?text=Barbie', 
+                        imdbLink: 'https://www.imdb.com/title/tt1517268/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/barbie',
+                        doubanLink: 'https://movie.douban.com/subject/4070599/',
+                        description: '关于芭比娃娃的真人版电影',
+                        review: '充满想象力的女性主义表达。',
+                        votes: '65万',
+                        awards: '金球奖音乐喜剧最佳影片',
+                        rtScore: '88%',
+                        imdbRating: '7.0'
+                    },
+                    { 
+                        title: '沙丘2', 
+                        rating: '8.5', 
+                        year: '2024',
+                        genre: '科幻/冒险/动作',
+                        image: 'https://placehold.co/400x600/4169E1/FFFFFF?text=Dune+2', 
+                        imdbLink: 'https://www.imdb.com/title/tt3281548/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/dune_part_two',
+                        doubanLink: 'https://movie.douban.com/subject/35596487/',
+                        description: '丹尼斯·维伦纽瓦执导的科幻巨制',
+                        review: '视觉盛宴，史诗级叙事。',
+                        votes: '52万',
+                        awards: '奥斯卡最佳摄影',
+                        rtScore: '92%',
+                        imdbRating: '8.9'
+                    },
+                    { 
+                        title: '奥本海默', 
+                        rating: '9.1', 
+                        year: '2025',
+                        genre: '动画/奇幻/动作',
+                        image: 'https://placehold.co/400x600/00CED1/FFFFFF?text=Nezha', 
+                        imdbLink: 'https://www.imdb.com/title/tt13321342/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/nezha',
+                        doubanLink: 'https://movie.douban.com/subject/35271225/',
+                        description: '哪吒系列的最新力作',
+                        review: '国产动画的新高度！',
+                        votes: '89万',
+                        awards: '年度最佳动画电影',
+                        rtScore: '95%',
+                        imdbRating: '8.5'
+                    },
+                    { 
+                        title: '寄生虫', 
+                        rating: '8.8', 
+                        year: '2019',
+                        genre: '剧情/悬疑/喜剧',
+                        image: 'https://placehold.co/400x600/8B4513/FFFFFF?text=Parasite', 
+                        imdbLink: 'https://www.imdb.com/title/tt6751668/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/parasite_2019',
+                        doubanLink: 'https://movie.douban.com/subject/27010768/',
+                        description: '第92届奥斯卡最佳影片',
+                        review: '深刻的社会寓言，让人回味无穷。',
+                        votes: '95万',
+                        awards: '奥斯卡金像奖最佳影片',
+                        rtScore: '99%',
+                        imdbRating: '8.6'
+                    },
+                    { 
+                        title: '肖申克的救赎', 
+                        rating: '9.7', 
+                        year: '1994',
+                        genre: '剧情/犯罪',
+                        image: 'https://placehold.co/400x600/2F4F4F/FFFFFF?text=Shawshank', 
+                        imdbLink: 'https://www.imdb.com/title/tt0111161/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/shawshank_redemption',
+                        doubanLink: 'https://movie.douban.com/subject/1292052/',
+                        description: 'IMDB评分最高的电影',
+                        review: '永恒的经典，希望永不褪色。',
+                        votes: '156万',
+                        awards: '奥斯卡最佳男主角提名',
+                        rtScore: '91%',
+                        imdbRating: '9.3'
+                    }
+                ]
+            },
+            imdb: {
+                title: '⭐ IMDB Top 250',
+                movies: [
+                    { 
+                        title: '肖申克的救赎', 
+                        rating: '9.3', 
+                        year: '1994',
+                        genre: '剧情/犯罪',
+                        image: 'https://placehold.co/400x600/2F4F4F/FFFFFF?text=Shawshank', 
+                        imdbLink: 'https://www.imdb.com/title/tt0111161/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/shawshank_redemption',
+                        doubanLink: 'https://movie.douban.com/subject/1292052/',
+                        description: 'IMDB排名第一的电影',
+                        review: '希望是美好的事物，也许是最美好的。',
+                        votes: '280万',
+                        awards: '奥斯卡7项提名',
+                        rtScore: '91%',
+                        imdbRating: '9.3'
+                    },
+                    { 
+                        title: '教父', 
+                        rating: '9.2', 
+                        year: '1972',
+                        genre: '剧情/犯罪',
+                        image: 'https://placehold.co/400x600/8B0000/FFFFFF?text=Godfather', 
+                        imdbLink: 'https://www.imdb.com/title/tt0068646/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/godfather',
+                        doubanLink: 'https://movie.douban.com/subject/1292001/',
+                        description: '经典黑帮电影',
+                        review: '男人必看的经典之作。',
+                        votes: '190万',
+                        awards: '奥斯卡最佳影片',
+                        rtScore: '97%',
+                        imdbRating: '9.2'
+                    },
+                    { 
+                        title: '蝙蝠侠：黑暗骑士', 
+                        rating: '9.0', 
+                        year: '2008',
+                        genre: '动作/犯罪/剧情',
+                        image: 'https://placehold.co/400x600/1a1a1a/FFFFFF?text=Dark+Knight', 
+                        imdbLink: 'https://www.imdb.com/title/tt0468569/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/the_dark_knight',
+                        doubanLink: 'https://movie.douban.com/subject/1851857/',
+                        description: '超级英雄电影的巅峰之作',
+                        review: '希斯·莱杰的小丑永载影史。',
+                        votes: '260万',
+                        awards: '奥斯卡最佳男配角',
+                        rtScore: '94%',
+                        imdbRating: '9.0'
+                    },
+                    { 
+                        title: '盗梦空间', 
+                        rating: '8.8', 
+                        year: '2010',
+                        genre: '科幻/动作/冒险',
+                        image: 'https://placehold.co/400x600/4169E1/FFFFFF?text=Inception', 
+                        imdbLink: 'https://www.imdb.com/title/tt1375666/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/inception',
+                        doubanLink: 'https://movie.douban.com/subject/3541415/',
+                        description: '诺兰的烧脑科幻巨作',
+                        review: '梦境与现实的完美交织。',
+                        votes: '240万',
+                        awards: '奥斯卡最佳摄影',
+                        rtScore: '87%',
+                        imdbRating: '8.8'
+                    },
+                    { 
+                        title: '泰坦尼克号', 
+                        rating: '7.9', 
+                        year: '1997',
+                        genre: '爱情/剧情/灾难',
+                        image: 'https://placehold.co/400x600/1E90FF/FFFFFF?text=Titanic', 
+                        imdbLink: 'https://www.imdb.com/title/tt0120338/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/titanic',
+                        doubanLink: 'https://movie.douban.com/subject/1292722/',
+                        description: '永恒的爱情史诗',
+                        review: 'You jump, I jump!',
+                        votes: '220万',
+                        awards: '奥斯卡11项大奖',
+                        rtScore: '88%',
+                        imdbRating: '7.9'
+                    },
+                    { 
+                        title: '阿甘正传', 
+                        rating: '8.8', 
+                        year: '1994',
+                        genre: '剧情/爱情',
+                        image: 'https://placehold.co/400x600/228B22/FFFFFF?text=Forrest+Gump', 
+                        imdbLink: 'https://www.imdb.com/title/tt0109830/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/forrest_gump',
+                        doubanLink: 'https://movie.douban.com/subject/1292720/',
+                        description: '人生就像一盒巧克力',
+                        review: '生命中充满奇迹。',
+                        votes: '210万',
+                        awards: '奥斯卡最佳影片',
+                        rtScore: '71%',
+                        imdbRating: '8.8'
+                    }
+                ]
+            },
+            rottentomatoes: {
+                title: '🍅 烂番茄新鲜度精选',
+                movies: [
+                    { 
+                        title: '寄生虫', 
+                        rating: '99%', 
+                        year: '2019',
+                        genre: '剧情/悬疑/喜剧',
+                        image: 'https://placehold.co/400x600/8B4513/FFFFFF?text=Parasite', 
+                        imdbLink: 'https://www.imdb.com/title/tt6751668/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/parasite_2019',
+                        doubanLink: 'https://movie.douban.com/subject/27010768/',
+                        description: '烂番茄新鲜度99%',
+                        review: '完美的电影体验。',
+                        votes: '45万',
+                        awards: '奥斯卡最佳影片',
+                        rtScore: '99%',
+                        imdbRating: '8.6'
+                    },
+                    { 
+                        title: '疯狂动物城', 
+                        rating: '98%', 
+                        year: '2016',
+                        genre: '动画/喜剧/冒险',
+                        image: 'https://placehold.co/400x600/32CD32/FFFFFF?text=Zootopia', 
+                        imdbLink: 'https://www.imdb.com/title/tt2948378/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/zootopia',
+                        doubanLink: 'https://movie.douban.com/subject/25662329/',
+                        description: '迪士尼经典动画',
+                        review: '动物世界的精彩故事！',
+                        votes: '65万',
+                        awards: '奥斯卡最佳动画',
+                        rtScore: '98%',
+                        imdbRating: '8.0'
+                    },
+                    { 
+                        title: '寻梦环游记', 
+                        rating: '97%', 
+                        year: '2017',
+                        genre: '动画/奇幻/音乐',
+                        image: 'https://placehold.co/400x600/D2691E/FFFFFF?text=Coco', 
+                        imdbLink: 'https://www.imdb.com/title/tt2380307/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/coco',
+                        doubanLink: 'https://movie.douban.com/subject/26683290/',
+                        description: '皮克斯感人之作',
+                        review: '记住我，直到永远。',
+                        votes: '58万',
+                        awards: '奥斯卡最佳动画',
+                        rtScore: '97%',
+                        imdbRating: '8.4'
+                    },
+                    { 
+                        title: '心灵奇旅', 
+                        rating: '95%', 
+                        year: '2020',
+                        genre: '动画/奇幻/音乐',
+                        image: 'https://placehold.co/400x600/9370DB/FFFFFF?text=Soul', 
+                        imdbLink: 'https://www.imdb.com/title/tt5127036/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/soul',
+                        doubanLink: 'https://movie.douban.com/subject/34841067/',
+                        description: '关于生命意义的思考',
+                        review: '灵魂的旅程，生命的意义。',
+                        votes: '42万',
+                        awards: '奥斯卡最佳动画',
+                        rtScore: '95%',
+                        imdbRating: '8.1'
+                    },
+                    { 
+                        title: '沙丘2', 
+                        rating: '92%', 
+                        year: '2024',
+                        genre: '科幻/冒险/动作',
+                        image: 'https://placehold.co/400x600/4169E1/FFFFFF?text=Dune+2', 
+                        imdbLink: 'https://www.imdb.com/title/tt15398776/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/dune_part_two',
+                        doubanLink: 'https://movie.douban.com/subject/35596487/',
+                        description: '维伦纽瓦科幻巨制',
+                        review: '视觉与叙事的完美结合。',
+                        votes: '38万',
+                        awards: '奥斯卡最佳摄影',
+                        rtScore: '92%',
+                        imdbRating: '8.9'
+                    },
+                    { 
+                        title: '奥本海默', 
+                        rating: '93%', 
+                        year: '2023',
+                        genre: '传记/历史/剧情',
+                        image: 'https://placehold.co/400x600/FF6B6B/FFFFFF?text=Oppenheimer', 
+                        imdbLink: 'https://www.imdb.com/title/tt15398776/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/oppenheimer_2023',
+                        doubanLink: 'https://movie.douban.com/subject/35575567/',
+                        description: '诺兰的传记杰作',
+                        review: '震撼人心的历史重现。',
+                        votes: '35万',
+                        awards: '奥斯卡最佳影片',
+                        rtScore: '93%',
+                        imdbRating: '8.8'
+                    }
+                ]
+            },
+            douban: {
+                title: '🏆 豆瓣高分电影',
+                movies: [
+                    { 
+                        title: '肖申克的救赎', 
+                        rating: '9.7', 
+                        year: '1994',
+                        genre: '剧情/犯罪',
+                        image: 'https://placehold.co/400x600/2F4F4F/FFFFFF?text=Shawshank', 
+                        imdbLink: 'https://www.imdb.com/title/tt0111161/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/shawshank_redemption',
+                        doubanLink: 'https://movie.douban.com/subject/1292052/',
+                        description: '豆瓣评分最高的电影',
+                        review: '希望是美好的事物。',
+                        votes: '156万',
+                        awards: '豆瓣电影Top250第一名',
+                        rtScore: '91%',
+                        imdbRating: '9.3'
+                    },
+                    { 
+                        title: '霸王别姬', 
+                        rating: '9.6', 
+                        year: '1993',
+                        genre: '剧情/爱情/历史',
+                        image: 'https://placehold.co/400x600/DC143C/FFFFFF?text=Farewell+My+Concubine', 
+                        imdbLink: 'https://www.imdb.com/title/tt0106335/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/farewell_my_concubine',
+                        doubanLink: 'https://movie.douban.com/subject/1292190/',
+                        description: '中国电影的巅峰之作',
+                        review: '人生如戏，戏如人生。',
+                        votes: '128万',
+                        awards: '戛纳金棕榈奖',
+                        rtScore: '97%',
+                        imdbRating: '8.1'
+                    },
+                    { 
+                        title: '泰坦尼克号', 
+                        rating: '9.4', 
+                        year: '1997',
+                        genre: '爱情/剧情/灾难',
+                        image: 'https://placehold.co/400x600/1E90FF/FFFFFF?text=Titanic', 
+                        imdbLink: 'https://www.imdb.com/title/tt0120338/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/titanic',
+                        doubanLink: 'https://movie.douban.com/subject/1292722/',
+                        description: '永恒的爱情史诗',
+                        review: 'You jump, I jump!',
+                        votes: '145万',
+                        awards: '奥斯卡11项大奖',
+                        rtScore: '88%',
+                        imdbRating: '7.9'
+                    },
+                    { 
+                        title: '千与千寻', 
+                        rating: '9.4', 
+                        year: '2001',
+                        genre: '动画/奇幻/冒险',
+                        image: 'https://placehold.co/400x600/FFB6C1/FFFFFF?text=Spirited+Away', 
+                        imdbLink: 'https://www.imdb.com/title/tt0245429/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/spirited_away',
+                        doubanLink: 'https://movie.douban.com/subject/1291546/',
+                        description: '宫崎骏的经典动画',
+                        review: '奇幻世界的冒险之旅。',
+                        votes: '180万',
+                        awards: '奥斯卡最佳动画',
+                        rtScore: '97%',
+                        imdbRating: '8.6'
+                    },
+                    { 
+                        title: '阿甘正传', 
+                        rating: '9.5', 
+                        year: '1994',
+                        genre: '剧情/爱情',
+                        image: 'https://placehold.co/400x600/228B22/FFFFFF?text=Forrest+Gump', 
+                        imdbLink: 'https://www.imdb.com/title/tt0109830/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/forrest_gump',
+                        doubanLink: 'https://movie.douban.com/subject/1292720/',
+                        description: '人生就像一盒巧克力',
+                        review: '生命中充满奇迹。',
+                        votes: '132万',
+                        awards: '奥斯卡最佳影片',
+                        rtScore: '71%',
+                        imdbRating: '8.8'
+                    },
+                    { 
+                        title: '盗梦空间', 
+                        rating: '9.3', 
+                        year: '2010',
+                        genre: '科幻/动作/冒险',
+                        image: 'https://placehold.co/400x600/4169E1/FFFFFF?text=Inception', 
+                        imdbLink: 'https://www.imdb.com/title/tt1375666/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/inception',
+                        doubanLink: 'https://movie.douban.com/subject/3541415/',
+                        description: '诺兰的烧脑科幻',
+                        review: '梦境与现实的交织。',
+                        votes: '125万',
+                        awards: '奥斯卡最佳摄影',
+                        rtScore: '87%',
+                        imdbRating: '8.8'
+                    }
+                ]
+            },
+            awards: {
+                title: '🏅 获奖电影展示',
+                movies: [
+                    { 
+                        title: '奥本海默', 
+                        rating: '8.8', 
+                        year: '2023',
+                        genre: '传记/历史/剧情',
+                        image: 'https://placehold.co/400x600/FFD700/000000?text=Oppenheimer', 
+                        imdbLink: 'https://www.imdb.com/title/tt15398776/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/oppenheimer_2023',
+                        doubanLink: 'https://movie.douban.com/subject/35575567/',
+                        description: '第96届奥斯卡最佳影片',
+                        review: '诺兰的巅峰之作，获奖实至名归。',
+                        votes: '78万',
+                        awards: '奥斯卡最佳影片、导演、男主角等7项大奖',
+                        rtScore: '93%',
+                        imdbRating: '8.8',
+                        awardLevel: 'gold'
+                    },
+                    { 
+                        title: '寄生虫', 
+                        rating: '8.8', 
+                        year: '2019',
+                        genre: '剧情/悬疑/喜剧',
+                        image: 'https://placehold.co/400x600/FFD700/000000?text=Parasite', 
+                        imdbLink: 'https://www.imdb.com/title/tt6751668/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/parasite_2019',
+                        doubanLink: 'https://movie.douban.com/subject/27010768/',
+                        description: '第92届奥斯卡最佳影片',
+                        review: '亚洲电影的历史性突破！',
+                        votes: '95万',
+                        awards: '奥斯卡最佳影片、导演、原创剧本、国际影片4项大奖',
+                        rtScore: '99%',
+                        imdbRating: '8.6',
+                        awardLevel: 'gold'
+                    },
+                    { 
+                        title: '绿皮书', 
+                        rating: '8.9', 
+                        year: '2018',
+                        genre: '剧情/喜剧/传记',
+                        image: 'https://placehold.co/400x600/C0C0C0/000000?text=Green+Book', 
+                        imdbLink: 'https://www.imdb.com/title/tt6966692/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/green_book',
+                        doubanLink: 'https://movie.douban.com/subject/27010295/',
+                        description: '第91届奥斯卡最佳影片',
+                        review: '温暖感人的友谊故事。',
+                        votes: '88万',
+                        awards: '奥斯卡最佳影片、原创剧本、男配角3项大奖',
+                        rtScore: '77%',
+                        imdbRating: '8.2',
+                        awardLevel: 'gold'
+                    },
+                    { 
+                        title: '水形物语', 
+                        rating: '7.2', 
+                        year: '2017',
+                        genre: '奇幻/剧情/爱情',
+                        image: 'https://placehold.co/400x600/CD7F32/FFFFFF?text=Shape+of+Water', 
+                        imdbLink: 'https://www.imdb.com/title/tt5580390/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/shape_of_water',
+                        doubanLink: 'https://movie.douban.com/subject/26584188/',
+                        description: '第90届奥斯卡最佳影片',
+                        review: '人鱼之恋，奇幻浪漫。',
+                        votes: '65万',
+                        awards: '奥斯卡最佳影片、导演、原创配乐等4项大奖',
+                        rtScore: '91%',
+                        imdbRating: '7.3',
+                        awardLevel: 'gold'
+                    },
+                    { 
+                        title: '月光男孩', 
+                        rating: '7.4', 
+                        year: '2016',
+                        genre: '剧情/同性',
+                        image: 'https://placehold.co/400x600/C0C0C0/FFFFFF?text=Moonlight', 
+                        imdbLink: 'https://www.imdb.com/title/tt4975722/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/moonlight_2016',
+                        doubanLink: 'https://movie.douban.com/subject/26683291/',
+                        description: '第89届奥斯卡最佳影片',
+                        review: '关于成长与自我认同的故事。',
+                        votes: '45万',
+                        awards: '奥斯卡最佳影片、改编剧本、男配角3项大奖',
+                        rtScore: '99%',
+                        imdbRating: '7.4',
+                        awardLevel: 'gold'
+                    },
+                    { 
+                        title: '聚焦', 
+                        rating: '8.8', 
+                        year: '2015',
+                        genre: '剧情/传记',
+                        image: 'https://placehold.co/400x600/CD7F32/FFFFFF?text=Spotlight', 
+                        imdbLink: 'https://www.imdb.com/title/tt1895587/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/spotlight_2015',
+                        doubanLink: 'https://movie.douban.com/subject/26638348/',
+                        description: '第88届奥斯卡最佳影片',
+                        review: '新闻调查的力量。',
+                        votes: '52万',
+                        awards: '奥斯卡最佳影片、原创剧本2项大奖',
+                        rtScore: '97%',
+                        imdbRating: '8.1',
+                        awardLevel: 'gold'
+                    }
+                ]
+            },
+            animation: {
+                title: '🎌 动漫电影',
+                movies: [
+                    { 
+                        title: '千与千寻', 
+                        rating: '9.4', 
+                        year: '2001',
+                        genre: '动画/奇幻/冒险',
+                        image: 'https://placehold.co/400x600/FFB6C1/FFFFFF?text=Spirited+Away', 
+                        imdbLink: 'https://www.imdb.com/title/tt0245429/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/spirited_away',
+                        doubanLink: 'https://movie.douban.com/subject/1291546/',
+                        description: '宫崎骏经典动画电影',
+                        review: '永恒的动画经典，治愈心灵。',
+                        votes: '180万',
+                        awards: '奥斯卡最佳动画长片',
+                        rtScore: '97%',
+                        imdbRating: '8.6'
+                    },
+                    { 
+                        title: '你的名字', 
+                        rating: '8.4', 
+                        year: '2016',
+                        genre: '动画/爱情/奇幻',
+                        image: 'https://placehold.co/400x600/87CEEB/FFFFFF?text=Your+Name', 
+                        imdbLink: 'https://www.imdb.com/title/tt5311514/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/your_name',
+                        doubanLink: 'https://movie.douban.com/subject/26683290/',
+                        description: '新海诚执导的感人动画',
+                        review: '美丽的画面，感人的故事。',
+                        votes: '98万',
+                        awards: '日本电影学院奖最佳动画',
+                        rtScore: '97%',
+                        imdbRating: '8.4'
+                    },
+                    { 
+                        title: '鬼灭之刃 无限列车', 
+                        rating: '8.7', 
+                        year: '2020',
+                        genre: '动画/动作/奇幻',
+                        image: 'https://placehold.co/400x600/DC143C/FFFFFF?text=Demon+Slayer', 
+                        imdbLink: 'https://www.imdb.com/title/tt9648210/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/demon_slayer_mugen_train',
+                        doubanLink: 'https://movie.douban.com/subject/34907989/',
+                        description: '现象级日本动画电影',
+                        review: '热血沸腾，制作精良。',
+                        votes: '75万',
+                        awards: '日本票房冠军',
+                        rtScore: '98%',
+                        imdbRating: '8.2'
+                    },
+                    { 
+                        title: '天空之城', 
+                        rating: '9.1', 
+                        year: '1986',
+                        genre: '动画/奇幻/冒险',
+                        image: 'https://placehold.co/400x600/87CEEB/FFFFFF?text=Laputa', 
+                        imdbLink: 'https://www.imdb.com/title/tt0092065/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/castle_in_the_sky',
+                        doubanLink: 'https://movie.douban.com/subject/1291545/',
+                        description: '吉卜力经典动画',
+                        review: '充满想象力的杰作。',
+                        votes: '112万',
+                        awards: '动画界永恒经典',
+                        rtScore: '95%',
+                        imdbRating: '8.0'
+                    },
+                    { 
+                        title: '哈尔的移动城堡', 
+                        rating: '9.1', 
+                        year: '2004',
+                        genre: '动画/奇幻/爱情',
+                        image: 'https://placehold.co/400x600/FFB6C1/FFFFFF?text=Howls+Castle', 
+                        imdbLink: 'https://www.imdb.com/title/tt0347149/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/howls_moving_castle',
+                        doubanLink: 'https://movie.douban.com/subject/1291544/',
+                        description: '宫崎骏奇幻力作',
+                        review: '浪漫的奇幻冒险。',
+                        votes: '105万',
+                        awards: '奥斯卡最佳动画提名',
+                        rtScore: '87%',
+                        imdbRating: '8.2'
+                    },
+                    { 
+                        title: '龙猫', 
+                        rating: '9.2', 
+                        year: '1988',
+                        genre: '动画/奇幻/家庭',
+                        image: 'https://placehold.co/400x600/90EE90/FFFFFF?text=Totoro', 
+                        imdbLink: 'https://www.imdb.com/title/tt0096283/',
+                        rottenLink: 'https://www.rottentomatoes.com/my_neighbor_totoro',
+                        doubanLink: 'https://movie.douban.com/subject/1291543/',
+                        description: '吉卜力经典之作',
+                        review: '温暖可爱的童年回忆。',
+                        votes: '135万',
+                        awards: '日本动画经典',
+                        rtScore: '93%',
+                        imdbRating: '8.1'
+                    }
+                ]
+            },
+            feminist: {
+                title: '⚧️ 女性电影',
+                movies: [
+                    { 
+                        title: '隐藏人物', 
+                        rating: '8.9', 
+                        year: '2016',
+                        genre: '剧情/传记/历史',
+                        image: 'https://placehold.co/400x600/FFB6C1/FFFFFF?text=Hidden+Figures', 
+                        imdbLink: 'https://www.imdb.com/title/tt4846340/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/hidden_figures',
+                        doubanLink: 'https://movie.douban.com/subject/26688713/',
+                        description: 'NASA三位女性数学家的真实故事',
+                        review: '鼓舞人心的真实故事！',
+                        votes: '72万',
+                        awards: '奥斯卡最佳影片提名',
+                        rtScore: '93%',
+                        imdbRating: '7.8'
+                    },
+                    { 
+                        title: '性别为本', 
+                        rating: '7.5', 
+                        year: '2018',
+                        genre: '剧情/传记',
+                        image: 'https://placehold.co/400x600/4169E1/FFFFFF?text=On+the+Basis', 
+                        imdbLink: 'https://www.imdb.com/title/tt6857112/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/on_the_basis_of_sex',
+                        doubanLink: 'https://movie.douban.com/subject/30292166/',
+                        description: '金斯伯格大法官的传奇人生',
+                        review: '伟大女性的奋斗历程。',
+                        votes: '45万',
+                        awards: '奥斯卡最佳女主角提名',
+                        rtScore: '82%',
+                        imdbRating: '7.6'
+                    },
+                    { 
+                        title: '小妇人', 
+                        rating: '8.0', 
+                        year: '2019',
+                        genre: '剧情/爱情',
+                        image: 'https://placehold.co/400x600/DEB887/FFFFFF?text=Little+Women', 
+                        imdbLink: 'https://www.imdb.com/title/tt3281548/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/little_women_2019',
+                        doubanLink: 'https://movie.douban.com/subject/30170478/',
+                        description: '女性成长的经典故事',
+                        review: '温暖感人的姐妹情谊。',
+                        votes: '68万',
+                        awards: '奥斯卡最佳服装设计',
+                        rtScore: '95%',
+                        imdbRating: '7.8'
+                    },
+                    { 
+                        title: '芭比', 
+                        rating: '8.1', 
+                        year: '2023',
+                        genre: '喜剧/奇幻/冒险',
+                        image: 'https://placehold.co/400x600/FFB6C1/FFFFFF?text=Barbie', 
+                        imdbLink: 'https://www.imdb.com/title/tt1517268/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/barbie',
+                        doubanLink: 'https://movie.douban.com/subject/4070599/',
+                        description: '女性主义的宣言',
+                        review: '充满想象力的女性主义表达。',
+                        votes: '65万',
+                        awards: '金球奖最佳影片',
+                        rtScore: '88%',
+                        imdbRating: '7.0'
+                    },
+                    { 
+                        title: '成为简·奥斯汀', 
+                        rating: '8.3', 
+                        year: '2007',
+                        genre: '剧情/爱情/传记',
+                        image: 'https://placehold.co/400x600/D2B48C/FFFFFF?text=Becoming+Jane', 
+                        imdbLink: 'https://www.imdb.com/title/tt0488142/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/becoming_jane',
+                        doubanLink: 'https://movie.douban.com/subject/2131827/',
+                        description: '简·奥斯汀的人生故事',
+                        review: '美丽而忧伤的爱情故事。',
+                        votes: '52万',
+                        awards: '英国电影学院奖提名',
+                        rtScore: '65%',
+                        imdbRating: '7.4'
+                    },
+                    { 
+                        title: '末路狂花', 
+                        rating: '8.9', 
+                        year: '1991',
+                        genre: '剧情/犯罪',
+                        image: 'https://placehold.co/400x600/DC143C/FFFFFF?text=Thelma+Louise', 
+                        imdbLink: 'https://www.imdb.com/title/tt0103064/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/thelma_and_louise',
+                        doubanLink: 'https://movie.douban.com/subject/1296142/',
+                        description: '女性觉醒的经典之作',
+                        review: '自由与反抗的赞歌。',
+                        votes: '58万',
+                        awards: '奥斯卡最佳原创剧本',
+                        rtScore: '91%',
+                        imdbRating: '8.0'
+                    }
+                ]
+            },
+            marvel: {
+                title: '🦸 漫威电影',
+                movies: [
+                    { 
+                        title: '复仇者联盟4', 
+                        rating: '8.5', 
+                        year: '2019',
+                        genre: '动作/科幻/冒险',
+                        image: 'https://placehold.co/400x600/1a1a1a/FFFFFF?text=Avengers+Endgame', 
+                        imdbLink: 'https://www.imdb.com/title/tt4154796/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/avengers_endgame',
+                        doubanLink: 'https://movie.douban.com/subject/26683290/',
+                        description: '漫威宇宙巅峰之作',
+                        review: '十年布局，终极之战！',
+                        votes: '120万',
+                        awards: '奥斯卡最佳视觉效果提名',
+                        rtScore: '94%',
+                        imdbRating: '8.4'
+                    },
+                    { 
+                        title: '蜘蛛侠：英雄无归', 
+                        rating: '8.2', 
+                        year: '2021',
+                        genre: '动作/科幻/冒险',
+                        image: 'https://placehold.co/400x600/DC143C/FFFFFF?text=Spider+Man+No+Way+Home', 
+                        imdbLink: 'https://www.imdb.com/title/tt10872600/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/spider_man_no_way_home',
+                        doubanLink: 'https://movie.douban.com/subject/35542106/',
+                        description: '蜘蛛侠系列最新力作',
+                        review: '三代同框，情怀拉满！',
+                        votes: '95万',
+                        awards: '奥斯卡最佳视觉效果提名',
+                        rtScore: '93%',
+                        imdbRating: '8.3'
+                    },
+                    { 
+                        title: '银河护卫队3', 
+                        rating: '8.5', 
+                        year: '2023',
+                        genre: '动作/科幻/冒险',
+                        image: 'https://placehold.co/400x600/4169E1/FFFFFF?text=Guardians+of+Galaxy+3', 
+                        imdbLink: 'https://www.imdb.com/title/tt6791350/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/guardians_of_the_galaxy_vol_3',
+                        doubanLink: 'https://movie.douban.com/subject/35693327/',
+                        description: '银河护卫队的最终章',
+                        review: '完美收官，感动满满！',
+                        votes: '72万',
+                        awards: '奥斯卡最佳视觉效果提名',
+                        rtScore: '82%',
+                        imdbRating: '8.0'
+                    },
+                    { 
+                        title: '奇异博士2', 
+                        rating: '6.9', 
+                        year: '2022',
+                        genre: '奇幻/动作/冒险',
+                        image: 'https://placehold.co/400x600/9370DB/FFFFFF?text=Doctor+Strange+2', 
+                        imdbLink: 'https://www.imdb.com/title/tt5095030/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/doctor_strange_in_the_multiverse_of_madness',
+                        doubanLink: 'https://movie.douban.com/subject/35165438/',
+                        description: '多元宇宙的恐怖冒险',
+                        review: '视觉效果惊人。',
+                        votes: '68万',
+                        awards: '科幻电影提名',
+                        rtScore: '74%',
+                        imdbRating: '6.9'
+                    },
+                    { 
+                        title: '黑豹2', 
+                        rating: '6.7', 
+                        year: '2022',
+                        genre: '动作/科幻/冒险',
+                        image: 'https://placehold.co/400x600/1a1a1a/FFFFFF?text=Black+Panther+2', 
+                        imdbLink: 'https://www.imdb.com/title/tt9419878/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/black_panther_wakanda_forever',
+                        doubanLink: 'https://movie.douban.com/subject/35450125/',
+                        description: '瓦坎达的新篇章',
+                        review: '感人的致敬之作。',
+                        votes: '55万',
+                        awards: '奥斯卡最佳服装设计',
+                        rtScore: '84%',
+                        imdbRating: '6.7'
+                    },
+                    { 
+                        title: '蚁人与黄蜂女：量子狂潮', 
+                        rating: '6.2', 
+                        year: '2023',
+                        genre: '动作/科幻/冒险',
+                        image: 'https://placehold.co/400x600/FFD700/000000?text=Ant+Man+3', 
+                        imdbLink: 'https://www.imdb.com/title/tt10954600/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/ant_man_and_the_wasp_quantumania',
+                        doubanLink: 'https://movie.douban.com/subject/35667156/',
+                        description: '量子领域的冒险',
+                        review: '康初登场。',
+                        votes: '48万',
+                        awards: '视觉效果提名',
+                        rtScore: '46%',
+                        imdbRating: '6.2'
+                    }
+                ]
+            },
+            disney: {
+                title: '🏰 迪士尼电影',
+                movies: [
+                    { 
+                        title: '疯狂动物城', 
+                        rating: '9.2', 
+                        year: '2016',
+                        genre: '动画/喜剧/冒险',
+                        image: 'https://placehold.co/400x600/32CD32/FFFFFF?text=Zootopia', 
+                        imdbLink: 'https://www.imdb.com/title/tt2948378/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/zootopia',
+                        doubanLink: 'https://movie.douban.com/subject/25662329/',
+                        description: '迪士尼经典动画',
+                        review: '动物世界的精彩侦探故事！',
+                        votes: '156万',
+                        awards: '奥斯卡最佳动画长片',
+                        rtScore: '98%',
+                        imdbRating: '8.0'
+                    },
+                    { 
+                        title: '冰雪奇缘2', 
+                        rating: '7.0', 
+                        year: '2019',
+                        genre: '动画/奇幻/冒险',
+                        image: 'https://placehold.co/400x600/87CEEB/FFFFFF?text=Frozen+2', 
+                        imdbLink: 'https://www.imdb.com/title/tt4520988/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/frozen_2',
+                        doubanLink: 'https://movie.douban.com/subject/26692886/',
+                        description: '艾莎女王的新征程',
+                        review: '画面更精美，音乐依旧动人。',
+                        votes: '85万',
+                        awards: '奥斯卡最佳原创歌曲提名',
+                        rtScore: '77%',
+                        imdbRating: '6.8'
+                    },
+                    { 
+                        title: '魔法满屋', 
+                        rating: '7.2', 
+                        year: '2021',
+                        genre: '动画/奇幻/喜剧',
+                        image: 'https://placehold.co/400x600/FFB6C1/FFFFFF?text=Encanto', 
+                        imdbLink: 'https://www.imdb.com/title/tt2953054/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/encanto',
+                        doubanLink: 'https://movie.douban.com/subject/35441518/',
+                        description: '哥伦比亚风情的魔法故事',
+                        review: '色彩斑斓，音乐欢快！',
+                        votes: '62万',
+                        awards: '奥斯卡最佳动画长片',
+                        rtScore: '91%',
+                        imdbRating: '7.2'
+                    },
+                    { 
+                        title: '寻龙传说', 
+                        rating: '7.3', 
+                        year: '2021',
+                        genre: '动画/奇幻/冒险',
+                        image: 'https://placehold.co/400x600/228B22/FFFFFF?text=Raya', 
+                        imdbLink: 'https://www.imdb.com/title/tt2954760/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/raya_and_the_last_dragon',
+                        doubanLink: 'https://movie.douban.com/subject/35317429/',
+                        description: '迪士尼原创奇幻冒险',
+                        review: '东南亚风情，视觉盛宴。',
+                        votes: '58万',
+                        awards: '动画电影提名',
+                        rtScore: '93%',
+                        imdbRating: '7.3'
+                    },
+                    { 
+                        title: '海洋奇缘', 
+                        rating: '7.5', 
+                        year: '2016',
+                        genre: '动画/奇幻/冒险',
+                        image: 'https://placehold.co/400x600/1E90FF/FFFFFF?text=Moana', 
+                        imdbLink: 'https://www.imdb.com/title/tt3521128/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/moana',
+                        doubanLink: 'https://movie.douban.com/subject/26692081/',
+                        description: '太平洋岛国的奇幻冒险',
+                        review: '音乐动听，画面精美。',
+                        votes: '78万',
+                        awards: '奥斯卡最佳原创歌曲提名',
+                        rtScore: '95%',
+                        imdbRating: '7.6'
+                    },
+                    { 
+                        title: '阿拉丁', 
+                        rating: '6.9', 
+                        year: '2019',
+                        genre: '奇幻/冒险/喜剧',
+                        image: 'https://placehold.co/400x600/FFD700/000000?text=Aladdin', 
+                        imdbLink: 'https://www.imdb.com/title/tt6139044/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/aladdin',
+                        doubanLink: 'https://movie.douban.com/subject/27082041/',
+                        description: '经典动画真人版',
+                        review: '史密斯神灯精彩演绎。',
+                        votes: '65万',
+                        awards: '视觉效果提名',
+                        rtScore: '57%',
+                        imdbRating: '6.9'
+                    }
+                ]
+            },
+            pixar: {
+                title: '🎨 皮克斯电影',
+                movies: [
+                    { 
+                        title: '机器人总动员', 
+                        rating: '9.3', 
+                        year: '2008',
+                        genre: '动画/科幻/冒险',
+                        image: 'https://placehold.co/400x600/808080/FFFFFF?text=Wall+E', 
+                        imdbLink: 'https://www.imdb.com/title/tt0910970/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/wall_e',
+                        doubanLink: 'https://movie.douban.com/subject/2131459/',
+                        description: '机器人的太空冒险',
+                        review: '无需言语的感动。',
+                        votes: '138万',
+                        awards: '奥斯卡最佳动画长片',
+                        rtScore: '95%',
+                        imdbRating: '8.4'
+                    },
+                    { 
+                        title: '寻梦环游记', 
+                        rating: '9.1', 
+                        year: '2017',
+                        genre: '动画/奇幻/音乐',
+                        image: 'https://placehold.co/400x600/D2691E/FFFFFF?text=Coco', 
+                        imdbLink: 'https://www.imdb.com/title/tt2380307/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/coco',
+                        doubanLink: 'https://movie.douban.com/subject/26683290/',
+                        description: '墨西哥亡灵节的感人故事',
+                        review: '感人至深，催人泪下！',
+                        votes: '142万',
+                        awards: '奥斯卡最佳动画长片',
+                        rtScore: '97%',
+                        imdbRating: '8.4'
+                    },
+                    { 
+                        title: '飞屋环游记', 
+                        rating: '9.0', 
+                        year: '2009',
+                        genre: '动画/冒险/喜剧',
+                        image: 'https://placehold.co/400x600/87CEEB/FFFFFF?text=Up', 
+                        imdbLink: 'https://www.imdb.com/title/tt1049413/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/up',
+                        doubanLink: 'https://movie.douban.com/subject/2131451/',
+                        description: '老人与男孩的奇幻冒险',
+                        review: '前10分钟让人泪目。',
+                        votes: '125万',
+                        awards: '奥斯卡最佳动画长片',
+                        rtScore: '98%',
+                        imdbRating: '8.3'
+                    },
+                    { 
+                        title: '心灵奇旅', 
+                        rating: '8.7', 
+                        year: '2020',
+                        genre: '动画/奇幻/音乐',
+                        image: 'https://placehold.co/400x600/9370DB/FFFFFF?text=Soul', 
+                        imdbLink: 'https://www.imdb.com/title/tt5127036/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/soul',
+                        doubanLink: 'https://movie.douban.com/subject/34841067/',
+                        description: '皮克斯又一力作',
+                        review: '关于生命意义的深刻思考。',
+                        votes: '98万',
+                        awards: '奥斯卡最佳动画长片',
+                        rtScore: '95%',
+                        imdbRating: '8.1'
+                    },
+                    { 
+                        title: '玩具总动员4', 
+                        rating: '7.7', 
+                        year: '2019',
+                        genre: '动画/冒险/喜剧',
+                        image: 'https://placehold.co/400x600/FFD700/000000?text=Toy+Story+4', 
+                        imdbLink: 'https://www.imdb.com/title/tt1979376/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/toy_story_4',
+                        doubanLink: 'https://movie.douban.com/subject/27010758/',
+                        description: '玩具们的新冒险',
+                        review: '完美的完结篇。',
+                        votes: '92万',
+                        awards: '奥斯卡最佳动画长片',
+                        rtScore: '97%',
+                        imdbRating: '7.7'
+                    },
+                    { 
+                        title: '头脑特工队2', 
+                        rating: '8.4', 
+                        year: '2024',
+                        genre: '动画/奇幻/喜剧',
+                        image: 'https://placehold.co/400x600/FFB6C1/FFFFFF?text=Inside+Out+2', 
+                        imdbLink: 'https://www.imdb.com/title/tt22022452/',
+                        rottenLink: 'https://www.rottentomatoes.com/m/inside_out_2',
+                        doubanLink: 'https://movie.douban.com/subject/36544988/',
+                        description: '情绪小人的新冒险',
+                        review: '青春期的情绪探索！',
+                        votes: '85万',
+                        awards: '奥斯卡最佳动画长片',
+                        rtScore: '95%',
+                        imdbRating: '8.3'
+                    }
+                ]
+            }
+        };
+        
+        function renderMovies(category) {
+            const data = movieData[category];
+            let html = `<h2>${data.title}</h2>`;
+            
+            if (category === 'awards') {
+                html += `
+                    <div style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 165, 0, 0.1) 100%); padding: 1.5rem; border-radius: 15px; margin-bottom: 2rem; border: 2px solid #FFD700;">
+                        <h3 style="color: #8B4513; margin-bottom: 0.5rem;">🏆 获奖电影专区</h3>
+                        <p style="color: #654321;">这里展示了近年来获得奥斯卡最佳影片等重要奖项的电影作品，每一部都是影坛的经典之作。</p>
+                    </div>
+                `;
+            }
+            
+            html += '<div class="grid">';
+            
+            data.movies.forEach(movie => {
+                const cardClass = movie.awardLevel === 'gold' ? 'movie-card award-card' : 'movie-card';
+                html += `
+                    <div class="${cardClass}">
+                        <img src="${movie.image}" alt="${movie.title}" onerror="this.src='https://placehold.co/400x600/FFB6C1/FFFFFF?text=${encodeURIComponent(movie.title)}'">
+                        <div class="movie-card-content">
+                            <h3>${movie.title}</h3>
+                            <div class="rating">⭐ ${movie.rating} / 10</div>
+                            <div class="year">📅 ${movie.year}</div>
+                            <div class="genre">🎭 ${movie.genre}</div>
+                            <div class="movie-stats">
+                                <div class="stat-item">👍 ${movie.votes}人评价</div>
+                                <div class="stat-item">🍅 ${movie.rtScore}</div>
+                                <div class="stat-item">⭐ IMDB ${movie.imdbRating}</div>
+                                <div class="stat-item">🏆 ${movie.awards.split('、')[0]}</div>
+                            </div>
+                            <p>${movie.description}</p>
+                            <div class="review">"${movie.review}"</div>
+                            ${movie.awardLevel ? `<div class="award-badge">🏅 ${movie.awards}</div>` : ''}
+                            <div class="links">
+                                <a href="${movie.imdbLink}" target="_blank" class="link-btn" title="查看IMDB详情">⭐ IMDB</a>
+                                <a href="${movie.rottenLink}" target="_blank" class="link-btn" title="查看烂番茄评分">🍅 烂番茄</a>
+                                <a href="${movie.doubanLink}" target="_blank" class="link-btn" title="查看豆瓣评价">📖 豆瓣</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            document.getElementById('movie-container').innerHTML = html;
+        }
+        
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                renderMovies(this.dataset.category);
+            });
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMovies('popular');
+        });
+    </script>
+{% endblock %}
